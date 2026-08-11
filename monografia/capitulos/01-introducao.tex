@@ -8,57 +8,188 @@
 \chapter{Introdução}
 \label{cap:introducao}
 
-\FIXME{Contextualização: finanças comportamentais, perfil de investidor
-(suitability) e o papel de traços de personalidade nas decisões financeiras.
-Ancorar em \cite{jiangpengyan2024} e \cite{debortoli2019} (ver
-\texttt{referencias/resumo\_artigos\_base.md}).}
+A teoria financeira tradicional parte do pressuposto de que investidores
+tomam decisões de forma racional, buscando maximizar sua utilidade
+esperada a partir das informações disponíveis. As finanças comportamentais
+questionam esse pressuposto ao mostrar que fatores psicológicos --
+heurísticas, vieses cognitivos e diferenças individuais de personalidade --
+influenciam sistematicamente as decisões financeiras, afastando-as do
+ideal puramente racional \cite{jiangpengyan2024}. Dentro dessa perspectiva,
+um instrumento amplamente utilizado pelo mercado financeiro para orientar
+recomendações de investimento é o \textbf{perfil de investidor}: um
+levantamento do quanto um indivíduo está disposto e é capaz de tolerar
+risco, tipicamente classificado em categorias como conservador, moderado e
+arrojado. No Brasil, a verificação desse perfil (\textit{suitability}) é
+inclusive uma exigência regulatória para instituições que prestam serviços
+de investimento \cite{cvm539_2013}.
 
-\FIXME{Situar o uso de agentes de IA/LLM como ferramenta de simulação em
-ciências sociais/comportamentais — por que é uma abordagem emergente e
-relevante (custo, escala, controle experimental) e quais são suas limitações
-conhecidas de validade externa.}
+Ainda que o perfil de investidor seja operacionalizado, em geral, por meio
+de questionários padronizados sobre horizonte de tempo, patrimônio e
+tolerância declarada ao risco, uma linha de pesquisa em finanças
+comportamentais busca relacionar esse perfil a características de
+personalidade mais estáveis do indivíduo -- em particular, ao modelo
+\textbf{Big Five} de personalidade (Capítulo \ref{cap:referencial}).
+Jiang, Peng e Yan \cite{jiangpengyan2024}, em uma pesquisa com 3.325
+investidores reais, e De Bortoli et al. \cite{debortoli2019}, em um estudo
+com 124 estudantes universitários, encontraram evidências de que traços de
+personalidade -- destacadamente Abertura à Experiência e Neuroticismo --
+se relacionam com crenças sobre o mercado, aversão ao risco e alocação de
+carteira, com poder explicativo comparável ao de variáveis demográficas
+tradicionais. Esses dois estudos servem de base teórica e metodológica
+para o presente trabalho e são discutidos em detalhe no Capítulo
+\ref{cap:referencial}.
+
+Paralelamente, o avanço recente de modelos de linguagem de grande escala
+(\textit{Large Language Models} -- LLMs) tem aberto uma nova possibilidade
+metodológica para as ciências comportamentais: usar agentes de
+inteligência artificial como respondentes simulados em pesquisas que, com
+sujeitos humanos, demandariam tempo e recursos consideráveis. Um LLM pode
+ser instruído, por meio de um \textit{prompt} de sistema, a responder como
+se tivesse determinadas características -- por exemplo, um perfil de
+personalidade específico --, o que permite gerar, em escala e a baixo
+custo, um número arbitrariamente grande de "agentes" com personalidade
+controlada experimentalmente. Essa abordagem carrega limitações de
+validade externa evidentes (um agente de IA não é um investidor real, e
+seu comportamento reflete os dados e vieses do modelo que o gera), mas
+oferece, em contrapartida, um ambiente de simulação totalmente controlado:
+o nível de personalidade "verdadeiro" de cada agente é conhecido por
+construção, sem o erro de medida inerente a autorrelatos humanos.
+
+É nesse cruzamento -- entre a literatura de personalidade e perfil de
+investidor, de um lado, e o uso de LLMs como sujeitos simulados, de outro
+-- que se insere este trabalho: agentes de IA recebem uma personalidade
+Big Five induzida por instrução, respondem a um questionário de
+autorrelato de personalidade (para verificar se a personalidade induzida
+foi de fato "incorporada" pelo agente) e a um questionário de perfil de
+investidor, e a relação entre o nível de personalidade induzido e o perfil
+de investidor obtido é analisada estatisticamente, em busca de padrões
+comparáveis aos encontrados por Jiang, Peng e Yan \cite{jiangpengyan2024} e
+De Bortoli et al. \cite{debortoli2019}.
 
 \section{Problema de pesquisa}
 
-\FIXME{Formular a pergunta de pesquisa central de forma explícita:
-"Níveis induzidos de personalidade Big Five em agentes de IA predizem o
-escore do questionário de perfil de investidor (IPA)?" (ver
-\texttt{referencias/apresentacao\_orientador.md}, Slide 1). Justificar por
-que essa pergunta é relevante e o que a resposta contribui.}
+A pergunta de pesquisa que orienta este trabalho é: \textbf{níveis
+induzidos de personalidade Big Five em agentes de inteligência artificial
+predizem o escore do questionário de perfil de investidor?}
+
+Investigar essa pergunta contribui, por um lado, para avaliar se relações
+já documentadas entre personalidade e comportamento de risco financeiro em
+seres humanos se reproduzem em um ambiente de simulação com agentes de IA
+-- o que teria implicações tanto para a validade desse tipo de simulação
+em pesquisas comportamentais quanto para a compreensão de possíveis vieses
+desses modelos ao lidar com temas financeiros. Por outro lado, o desenho
+experimental adotado -- indução controlada de personalidade, seguida de
+checagem de manipulação -- oferece um paralelo metodológico direto ao
+desenho de De Bortoli et al. \cite{debortoli2019}, permitindo comparação
+relativamente direta entre os achados deste trabalho e os da literatura de
+referência.
 
 \section{Justificativa}
 
-\FIXME{Por que estudar isso: (1) réplica de achados de literatura em um
-ambiente controlado e de baixo custo; (2) contribuição metodológica sobre
-uso de LLMs como sujeitos simulados; (3) relevância prática para
-suitability/educação financeira.}
+Este trabalho se justifica em três frentes complementares. Em primeiro
+lugar, do ponto de vista teórico, ele testa, em um ambiente controlado e de
+baixo custo, se relações já estabelecidas na literatura de finanças
+comportamentais entre personalidade e comportamento de investimento se
+replicam em um contexto de simulação com agentes de IA -- gerar 300
+respondentes simulados como os deste trabalho seria inviável em tempo e
+custo com sujeitos humanos reais.
+
+Em segundo lugar, do ponto de vista metodológico, o trabalho contribui
+para a discussão, ainda incipiente, sobre o uso de LLMs como sujeitos
+simulados em pesquisa comportamental: ao comparar explicitamente diferentes
+modelos de linguagem quanto à qualidade da indução de personalidade (seção
+\ref{sec:selecao-modelo}), o trabalho evidencia que essa qualidade não é
+uniforme entre modelos e que a checagem de manipulação -- verificar se o
+agente de fato incorporou a personalidade pedida antes de interpretar
+qualquer efeito sobre a variável dependente -- é uma etapa metodológica
+necessária, não apenas desejável, nesse tipo de simulação.
+
+Em terceiro lugar, do ponto de vista prático, entender melhor os
+determinantes psicológicos do perfil de investidor é relevante para a
+adequação de produtos financeiros ao perfil do cliente (\textit{suitability})
+e para iniciativas de educação financeira, ainda que as conclusões deste
+trabalho, por partirem de agentes simulados, devam ser interpretadas como
+exploratórias em relação a esse uso prático (ver limitações, seção
+\ref{sec:limitacoes-pipeline}).
 
 \section{Objetivos}
 
 \subsection{Objetivo geral}
 
-\FIXME{Ex.: Investigar se traços de personalidade Big Five, induzidos por
-instrução em agentes de linguagem, predizem o perfil de investidor desses
-agentes.}
+Investigar se traços de personalidade do modelo Big Five, induzidos por
+instrução em agentes de inteligência artificial baseados em modelos de
+linguagem de grande escala, predizem o perfil de investidor desses
+agentes, medido por um questionário de perfil de investidor (IPA).
 
 \subsection{Objetivos específicos}
 
 \begin{enumerate}
-    \item \FIXME{Induzir personalidades Big Five em agentes LLM via
-    \textit{prompt} e verificar a fidelidade dessa indução (checagem de
-    manipulação via BFI).}
-    \item \FIXME{Aplicar o questionário IPA aos agentes e obter escore/perfil
-    de investidor.}
-    \item \FIXME{Testar associação estatística (Spearman, OLS) entre nível
-    de personalidade induzido e escore do IPA.}
-    \item \FIXME{Comparar os achados com a literatura de referência
-    (De Bortoli et al., 2019; Jiang, Peng \& Yan, 2024).}
-    \item \FIXME{Comparar o comportamento de diferentes modelos de linguagem
-    (llama3.2:1b, llama3.2:3b, gemma3:4b, llama3.1:8b) quanto à qualidade da
-    indução de personalidade.}
+    \item Induzir, por meio de instrução de sistema (\textit{prompt}),
+    níveis (Baixo/Médio/Alto) dos cinco traços do Big Five em agentes
+    baseados em LLM, e verificar a fidelidade dessa indução por meio de um
+    questionário de autorrelato de personalidade (checagem de
+    manipulação);
+    \item Aplicar um questionário de perfil de investidor (IPA) aos
+    mesmos agentes e obter, para cada um, um escore contínuo e uma
+    classificação categórica (conservador, moderado ou arrojado);
+    \item Testar a associação estatística (correlação de Spearman e
+    regressão OLS) entre o nível de personalidade induzido e o escore do
+    IPA, para cada um dos cinco traços do Big Five;
+    \item Comparar os achados obtidos com os resultados relatados por
+    De Bortoli et al. \cite{debortoli2019} e por Jiang, Peng e Yan
+    \cite{jiangpengyan2024}, identificando convergências e divergências;
+    \item Comparar o comportamento de diferentes modelos de linguagem
+    (\texttt{llama3.2:1b}, \texttt{llama3.2:3b}, \texttt{gemma3:4b} e
+    \texttt{llama3.1:8b}) quanto à qualidade da indução de personalidade,
+    de modo a identificar em que medida o tamanho/família do modelo afeta a
+    validade da simulação.
 \end{enumerate}
+
+\section{Trabalho já realizado e testes complementares em andamento}
+\label{sec:trabalho-realizado-intro}
+
+Como etapa preliminar à análise apresentada neste trabalho, foram testados
+quatro modelos de linguagem distintos -- \texttt{llama3.2:1b},
+\texttt{llama3.2:3b}, \texttt{gemma3:4b} e \texttt{llama3.1:8b} -- quanto à
+sua capacidade de incorporar de forma consistente a personalidade induzida
+por instrução (seção \ref{sec:selecao-modelo}). Esse levantamento mostrou
+que a qualidade da indução de personalidade varia substancialmente entre
+modelos: o modelo mais leve testado (\texttt{llama3.2:1b}) não incorporou
+nenhum dos cinco traços de forma estatisticamente detectável, ao passo que
+o modelo finalmente adotado como base para a análise principal deste
+trabalho (\texttt{llama3.1:8b}) apresentou manipulação forte e
+significativa em todos os cinco traços. Esse resultado é, em si, um
+achado metodológico relevante: ele indica que o tamanho e a família do
+modelo de linguagem são pré-requisitos para a validade desse tipo de
+simulação, e que a checagem de manipulação não pode ser tratada como uma
+formalidade dispensável.
+
+Adicionalmente, estão em andamento testes complementares utilizando uma
+versão estendida do instrumento de autorrelato de personalidade, o BFI-44
+(\FIXME{44 itens, ver \texttt{questionarios/bfi44.json} -- descrever aqui
+o objetivo desses testes complementares assim que houver resultados: por
+exemplo, avaliar se uma checagem de manipulação mais granular, com mais
+itens por traço, produz estimativas mais confiáveis do que o BFI-10 usado
+na análise principal (seção \ref{cap:metodologia}). Atualizar esta seção
+com os resultados reais assim que esses testes forem concluídos -- não
+antecipar conclusões aqui.}), com o objetivo de tornar a checagem de
+manipulação mais robusta e complementar os achados apresentados nos
+capítulos \ref{cap:resultados} e \ref{cap:discussao}.
 
 \section{Estrutura do trabalho}
 
-\FIXME{Parágrafo padrão descrevendo os capítulos 2 a 6 (revisar após o
-texto estar mais maduro, para refletir com precisão).}
+Além desta introdução, este trabalho está organizado em mais cinco
+capítulos. O Capítulo \ref{cap:referencial} apresenta o referencial
+teórico, cobrindo o conceito de personalidade e o modelo Big Five, o
+conceito de perfil de investidor em finanças comportamentais, e uma
+revisão detalhada dos dois artigos-base que fundamentam as hipóteses deste
+trabalho. O Capítulo \ref{cap:metodologia} descreve o desenho experimental,
+os instrumentos utilizados, o pipeline de geração dos agentes, o processo
+de seleção do modelo de linguagem e os métodos de análise estatística. O
+Capítulo \ref{cap:resultados} apresenta os resultados obtidos -- checagem
+de manipulação, distribuição do perfil de investidor e associações entre
+personalidade induzida e escore do IPA. O Capítulo \ref{cap:discussao}
+interpreta esses resultados à luz da literatura de referência e discute as
+limitações do estudo. Por fim, o Capítulo \ref{cap:conclusao} retoma a
+pergunta de pesquisa e os objetivos específicos, sintetiza as contribuições
+do trabalho e aponta direções para pesquisas futuras.
