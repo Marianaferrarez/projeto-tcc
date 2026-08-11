@@ -37,30 +37,41 @@ uma pessoa reservada que evita ser o centro das atenções.
 
 \subsection{Questionário de autorrelato — checagem de manipulação}
 
-O instrumento utilizado como checagem de manipulação é o \textbf{BFI-44}
-\cite{johndonahuekentle1991, johnsrivastava1999}, versão de 44 itens do
-\textit{Big Five Inventory}, com escala de concordância de 1 (discordo
-totalmente) a 5 (concordo totalmente) e itens de pontuação invertida.
-Cada um dos cinco traços corresponde à média dos itens correspondentes,
-já aplicada a reversão quando necessário (arquivo
-\texttt{questionarios/bfi44.json}; implementação em
-\texttt{gerar\_agentes.py}, função \texttt{calcular\_bfi44}).
+O instrumento utilizado como checagem de manipulação é o \textbf{BFI-10}
+\cite{rammstedtjohn2007}, versão reduzida de 10 itens do \textit{Big Five
+Inventory}, com escala de concordância de 1 (discordo totalmente) a 5
+(concordo totalmente). Cada um dos cinco traços do Big Five é medido por 2
+itens -- um com escore direto e outro com escore reverso --, e a pontuação
+da dimensão é a média dos seus 2 itens, já com a reversão aplicada quando
+necessário (itens reversos: escore final = 6 -- resposta). Foi utilizada a
+tradução em português do instrumento reproduzida no Anexo 3 (material
+suplementar S2 Questionnaire) de \cite{debortoli2019}, arquivo
+\texttt{questionarios/bfi10.json}; implementação em
+\texttt{gerar\_agentes.py}, função \texttt{calcular\_bfi10} (ou nome
+equivalente na versão do script usada para gerar o dataset principal --
+\FIXME{confirmar o nome exato da função na versão do script que gerou
+\texttt{resultados/dataset\_llama31\_8b.csv}, já que o \texttt{gerar\_agentes.py}
+atual no repositório foi posteriormente atualizado para uma versão de 44
+itens do instrumento, o BFI-44 -- ver nota abaixo}).
 
-O BFI-44 foi mantido como instrumento fixo ao longo de todos os
+O BFI-10 foi mantido como instrumento fixo ao longo de todos os
 experimentos de comparação entre modelos de linguagem (seção
 \ref{sec:selecao-modelo}) -- llama3.2:1b, llama3.2:3b, gemma3:4b e
 llama3.1:8b --, de forma deliberada: manter o mesmo instrumento de checagem
 de manipulação em todos os modelos testados é o que torna válida a
-comparação entre eles (Tabela \FIXME{referenciar tabela comparativa}); usar
-instrumentos diferentes para modelos diferentes confundiria efeito do
-modelo com efeito do instrumento.
+comparação entre eles; usar instrumentos diferentes para modelos diferentes
+confundiria efeito do modelo com efeito do instrumento.
 
-\FIXME{Nota de bancada: como não é o objetivo deste TCC, não é necessário
-detalhar aqui a existência de uma versão mais curta do instrumento, o
-BFI-10 (Rammstedt e John, 2007) -- ela não foi utilizada neste trabalho.
-Mencione apenas se for relevante para justificar a escolha do BFI-44 em vez
-de uma versão mais curta (ex.: maior confiabilidade por traço com mais
-itens).}
+\FIXME{Nota de bancada, decidir antes da versão final: o script
+\texttt{gerar\_agentes.py} atualmente no repositório já foi atualizado para
+usar uma versão de 44 itens do instrumento (BFI-44), mas essa versão do
+script ainda não gerou nenhum dataset -- todos os dados analisados neste
+TCC vêm do BFI-10. Se um novo dataset baseado em BFI-44 vier a ser gerado
+antes da entrega, esta seção precisa ser reescrita e os capítulos de
+Resultados/Discussão recalculados (ver skill \texttt{atualizar-figuras}).
+Se o BFI-10 for mantido como está, considere mencionar essa evolução do
+script apenas como observação de trabalho futuro (capítulo
+\ref{cap:conclusao}), não como parte do método efetivamente empregado.}
 
 \subsection{IPA — perfil de investidor (variável dependente)}
 
