@@ -68,6 +68,36 @@
 \orientador[Orientador]{[NOME DO ORIENTADOR -- PREENCHER]}
 % \coorientador[Coorientador]{[NOME -- PREENCHER]} % se houver
 
+% O \imprimircapa padrão do abntex2 NÃO inclui o nome da instituição (só a
+% folha de rosto tem isso por padrão) -- a maioria dos modelos de TCC de
+% universidade, porém, espera a instituição também na capa. Redefinindo
+% \imprimircapa para incluir \imprimirinstituicao no topo, no mesmo padrão
+% da folha de rosto (ver \folhaderostocontent na classe abntex2.cls).
+\makeatletter
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    {\ABNTEXchapterfont\large\imprimirinstituicao}
+
+    \vspace*{2cm}
+
+    {\ABNTEXchapterfont\large\imprimirautor}
+
+    \vfill
+    \begin{center}
+      \ABNTEXchapterfont\bfseries\LARGE\imprimirtitulo
+    \end{center}
+    \vfill
+
+    \large\imprimirlocal
+
+    \large\imprimirdata
+
+    \vspace*{1cm}
+  \end{capa}%
+}
+\makeatother
+
 % ---------------------------------------------------------------------------
 % Configurações de aparência do PDF
 % ---------------------------------------------------------------------------

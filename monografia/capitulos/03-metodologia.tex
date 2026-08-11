@@ -97,6 +97,40 @@ A pergunta 1 (faixa etária) foi atribuída aleatoriamente a cada agente, e
 não respondida pelo modelo — dado demográfico inaplicável a agentes de IA
 (ver seção \ref{sec:limitacoes-pipeline}).
 
+\subsection{Justificativa da escolha dos instrumentos}
+
+A escolha do BFI-10 e do IPA como instrumentos deste trabalho -- e não de
+outras versões do Big Five ou de outros questionários de perfil de
+investidor -- foi motivada por três razões principais.
+
+Em primeiro lugar, e mais importante, \textbf{ambos os instrumentos são os
+mesmos utilizados por De Bortoli et al. \cite{debortoli2019}}, o
+artigo-base cujo desenho experimental -- a categorização dos traços do Big
+Five em três níveis (Baixo/Moderado/Alto) -- é adotado diretamente neste
+trabalho (seção \ref{cap:metodologia}). Usar os mesmos instrumentos que o
+artigo de referência permite uma comparação metodologicamente mais direta
+entre os achados deste TCC e os daquele estudo (Capítulo
+\ref{cap:discussao}), o que não seria possível com a mesma precisão caso
+instrumentos diferentes fossem adotados.
+
+Em segundo lugar, o IPA é um instrumento de \textit{suitability}
+efetivamente utilizado no mercado financeiro brasileiro (adaptado do
+questionário do Banco do Brasil/ANBIMA), o que dá ao instrumento --
+independentemente dos resultados deste trabalho -- relevância prática para
+além do contexto acadêmico (seção \ref{sec:trabalho-realizado-intro}).
+
+Em terceiro lugar, considerações práticas de implementação do pipeline
+favoreceram instrumentos mais curtos e de resposta estruturada. O BFI-10
+tem 10 itens (contra, por exemplo, os 44 itens do BFI-44 -- ver nota
+abaixo), e o IPA é composto por perguntas de múltipla escolha (a-d) em vez
+de escalas abertas ou itens de texto livre. Instrumentos mais curtos e com
+formato de resposta fechado reduzem o custo computacional de gerar
+respostas de cada agente e, sobretudo, tornam o \textit{parsing}
+automático das respostas do LLM -- necessário para calcular os escores de
+cada agente em escala -- mais simples e confiável (seção
+\ref{sec:pipeline}; ver também \texttt{referencias/comparacao\_modelos.md}
+quanto à taxa de erro de \textit{parsing} obtida com esse formato).
+
 \section{Pipeline de geração dos agentes}
 \label{sec:pipeline}
 
