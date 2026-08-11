@@ -1,0 +1,157 @@
+% ============================================================================
+% CAPÍTULO 4 — RESULTADOS
+%
+% Dataset principal: resultados/dataset_llama31_8b.csv (N=300, llama3.1:8b, seed=123)
+% Números abaixo vêm de referencias/comparacao_modelos.md, seção 5 — CONFIRME
+% contra a saída atual de analise_resultados.ipynb antes de finalizar (rode
+% a skill atualizar-figuras se o dataset mudar).
+% Figuras já geradas em: resultados/figuras/fig1_spearman.png ... fig4_manipulacao.png
+% ============================================================================
+\chapter{Resultados}
+\label{cap:resultados}
+
+Os resultados apresentados neste capítulo referem-se ao dataset principal,
+gerado com o modelo \texttt{llama3.1:8b} (N=300, \textit{seed}=123). Os
+demais modelos testados (llama3.2:1b, llama3.2:3b, gemma3:4b) são reportados
+comparativamente na seção \ref{sec:comparacao-modelos-resultados} e
+discutidos como parte do processo de seleção de modelo (seção
+\ref{sec:selecao-modelo}).
+
+\section{Checagem de manipulação}
+\label{sec:resultados-manipulacao}
+
+A Tabela \ref{tab:manipulacao} apresenta a correlação de Spearman entre o
+nível de personalidade induzido (1/2/3) e o escore de autorrelato do agente,
+por traço.
+
+\begin{table}[htb]
+    \caption{Correlação entre nível induzido e autorrelato de personalidade (N=300)}
+    \label{tab:manipulacao}
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+        Traço & $\rho$ & p-valor & Avaliação \\
+        \midrule
+        Afabilidade             & 0,812 & $<$ 0,001 & Forte \\
+        Neuroticismo            & 0,838 & $<$ 0,001 & Forte \\
+        Consciência             & 0,507 & $<$ 0,001 & Forte \\
+        Abertura à Experiência  & 0,739 & $<$ 0,001 & Forte \\
+        Extroversão             & 0,410 & $<$ 0,001 & Moderada \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: dados da pesquisa.}
+\end{table}
+
+\begin{figure}[htb]
+    \caption{Checagem de manipulação por traço}
+    \label{fig:manipulacao}
+    \centering
+    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig4_manipulacao.png}
+    \legend{Fonte: dados da pesquisa.}
+\end{figure}
+
+\FIXME{Interpretar: todos os traços foram incorporados de forma
+estatisticamente significativa; Extroversão é a mais fraca (mas ainda
+moderada), possivelmente pelo viés de discordância em itens de pontuação
+invertida (ver seção \ref{sec:limitacoes-pipeline}).}
+
+\section{Distribuição do perfil de investidor (IPA)}
+
+\begin{table}[htb]
+    \caption{Distribuição do perfil IPA (N=300)}
+    \label{tab:distribuicao-ipa}
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        Perfil & N & \% \\
+        \midrule
+        Conservador & 15  & 5\%  \\
+        Moderado    & 235 & 78\% \\
+        Arrojado    & 50  & 17\% \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: dados da pesquisa. Escore IPA (Q2--Q8): média = 17,83; desvio padrão = 2,74.}
+\end{table}
+
+\section{Correlação de Spearman: nível induzido x escore IPA}
+
+\begin{table}[htb]
+    \caption{Correlação de Spearman entre nível induzido e escore IPA (N=300)}
+    \label{tab:spearman-ipa}
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        Traço & $\rho$ & p-valor \\
+        \midrule
+        Abertura à Experiência & 0,326 & $<$ 0,001 \\
+        Extroversão            & 0,221 & $<$ 0,001 \\
+        Afabilidade            & 0,083 & 0,152 \\
+        Consciência            & 0,013 & 0,821 \\
+        Neuroticismo           & 0,044 & 0,449 \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: dados da pesquisa.}
+\end{table}
+
+\begin{figure}[htb]
+    \caption{Correlação de Spearman entre nível induzido e escore IPA}
+    \label{fig:spearman}
+    \centering
+    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig1_spearman.png}
+    \legend{Fonte: dados da pesquisa.}
+\end{figure}
+
+\begin{figure}[htb]
+    \caption{Distribuição do escore IPA por nível induzido (\textit{boxplots})}
+    \label{fig:boxplots}
+    \centering
+    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig2_boxplots.png}
+    \legend{Fonte: dados da pesquisa.}
+\end{figure}
+
+\section{Regressão OLS com os 5 traços simultâneos}
+
+Modelo geral: R² = 0,169; F(5, 294) = 11,96; p $<$ 0,001.
+
+\begin{table}[htb]
+    \caption{Regressão OLS -- variável dependente: escore IPA (Q2--Q8)}
+    \label{tab:ols}
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        Traço & Coeficiente & p-valor \\
+        \midrule
+        Abertura à Experiência & 1,117 & $<$ 0,001 \\
+        Extroversão            & 0,717 & $<$ 0,001 \\
+        Afabilidade            & 0,261 & 0,145 \\
+        Consciência            & 0,069 & 0,705 \\
+        Neuroticismo           & 0,179 & 0,335 \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: dados da pesquisa.}
+\end{table}
+
+\begin{figure}[htb]
+    \caption{Coeficientes da regressão OLS por traço}
+    \label{fig:ols}
+    \centering
+    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig3_ols.png}
+    \legend{Fonte: dados da pesquisa.}
+\end{figure}
+
+\FIXME{Interpretar os coeficientes em linguagem substantiva (ex.: "cada
+passo de nível em Abertura à Experiência corresponde, em média, a um
+acréscimo de 1,12 pontos no escore IPA, controlando pelos demais traços").
+Não discuta aqui o alinhamento com a literatura -- isso fica para o
+capítulo \ref{cap:discussao}. Este capítulo deve se limitar a reportar o
+que foi encontrado, sem interpretação teórica.}
+
+\section{Comparação entre os modelos de linguagem testados}
+\label{sec:comparacao-modelos-resultados}
+
+\FIXME{Reproduzir aqui, em formato de tabela ABNT (\texttt{booktabs}), o
+comparativo geral da seção 6 de
+\texttt{referencias/comparacao\_modelos.md} (manipulação, \% arrojado,
+desvio padrão do IPA, R², traços significativos, por modelo). Ver também
+figuras adicionais em \texttt{resultados/figuras/} (fig5 a fig7) para
+possíveis ilustrações complementares.}

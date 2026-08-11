@@ -1,0 +1,76 @@
+% ============================================================================
+% CAPÍTULO 5 — DISCUSSÃO
+%
+% Fonte-chave: referencias/comparacao_modelos.md, seções 7 e 8, e
+% referencias/apresentacao_orientador.md, Slide 7 (tabela comparativa direta
+% com os dois artigos-base).
+% ============================================================================
+\chapter{Discussão}
+\label{cap:discussao}
+
+\section{Alinhamento com a literatura de referência}
+
+\begin{table}[htb]
+    \caption{Comparação dos achados com os artigos-base}
+    \label{tab:alinhamento-literatura}
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+        Traço & De Bortoli (2019) & Jiang et al. (2024) & Este estudo (8b) \\
+        \midrule
+        Abertura à Experiência & Sig. positivo & Sig. positivo & Sig. positivo \\
+        Extroversão            & Não sig.       & Otimismo (indireto) & Sig. positivo \\
+        Neuroticismo           & Não sig.       & Sig. negativo & Não sig. \\
+        Consciência            & Não sig.       & Sem efeito robusto & Não sig. \\
+        Afabilidade            & Não sig.       & Papel mínimo & Não sig. \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: elaborado pela autora a partir de \cite{debortoli2019} e \cite{jiangpengyan2024}.}
+\end{table}
+
+\FIXME{Abertura à Experiência: discutir a replicação consistente do achado
+nos dois artigos-base e neste estudo -- é o resultado mais robusto do
+trabalho. Conectar com o mecanismo proposto por De Bortoli et al. (2019).}
+
+\FIXME{Extroversão: discutir como achado exploratório -- não confirmado em
+De Bortoli et al. (2019), parcialmente alinhado com o mecanismo indireto de
+otimismo de mercado em Jiang et al. (2024). Importante: esse efeito só
+emergiu no modelo llama3.1:8b, onde a checagem de manipulação para
+Extroversão também é mais forte (ver seção
+\ref{sec:comparacao-modelos-resultados}) -- discutir se o achado é um sinal
+real ou um artefato de melhor manipulação.}
+
+\FIXME{Neuroticismo, Consciência, Afabilidade: ausência de efeito
+significativo é consistente com De Bortoli et al. (2019); diverge
+parcialmente de Jiang et al. (2024) quanto a Neuroticismo -- discutir
+possíveis razões (diferença de instrumento de perfil de investidor, amostra
+simulada vs. real, diferença de mecanismo causal).}
+
+\section{O papel da checagem de manipulação}
+
+\FIXME{Argumentar que a comparação entre os 4 modelos (seção
+\ref{sec:comparacao-modelos-resultados}) é, em si, um resultado do trabalho:
+mostra que a qualidade da indução de personalidade é pré-requisito para
+interpretar os efeitos sobre o IPA, e que resultados de modelos menores
+(ex.: Abertura não significativa no llama3.2:3b, com $\rho=0{,}077$ n.s. na
+checagem de manipulação) provavelmente refletem falha de manipulação, não
+ausência real de relação.}
+
+\section{Vieses de resposta dos agentes}
+
+\FIXME{Discutir o viés de centralidade (concentração no perfil Moderado,
+atenuado com o tamanho do modelo: 96\% -> 90\% -> 78\%) e o viés de
+conservadorismo específico do gemma3:4b. Situar isso como limitação de
+validade e como achado metodológico sobre o comportamento de LLMs como
+sujeitos simulados.}
+
+\section{Limitações do estudo}
+
+\FIXME{Sintetizar a partir do Slide 8 de
+\texttt{referencias/apresentacao\_orientador.md}: concentração de respostas
+no perfil Moderado; cortes do IPA são operacionalização própria (não
+publicados no artigo original); validade externa (agentes simulados, não
+investidores reais); dependência de um único modelo (llama3.1:8b);
+variabilidade decorrente da temperatura 0,7. Adicionar também a
+inconsistência BFI-10/BFI-44 identificada na metodologia (seção
+\ref{sec:limitacoes-pipeline}), uma vez resolvida.}

@@ -1,0 +1,158 @@
+% ============================================================================
+% CAPÍTULO 3 — METODOLOGIA
+%
+% Este capítulo já pode ser desenvolvido com bastante conteúdo real, pois a
+% metodologia está integralmente documentada em:
+%   - referencias/resumo_artigos_base.md (seções 2, 3 e 4)
+%   - projeto-tcc/gerar_agentes.py (implementação)
+%   - projeto-tcc/perfis_personalidade.json, questionarios/*.json
+% O texto abaixo é um RASCUNHO gerado a partir dessas fontes — revise a
+% redação, o tom e confirme os números antes de considerar final.
+% ============================================================================
+\chapter{Metodologia}
+\label{cap:metodologia}
+
+\section{Delineamento geral}
+
+Este trabalho utiliza uma abordagem de simulação: agentes de inteligência
+artificial baseados em modelos de linguagem de grande escala (LLM) recebem,
+via instrução de sistema (\textit{system prompt}), uma personalidade
+induzida segundo o modelo Big Five, e em seguida respondem a dois
+instrumentos — um de autorrelato de personalidade (checagem de manipulação)
+e o Índice de Perfil do Investidor (IPA, variável dependente). \FIXME{
+Enquadrar epistemologicamente: pesquisa quantitativa, exploratória, baseada
+em simulação computacional.}
+
+\section{Instrumentos}
+
+\subsection{Indução de personalidade (Baixo/Médio/Alto)}
+
+Para cada um dos cinco traços do Big Five foram escritas três descrições
+curtas (Baixo, Médio, Alto), baseadas no conteúdo dos itens do
+questionário de autorrelato (arquivo
+\texttt{projeto-tcc/perfis\_personalidade.json}). Essas descrições são
+inseridas no \textit{system prompt} de cada agente para induzir a
+personalidade -- por exemplo, para Extroversão, o nível "Baixo" descreve
+uma pessoa reservada que evita ser o centro das atenções.
+
+\subsection{Questionário de autorrelato — checagem de manipulação}
+
+\FIXME{\textbf{Atenção — inconsistência a resolver antes de escrever esta
+seção:} a documentação inicial do projeto (\texttt{resumo\_artigos\_base.md})
+descreve o BFI-10 \cite{rammstedtjohn2007} como instrumento de checagem de
+manipulação. Porém, o pipeline efetivamente implementado em
+\texttt{gerar\_agentes.py} carrega e utiliza o \textbf{BFI-44} (44 itens,
+arquivo \texttt{questionarios/bfi44.json}), não o BFI-10. O dataset final
+(\texttt{resultados/dataset\_llama31\_8b.csv}) também tem colunas nomeadas
+\texttt{bfi\_<traço>} calculadas a partir do BFI-44. Decida qual instrumento
+foi de fato usado na versão final do pipeline e documente apenas esse —
+ajuste também a referência bibliográfica (BFI-44 tem autoria diferente do
+BFI-10) antes de descrever este instrumento no texto final.}
+
+\subsection{IPA — perfil de investidor (variável dependente)}
+
+Instrumento de 8 perguntas objetivas (alternativas a-d), adaptado do
+questionário do Banco do Brasil (ANBIMA/IOSCO), conforme reproduzido no
+Anexo 5 de \cite{debortoli2019}. Como o artigo original não publica os
+pesos das alternativas nem os cortes de classificação, foi definida uma
+regra própria de pontuação (arquivo \texttt{questionarios/ipa.json},
+campo \texttt{pontuacao\_perfil}):
+
+\begin{itemize}
+    \item Cada alternativa vale de 1 a 4 pontos (1 = mais conservador,
+    4 = mais arrojado);
+    \item Em 7 das 8 perguntas, a = 4, b = 3, c = 2, d = 1. A pergunta 2
+    (percentual do patrimônio aplicado em investimentos) é invertida, pois
+    aplicar uma fração maior do patrimônio indica maior tolerância ao risco;
+    \item Escore total: soma das 8 respostas, variando de 8 a 32;
+    \item Classificação: Conservador (8--15), Moderado (16--23), Arrojado
+    (24--32).
+\end{itemize}
+
+A pergunta 1 (faixa etária) foi atribuída aleatoriamente a cada agente, e
+não respondida pelo modelo — dado demográfico inaplicável a agentes de IA
+(ver seção \ref{sec:limitacoes-pipeline}).
+
+\section{Pipeline de geração dos agentes}
+\label{sec:pipeline}
+
+Script principal: \texttt{projeto-tcc/gerar\_agentes.py}. Para cada agente,
+o pipeline executa:
+
+\begin{enumerate}
+    \item Sorteia um nível (Baixo/Médio/Alto) para cada um dos 5 traços do
+    Big Five, de forma independente e com igual probabilidade;
+    \item Monta o \textit{system prompt} combinando as descrições
+    correspondentes;
+    \item O agente responde ao questionário de autorrelato de personalidade;
+    \item O agente responde ao IPA (perguntas 2 a 8; a pergunta 1 é
+    atribuída aleatoriamente);
+    \item Os escores de ambos os questionários são calculados e a linha
+    correspondente é salva em um arquivo CSV.
+\end{enumerate}
+
+\subsection{Desenho experimental: sorteio aleatório em vez de fatorial}
+
+Com 5 dimensões x 3 níveis, um desenho fatorial completo teria $3^5 = 243$
+combinações -- inviável de repetir um número razoável de vezes dentro do
+tempo disponível. Optou-se por sortear cada traço de forma independente por
+agente, permitindo tratar o nível induzido como variável ordinal (1/2/3) e
+usar todos os N agentes em uma única análise de correlação/regressão sobre
+os 5 traços simultaneamente.
+
+\subsection{Variáveis do estudo}
+
+\begin{itemize}
+    \item \textbf{Variável independente principal}: nível de personalidade
+    induzido (Baixo=1, Médio=2, Alto=3) em cada um dos 5 traços -- conhecida
+    por construção (definida pelo sorteio, sem erro de medida);
+    \item \textbf{Variável de checagem de manipulação}: escore do
+    autorrelato de personalidade respondido pelo próprio agente;
+    \item \textbf{Variável dependente}: escore (8--32) e perfil
+    (Conservador/Moderado/Arrojado) do IPA.
+\end{itemize}
+
+O nível induzido -- e não o autorrelato -- foi escolhido como variável
+independente principal porque o autorrelato de um LLM pode ser ruidoso ou
+inconsistente com a personalidade pedida no \textit{prompt}; usar o nível
+induzido evita que esse ruído mascare uma eventual relação real entre
+personalidade e perfil de investidor.
+
+\section{Seleção do modelo de linguagem}
+\label{sec:selecao-modelo}
+
+\FIXME{Desenvolver a partir de \texttt{referencias/comparacao\_modelos.md}:
+descrever os 4 modelos testados (llama3.2:1b, llama3.2:3b, gemma3:4b,
+llama3.1:8b), os critérios de comparação (checagem de manipulação,
+distribuição do IPA, R\textsuperscript{2} da OLS) e a decisão final pelo
+llama3.1:8b como dataset principal (Tabela \FIXME{referenciar tabela
+comparativa}). Considere incluir a Tabela 6 de comparacao\_modelos.md como
+tabela formal do capítulo (usar \texttt{booktabs}).}
+
+\section{Limitações conhecidas do pipeline}
+\label{sec:limitacoes-pipeline}
+
+\begin{itemize}
+    \item \textbf{Pergunta 1 do IPA (faixa etária)}: em testes iniciais,
+    100\% dos agentes respondiam a mesma alternativa (viés sistemático) --
+    por isso essa pergunta passou a ser atribuída aleatoriamente em vez de
+    respondida pelo modelo;
+    \item \textbf{Itens de pontuação invertida}: o modelo tende a discordar
+    de itens com formulação negativa (ex.: "é reservado(a)") independentemente
+    da personalidade induzida, atenuando a manipulação de Extroversão e
+    Abertura à Experiência em modelos menores (ver seção
+    \ref{sec:selecao-modelo});
+    \item \textbf{Temperatura fixa em 0,7}: introduz variabilidade entre
+    execuções -- \FIXME{discutir se/como isso foi controlado (seed fixo para
+    o sorteio de personalidade, mas não necessariamente para a geração de
+    texto do LLM).}
+\end{itemize}
+
+\section{Análise estatística}
+
+\FIXME{Descrever formalmente os métodos usados: correlação de Spearman
+(nível induzido x escore IPA, por traço) e regressão OLS com os 5 traços
+como regressores simultâneos (replicando a abordagem de
+\cite{jiangpengyan2024}). Especificar software/bibliotecas usadas (ver
+\texttt{analise\_resultados.ipynb}) e nível de significância adotado
+(provavelmente $\alpha = 0{,}05$).}
