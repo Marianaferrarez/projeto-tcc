@@ -37,17 +37,30 @@ uma pessoa reservada que evita ser o centro das atenções.
 
 \subsection{Questionário de autorrelato — checagem de manipulação}
 
-\FIXME{\textbf{Atenção — inconsistência a resolver antes de escrever esta
-seção:} a documentação inicial do projeto (\texttt{resumo\_artigos\_base.md})
-descreve o BFI-10 \cite{rammstedtjohn2007} como instrumento de checagem de
-manipulação. Porém, o pipeline efetivamente implementado em
-\texttt{gerar\_agentes.py} carrega e utiliza o \textbf{BFI-44} (44 itens,
-arquivo \texttt{questionarios/bfi44.json}), não o BFI-10. O dataset final
-(\texttt{resultados/dataset\_llama31\_8b.csv}) também tem colunas nomeadas
-\texttt{bfi\_<traço>} calculadas a partir do BFI-44. Decida qual instrumento
-foi de fato usado na versão final do pipeline e documente apenas esse —
-ajuste também a referência bibliográfica (BFI-44 tem autoria diferente do
-BFI-10) antes de descrever este instrumento no texto final.}
+O instrumento utilizado como checagem de manipulação é o \textbf{BFI-44}
+\cite{johndonahuekentle1991, johnsrivastava1999}, versão de 44 itens do
+\textit{Big Five Inventory}, com escala de concordância de 1 (discordo
+totalmente) a 5 (concordo totalmente) e itens de pontuação invertida.
+Cada um dos cinco traços corresponde à média dos itens correspondentes,
+já aplicada a reversão quando necessário (arquivo
+\texttt{questionarios/bfi44.json}; implementação em
+\texttt{gerar\_agentes.py}, função \texttt{calcular\_bfi44}).
+
+O BFI-44 foi mantido como instrumento fixo ao longo de todos os
+experimentos de comparação entre modelos de linguagem (seção
+\ref{sec:selecao-modelo}) -- llama3.2:1b, llama3.2:3b, gemma3:4b e
+llama3.1:8b --, de forma deliberada: manter o mesmo instrumento de checagem
+de manipulação em todos os modelos testados é o que torna válida a
+comparação entre eles (Tabela \FIXME{referenciar tabela comparativa}); usar
+instrumentos diferentes para modelos diferentes confundiria efeito do
+modelo com efeito do instrumento.
+
+\FIXME{Nota de bancada: como não é o objetivo deste TCC, não é necessário
+detalhar aqui a existência de uma versão mais curta do instrumento, o
+BFI-10 (Rammstedt e John, 2007) -- ela não foi utilizada neste trabalho.
+Mencione apenas se for relevante para justificar a escolha do BFI-44 em vez
+de uma versão mais curta (ex.: maior confiabilidade por traço com mais
+itens).}
 
 \subsection{IPA — perfil de investidor (variável dependente)}
 
