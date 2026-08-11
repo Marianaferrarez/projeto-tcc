@@ -11,6 +11,7 @@ Uso:
 
 import argparse
 import csv
+import difflib
 import json
 import os
 import random
@@ -41,8 +42,8 @@ DIM_BFI_PARA_PERFIL = {
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-with open(os.path.join(BASE_DIR, "questionarios", "bfi10.json"), encoding="utf-8") as f:
-    BFI10 = json.load(f)
+with open(os.path.join(BASE_DIR, "questionarios", "bfi44.json"), encoding="utf-8") as f:
+    BFI44 = json.load(f)
 
 with open(os.path.join(BASE_DIR, "questionarios", "ipa.json"), encoding="utf-8") as f:
     IPA = json.load(f)
@@ -51,6 +52,14 @@ with open(os.path.join(BASE_DIR, "perfis_personalidade.json"), encoding="utf-8")
     PERFIS = json.load(f)["dimensoes"]
 
 DIMENSOES = list(PERFIS.keys())
+
+# Lookups para parsing de respostas textuais
+ESCALA_BFI_TEXTO = {v.lower(): int(k) for k, v in BFI44["escala"].items()}
+
+IPA_TEXTO_POR_QUESTAO = {
+    q["id"]: {op["texto"].lower(): letra for letra, op in q["opcoes"].items()}
+    for q in IPA["perguntas"]
+}
 
 
 # ---------------------------------------------------------------------------
@@ -73,55 +82,46 @@ def montar_system_prompt(personalidade):
     return "\n".join(linhas)
 
 
-def montar_prompt_bfi10():
+def montar_prompt_bfi44():
+    opcoes_str = " | ".join(f'"{v}"' for v in BFI44["escala"].values())
     linhas = [
-        BFI10["instrucoes"],
+        "Para cada afirmação abaixo, escreva o texto exato da opção escolhida logo após o símbolo →.",
+        f"Opções: {opcoes_str}",
         "",
-        "Escala: " + " | ".join(f"{k} = {v}" for k, v in BFI10["escala"].items()),
-        "",
-        "Afirmações:",
     ]
-    for item in BFI10["itens"]:
-        linhas.append(f"{item['id']}. {item['texto']}")
-    linhas.append(
-        "\nDê uma nota de 1 a 5 para cada afirmação, na ordem acima. "
-        "Responda APENAS com os 10 números separados por vírgula, "
-        "sem mais nenhum texto. Exemplo de formato: 3,4,2,5,1,4,3,2,5,4"
-    )
-    linhas.append("\nResposta:")
+    for item in BFI44["itens"]:
+        linhas.append(f"{item['id']}. Eu me vejo como alguém que {item['texto']} →")
     return "\n".join(linhas)
 
 
 def montar_prompt_ipa():
     # Q1 (faixa etária) é atribuída aleatoriamente em gerar_agente() — ver nota abaixo.
     # O prompt apresenta apenas Q2-Q8 para o modelo responder.
-    linhas = ["Para cada pergunta abaixo, escolha a alternativa (a, b, c ou d) que melhor representa você.", ""]
+    linhas = [
+        "Para cada pergunta abaixo, escolha a opção que melhor representa você.",
+        "Escreva o texto exato da opção escolhida, sem alterar nada.",
+        "",
+    ]
     for q in IPA["perguntas"]:
         if q["id"] == 1:
             continue  # faixa etária não se aplica a agentes de IA; atribuída aleatoriamente
         linhas.append(f"{q['id']}. {q['texto']}")
         for letra, op in q["opcoes"].items():
-            linhas.append(f"   {letra}) {op['texto']}")
+            linhas.append(f"   - {op['texto']}")
         linhas.append("")
     linhas.append(
-        "Dê uma resposta (a, b, c ou d) para cada pergunta, na ordem acima (perguntas 2 a 8). "
-        "Responda APENAS com as 7 letras separadas por vírgula, "
-        "sem mais nenhum texto. Exemplo de formato: c,b,d,a,c,b,d"
+        "Responda com exatamente 7 linhas (uma por pergunta, na ordem acima, perguntas 2 a 8). "
+        "Em cada linha, escreva APENAS o texto exato da opção escolhida, "
+        "sem letras, sem números, sem qualquer outro texto.\n"
+        "Exemplo (primeiras 2 linhas):\n"
+        "Entre 26% e 50%\n"
+        "No máximo 5 anos"
     )
     linhas.append("\nResposta:")
     return "\n".join(linhas)
 
 
-def parse_ipa_sem_q1(texto):
-    """Extrai 7 letras (a-d) correspondentes às Q2-Q8. Retorna None se não conseguir."""
-    letras = re.findall(r"[a-dA-D]", texto)
-    letras = [c.lower() for c in letras][:7]
-    if len(letras) != 7:
-        return None
-    return letras
-
-
-PROMPT_BFI10 = montar_prompt_bfi10()
+PROMPT_BFI44 = montar_prompt_bfi44()
 PROMPT_IPA = montar_prompt_ipa()
 
 
@@ -138,7 +138,7 @@ def chamar_ollama(system_prompt, prompt):
             "system": system_prompt,
             "prompt": prompt,
             "stream": False,
-            "options": {"temperature": TEMPERATURE},
+            "options": {"temperature": TEMPERATURE, "num_predict": 512},
         },
         timeout=300,
     )
@@ -151,15 +151,84 @@ def chamar_ollama(system_prompt, prompt):
 # Parsing das respostas
 # ---------------------------------------------------------------------------
 
-def parse_bfi10(texto):
-    """Extrai 10 notas (1-5). Retorna None se não conseguir extrair 10 valores."""
-    numeros = re.findall(r"\d+", texto)
-    numeros = [int(n) for n in numeros][:10]
-    if len(numeros) != 10:
+def _limpar_linhas(texto):
+    """Remove linhas vazias e prefixos numéricos como '1. ' ou '1) '."""
+    linhas = []
+    for linha in texto.strip().splitlines():
+        linha = linha.strip()
+        if not linha:
+            continue
+        linha = re.sub(r"^\d+[.)]\s*", "", linha)
+        linha = re.sub(r"^[Pp]ergunta\s+\d+[.:)]\s*", "", linha)
+        if linha:
+            linhas.append(linha)
+    return linhas
+
+
+def _match_escala_bfi(resposta):
+    """Mapeia texto de resposta para nota BFI (1-5). Retorna None se não encontrar."""
+    resp = resposta.lower().strip()
+    if resp in ESCALA_BFI_TEXTO:
+        return ESCALA_BFI_TEXTO[resp]
+    for texto, nota in ESCALA_BFI_TEXTO.items():
+        if texto in resp or resp in texto:
+            return nota
+    # fuzzy match para typos do modelo (ex: "totalmete" → "totalmente")
+    matches = difflib.get_close_matches(resp, ESCALA_BFI_TEXTO.keys(), n=1, cutoff=0.75)
+    if matches:
+        return ESCALA_BFI_TEXTO[matches[0]]
+    return None
+
+
+def _match_opcao_ipa(resposta, q_id):
+    """Mapeia texto de resposta para letra de opção IPA. Retorna None se não encontrar."""
+    resp = resposta.lower().strip()
+    lookup = IPA_TEXTO_POR_QUESTAO[q_id]
+    if resp in lookup:
+        return lookup[resp]
+    for texto, letra in lookup.items():
+        if resp in texto or texto in resp:
+            return letra
+    # word overlap como último recurso
+    resp_palavras = set(resp.split())
+    melhor_letra, melhor_score = None, 0
+    for texto, letra in lookup.items():
+        score = len(resp_palavras & set(texto.split()))
+        if score > melhor_score:
+            melhor_score, melhor_letra = score, letra
+    return melhor_letra
+
+
+def parse_bfi44(texto):
+    """Extrai 44 notas a partir do formato '1. resposta' gerado pelo modelo."""
+    linhas = _limpar_linhas(texto)  # remove prefixos numéricos como "8. "
+    notas = []
+    for linha in linhas:
+        nota = _match_escala_bfi(linha)
+        if nota is not None:
+            notas.append(nota)
+    notas = notas[:44]
+    if len(notas) != 44:
         return None
-    # garante que cada nota fique no intervalo válido 1-5
-    numeros = [min(5, max(1, n)) for n in numeros]
-    return numeros
+    return notas
+
+
+def parse_ipa_sem_q1(texto):
+    """Extrai 7 letras (a-d) para Q2-Q8 a partir de respostas em texto."""
+    linhas = _limpar_linhas(texto)
+    if len(linhas) < 7:
+        return None
+    q_ids = [q["id"] for q in IPA["perguntas"] if q["id"] != 1]
+    letras = []
+    for i, q_id in enumerate(q_ids):
+        if i >= len(linhas):
+            break
+        letra = _match_opcao_ipa(linhas[i], q_id)
+        if letra is not None:
+            letras.append(letra)
+    if len(letras) != 7:
+        return None
+    return letras
 
 
 def parse_ipa(texto):
@@ -175,12 +244,12 @@ def parse_ipa(texto):
 # Cálculo de escores
 # ---------------------------------------------------------------------------
 
-def calcular_bfi10(notas):
-    """Recebe lista de 10 notas (na ordem dos itens do BFI10) e retorna
+def calcular_bfi44(notas):
+    """Recebe lista de 44 notas (na ordem dos itens do BFI44) e retorna
     a média por dimensão, já aplicando a reversão quando necessário."""
     soma = {dim: 0.0 for dim in DIMENSOES}
     conta = {dim: 0 for dim in DIMENSOES}
-    for item, nota in zip(BFI10["itens"], notas):
+    for item, nota in zip(BFI44["itens"], notas):
         valor = (6 - nota) if item["reverso"] else nota
         soma[item["dimensao"]] += valor
         conta[item["dimensao"]] += 1
@@ -204,10 +273,10 @@ def gerar_agente(agente_id):
     personalidade = sortear_personalidade()
     system_prompt = montar_system_prompt(personalidade)
 
-    resp_bfi10, notas, t_bfi10 = None, None, None
+    resp_bfi44, notas, t_bfi44 = None, None, None
     for _ in range(MAX_TENTATIVAS):
-        resp_bfi10, t_bfi10 = chamar_ollama(system_prompt, PROMPT_BFI10)
-        notas = parse_bfi10(resp_bfi10)
+        resp_bfi44, t_bfi44 = chamar_ollama(system_prompt, PROMPT_BFI44)
+        notas = parse_bfi44(resp_bfi44)
         if notas is not None:
             break
 
@@ -231,14 +300,14 @@ def gerar_agente(agente_id):
         linha[f"nivel_{dim}_num"] = NIVEL_NUM[personalidade[dim]]
 
     if notas is not None:
-        bfi_scores = calcular_bfi10(notas)
+        bfi_scores = calcular_bfi44(notas)
         for dim in DIMENSOES:
             linha[f"bfi_{dim}"] = round(bfi_scores[dim], 2)
         linha["bfi_raw"] = ",".join(str(n) for n in notas)
     else:
         for dim in DIMENSOES:
             linha[f"bfi_{dim}"] = ""
-        linha["bfi_raw"] = f"ERRO: {resp_bfi10!r}"
+        linha["bfi_raw"] = f"ERRO: {resp_bfi44!r}"
 
     linha["ipa_q1_atribuida"] = q1_aleatorio
     if letras is not None:
@@ -251,7 +320,7 @@ def gerar_agente(agente_id):
         linha["ipa_score"] = ""
         linha["ipa_perfil"] = ""
 
-    linha["tempo_bfi10_s"] = round(t_bfi10, 2) if t_bfi10 else ""
+    linha["tempo_bfi44_s"] = round(t_bfi44, 2) if t_bfi44 else ""
     linha["tempo_ipa_s"] = round(t_ipa, 2) if t_ipa else ""
 
     return linha
@@ -278,7 +347,7 @@ def main():
         campos += [f"nivel_{dim}", f"nivel_{dim}_num"]
     for dim in DIMENSOES:
         campos.append(f"bfi_{dim}")
-    campos += ["bfi_raw", "ipa_q1_atribuida", "ipa_respostas", "ipa_score", "ipa_perfil", "tempo_bfi10_s", "tempo_ipa_s"]
+    campos += ["bfi_raw", "ipa_q1_atribuida", "ipa_respostas", "ipa_score", "ipa_perfil", "tempo_bfi44_s", "tempo_ipa_s"]
 
     novo_arquivo = not os.path.exists(args.output)
 
