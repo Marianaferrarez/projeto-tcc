@@ -66,8 +66,24 @@ IPA_TEXTO_POR_QUESTAO = {
 # Sorteio e construção de prompts
 # ---------------------------------------------------------------------------
 
-def sortear_personalidade():
-    return {dim: random.choice(NIVEIS) for dim in DIMENSOES}
+def sortear_personalidade(modo="multi"):
+    """modo='multi' (padrão): sorteia Baixo/Médio/Alto para os 5 traços,
+    de forma independente (desenho igual ao dataset piloto BFI-10).
+
+    modo='dominante': sorteia 1 dos 5 traços para ser o "traço dominante"
+    do agente (varia Baixo/Médio/Alto); os outros 4 ficam fixos em "Médio".
+    Usado no Experimento B (traço único) para testar se induzir os 5 traços
+    simultaneamente está diluindo/confundindo o sinal de cada traço
+    individual, em comparação com manipular só 1 por vez.
+    """
+    if modo == "multi":
+        return {dim: random.choice(NIVEIS) for dim in DIMENSOES}, None
+    elif modo == "dominante":
+        dominante = random.choice(DIMENSOES)
+        personalidade = {dim: ("Médio" if dim != dominante else random.choice(NIVEIS)) for dim in DIMENSOES}
+        return personalidade, dominante
+    else:
+        raise ValueError(f"modo inválido: {modo!r} (use 'multi' ou 'dominante')")
 
 
 def montar_system_prompt(personalidade):
@@ -269,8 +285,8 @@ def calcular_ipa(letras):
 # Geração de um agente
 # ---------------------------------------------------------------------------
 
-def gerar_agente(agente_id):
-    personalidade = sortear_personalidade()
+def gerar_agente(agente_id, modo="multi"):
+    personalidade, traco_dominante = sortear_personalidade(modo)
     system_prompt = montar_system_prompt(personalidade)
 
     resp_bfi44, notas, t_bfi44 = None, None, None
@@ -293,7 +309,7 @@ def gerar_agente(agente_id):
             break
     letras = [q1_aleatorio] + letras_q2q8 if letras_q2q8 is not None else None
 
-    linha = {"agente_id": agente_id}
+    linha = {"agente_id": agente_id, "traco_dominante": traco_dominante or ""}
 
     for dim in DIMENSOES:
         linha[f"nivel_{dim}"] = personalidade[dim]
@@ -335,6 +351,14 @@ def main():
     parser.add_argument("--n", type=int, required=True, help="Número de agentes a gerar")
     parser.add_argument("--output", required=True, help="Caminho do CSV de saída")
     parser.add_argument("--seed", type=int, default=None, help="Seed para reprodutibilidade do sorteio")
+    parser.add_argument(
+        "--modo", choices=["multi", "dominante"], default="multi",
+        help=(
+            "'multi' (padrão): os 5 traços variam Baixo/Médio/Alto de forma "
+            "independente (Experimento A). 'dominante': só 1 traço (sorteado "
+            "por agente) varia, os outros 4 ficam fixos em Médio (Experimento B)."
+        ),
+    )
     args = parser.parse_args()
 
     if args.seed is not None:
@@ -342,7 +366,7 @@ def main():
 
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
 
-    campos = ["agente_id"]
+    campos = ["agente_id", "traco_dominante"]
     for dim in DIMENSOES:
         campos += [f"nivel_{dim}", f"nivel_{dim}_num"]
     for dim in DIMENSOES:
@@ -354,7 +378,21 @@ def main():
     agente_id_inicial = 0
     if not novo_arquivo:
         with open(args.output, encoding="utf-8") as f:
-            agente_id_inicial = sum(1 for _ in f) - 1  # desconta o cabeçalho
+            linhas_existentes = list(csv.DictReader(f))
+        agente_id_inicial = len(linhas_existentes)
+        # Guarda contra retomar um arquivo com --modo diferente do usado
+        # originalmente (ex.: retomar um dataset do Experimento B sem passar
+        # --modo dominante geraria agentes multi-traço misturados no mesmo
+        # arquivo, corrompendo o experimento).
+        if linhas_existentes:
+            modo_anterior = "dominante" if linhas_existentes[0].get("traco_dominante") else "multi"
+            if modo_anterior != args.modo:
+                sys.exit(
+                    f"ERRO: {args.output} já contém agentes gerados com "
+                    f"--modo {modo_anterior}, mas este comando usa "
+                    f"--modo {args.modo}. Use o mesmo --modo do arquivo "
+                    f"original para retomar, ou escolha outro --output."
+                )
 
     with open(args.output, "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=campos)
@@ -364,12 +402,13 @@ def main():
         inicio_total = time.time()
         for i in range(args.n):
             t0 = time.time()
-            linha = gerar_agente(agente_id_inicial + i)
+            linha = gerar_agente(agente_id_inicial + i, modo=args.modo)
             writer.writerow(linha)
             f.flush()
             dt = time.time() - t0
+            dominante_str = f" dominante={linha['traco_dominante']}" if args.modo == "dominante" else ""
             print(
-                f"[{i + 1}/{args.n}] agente_id={linha['agente_id']} "
+                f"[{i + 1}/{args.n}] agente_id={linha['agente_id']}{dominante_str} "
                 f"perfil_ipa={linha['ipa_perfil']!r} score={linha['ipa_score']!r} "
                 f"({dt:.1f}s)"
             )
