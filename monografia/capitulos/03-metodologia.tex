@@ -64,6 +64,28 @@ equivalente na versão do script usada para gerar o dataset principal --
 atual no repositório foi posteriormente atualizado para uma versão de 44
 itens do instrumento, o BFI-44 -- ver nota abaixo}).
 
+A Tabela \ref{tab:bfi10-resumo} resume os 10 itens e o traço medido por
+cada um; o texto integral das instruções, da escala de resposta e dos
+itens está reproduzido no Anexo \ref{anexo:bfi10}.
+
+\begin{table}[htb]
+    \caption{Resumo dos itens do BFI-10, por traço}
+    \label{tab:bfi10-resumo}
+    \centering
+    \begin{tabular}{clcc}
+        \toprule
+        Traço & Itens (nº) & Item direto & Item reverso \\
+        \midrule
+        Extroversão             & 1, 6  & 6 & 1 \\
+        Amabilidade              & 2, 7  & 2 & 7 \\
+        Consciência              & 3, 8  & 8 & 3 \\
+        Neuroticismo             & 4, 9  & 9 & 4 \\
+        Abertura à Experiência   & 5, 10 & 10 & 5 \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: elaborado pela autora a partir de \citeonline{debortoli2019}, Anexo 3. Texto integral dos itens no Anexo \ref{anexo:bfi10}.}
+\end{table}
+
 O BFI-10 foi mantido como instrumento fixo ao longo de todos os
 experimentos de comparação entre modelos de linguagem (seção
 \ref{sec:selecao-modelo}) -- llama3.2:1b, llama3.2:3b, gemma3:4b e
@@ -88,10 +110,35 @@ Até os dados chegarem, não escrever nenhum resultado do BFI-44 aqui.}
 
 Instrumento de 8 perguntas objetivas (alternativas a-d), adaptado do
 questionário do Banco do Brasil (ANBIMA/IOSCO), conforme reproduzido no
-Anexo 5 de \cite{debortoli2019}. Como o artigo original não publica os
+Anexo \ref{anexo:ipa-perguntas} de \cite{debortoli2019}. A Tabela
+\ref{tab:ipa-temas} resume o tema de cada pergunta -- o enunciado
+completo e as alternativas estão no Anexo \ref{anexo:ipa-perguntas}.
+
+\begin{table}[htb]
+    \caption{Temas das 8 perguntas do IPA}
+    \label{tab:ipa-temas}
+    \centering
+    \begin{tabular}{cl}
+        \toprule
+        Pergunta & Tema \\
+        \midrule
+        1 & Faixa etária (sorteada aleatoriamente, não respondida pelo modelo) \\
+        2 & Percentual do patrimônio que aplicaria em investimentos \\
+        3 & Prazo médio dos investimentos \\
+        4 & Objetivo principal dos investimentos \\
+        5 & Referência de rentabilidade \\
+        6 & Aplicações financeiras de maior conhecimento \\
+        7 & Experiência prévia com ações/Fundo de Ações \\
+        8 & Percentual de perda aceitável no curto prazo \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: elaborado pela autora a partir de \citeonline{debortoli2019}, Anexo 5. Enunciado completo no Anexo \ref{anexo:ipa-perguntas}.}
+\end{table}
+
+Como o artigo original não publica os
 pesos das alternativas nem os cortes de classificação, foi definida uma
-regra própria de pontuação (arquivo \texttt{questionarios/ipa.json},
-campo \texttt{pontuacao\_perfil}):
+regra própria de pontuação (Apêndice \ref{apendice:ipa-pontuacao}; arquivo
+\texttt{questionarios/ipa.json}, campo \texttt{pontuacao\_perfil}):
 
 \begin{itemize}
     \item Cada alternativa vale de 1 a 4 pontos (1 = mais conservador,

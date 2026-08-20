@@ -19,3 +19,5 @@ monografia/*.synctex.gz
 monografia/*.toc
 monografia/*.pdf
 monografia/capitulos/*.aux
+monografia/pretextual/*.aux
+monografia/postextual/*.aux
