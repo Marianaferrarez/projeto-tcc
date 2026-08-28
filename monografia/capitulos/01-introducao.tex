@@ -142,10 +142,14 @@ agentes, medido por um questionário de perfil de investidor (IPA).
     (\texttt{llama3.2:1b}, \texttt{llama3.2:3b}, \texttt{gemma3:4b} e
     \texttt{llama3.1:8b}) quanto à qualidade da indução de personalidade,
     de modo a identificar em que medida o tamanho/família do modelo afeta a
-    validade da simulação.
+    validade da simulação;
+    \item Testar se induzir os 5 traços do Big Five simultaneamente no
+    mesmo agente, em comparação a induzir apenas 1 traço por vez, afeta a
+    qualidade da indução de personalidade ou a força da associação com o
+    escore do IPA.
 \end{enumerate}
 
-\section{Trabalho já realizado e testes complementares em andamento}
+\section{Etapas do trabalho: seleção de modelo, piloto e análise principal}
 \label{sec:trabalho-realizado-intro}
 
 Como etapa preliminar à análise apresentada neste trabalho, foram testados
@@ -164,20 +168,26 @@ modelo de linguagem são pré-requisitos para a validade desse tipo de
 simulação, e que a checagem de manipulação não pode ser tratada como uma
 formalidade dispensável.
 
-\FIXME{PLANO CONFIRMADO COM A MARIANA EM 2026-08-20: o dataset/análise
-baseado em BFI-10 descrito acima (N=300, llama3.1:8b) é um \textbf{estudo
-piloto}. Está em andamento uma nova rodada com uma versão estendida do
-instrumento de autorrelato de personalidade, o BFI-44 (44 itens, ver
-\texttt{questionarios/bfi44.json}), que vai se tornar \textbf{a análise
-principal deste TCC} assim que a Mariana enviar os resultados -- não é
-mais um teste complementar opcional. Quando os dados chegarem: (1)
-reescrever este parágrafo e a Justificativa/Objetivos em torno do BFI-44
-como estudo principal; (2) reposicionar o que hoje é "achado principal"
-(BFI-10) como resultado do estudo piloto, mantido no texto mas
-subordinado à nova análise; (3) os Capítulos \ref{cap:metodologia},
-\ref{cap:resultados} e \ref{cap:discussao} precisam do mesmo tratamento.
-Até lá, NÃO escrever nenhum resultado do BFI-44 aqui -- ele ainda não
-existe (Regra 1 e 4 do CLAUDE.md).}
+O dataset descrito acima, baseado no instrumento de autorrelato BFI-10,
+constitui o \textbf{estudo piloto} deste trabalho (seção
+\ref{sec:bfi10-piloto}) -- foi ele que motivou tanto a escolha do
+\texttt{llama3.1:8b} quanto o primeiro indício do achado central deste
+trabalho, a associação entre Abertura à Experiência e o escore do IPA.
+
+A partir desse piloto, a \textbf{análise principal} deste trabalho migrou
+para um instrumento de autorrelato mais granular, o BFI-44 (44 itens,
+seção \ref{sec:exp-a-b}), com dois desenhos de indução testados: o
+\textbf{Experimento A}, que repete o desenho do piloto (os 5 traços
+induzidos simultaneamente em cada agente) e constitui os resultados
+principais reportados neste trabalho (Capítulo \ref{cap:resultados}); e
+o \textbf{Experimento B}, um teste de robustez metodológica em que cada
+agente tem apenas 1 traço induzido por vez, motivado pela pergunta de se
+a indução simultânea de personalidade dilui o sinal de cada traço
+individual. Os resultados do Experimento A confirmam e fortalecem o
+achado de Abertura à Experiência observado no piloto, e revelam efeitos
+adicionais (Extroversão, Consciência e Neuroticismo) tratados como
+exploratórios por não terem sido confirmados de forma independente no
+Experimento B (Capítulo \ref{cap:discussao}).
 
 \section{Estrutura do trabalho}
 
