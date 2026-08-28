@@ -19,9 +19,28 @@ artificial baseados em modelos de linguagem de grande escala (LLM) recebem,
 via instrução de sistema (\textit{system prompt}), uma personalidade
 induzida segundo o modelo Big Five, e em seguida respondem a dois
 instrumentos — um de autorrelato de personalidade (checagem de manipulação)
-e o Índice de Perfil do Investidor (IPA, variável dependente). \FIXME{
-Enquadrar epistemologicamente: pesquisa quantitativa, exploratória, baseada
-em simulação computacional.}
+e o Índice de Perfil do Investidor (IPA, variável dependente).
+
+Trata-se de uma pesquisa \textbf{quantitativa} -- a relação entre
+personalidade induzida e escore do IPA é testada por meios estatísticos
+(correlação de Spearman e regressão OLS, seção \ref{sec:analise-estatistica}),
+não por análise qualitativa das respostas dos agentes -- e
+\textbf{exploratória}, no sentido de que não há, na literatura de
+finanças comportamentais, um estudo anterior sobre personalidade induzida
+em agentes de IA ao qual este trabalho possa se comparar diretamente; as
+hipóteses de referência (Capítulo \ref{cap:referencial}) vêm de estudos
+com sujeitos humanos, adaptadas por analogia, não de replicação direta de
+um desenho já testado com agentes de IA. O método é o de
+\textbf{simulação computacional controlada}: diferentemente de um
+levantamento ou experimento com sujeitos humanos, o "nível verdadeiro" de
+personalidade de cada agente é conhecido por construção (definido pelo
+sorteio que gera o \textit{prompt}), o que elimina o erro de medida da
+variável independente presente em estudos com autorrelato humano --  ao
+custo de uma validade externa que depende de o LLM realmente incorporar,
+em sua geração de texto, a personalidade descrita no \textit{prompt}
+(daí a necessidade da checagem de manipulação, seção
+\ref{sec:selecao-modelo}, e do teste de robustez do Experimento B, seção
+\ref{sec:exp-a-b}).
 
 \section{Instrumentos}
 
@@ -37,32 +56,66 @@ uma pessoa reservada que evita ser o centro das atenções.
 
 \subsection{Questionário de autorrelato — checagem de manipulação}
 
-\FIXME{PLANO CONFIRMADO 2026-08-20: esta subseção descreve o instrumento
-do \textbf{estudo piloto} (BFI-10). Uma nova rodada com o BFI-44 (44
-itens) está em andamento e vai se tornar a análise \textbf{principal}
-deste TCC assim que a Mariana enviar os resultados -- não é mais um teste
-complementar opcional (ver nota no fim desta subseção). Quando os dados
-chegarem, reescrever esta subseção em torno do BFI-44 como instrumento
-principal e mover a descrição do BFI-10 abaixo para uma subseção
-"Estudo piloto".}
+O instrumento utilizado como checagem de manipulação na análise principal
+deste trabalho é o \textbf{BFI-44} \cite{johndonahuekentle1991}, versão
+completa de 44 itens do \textit{Big Five Inventory}, na tradução e
+validação psicométrica para o português brasileiro de
+\citeonline{andrade2008}, com a mesma escala de concordância de 1
+(discordo totalmente) a 5 (concordo totalmente) usada no BFI-10 (seção
+\ref{sec:bfi10-piloto}). Cada um dos cinco traços é medido por um número
+diferente de itens -- Extroversão e Neuroticismo com 8 cada, Abertura à
+Experiência com 10, Afabilidade e Consciência com 9 cada --, com itens
+diretos e reversos em proporção variável por traço (arquivo
+\texttt{questionarios/bfi44.json}); a pontuação de cada traço é a média
+dos seus itens, já com a reversão aplicada quando necessário (itens
+reversos: escore final = 6 -- resposta, mesma regra do BFI-10).
+Implementação em \texttt{gerar\_agentes.py}, função
+\texttt{calcular\_bfi44}.
 
-O instrumento utilizado como checagem de manipulação no estudo piloto é o
-\textbf{BFI-10}
-\cite{rammstedtjohn2007}, versão reduzida de 10 itens do \textit{Big Five
-Inventory}, com escala de concordância de 1 (discordo totalmente) a 5
-(concordo totalmente). Cada um dos cinco traços do Big Five é medido por 2
-itens -- um com escore direto e outro com escore reverso --, e a pontuação
-da dimensão é a média dos seus 2 itens, já com a reversão aplicada quando
-necessário (itens reversos: escore final = 6 -- resposta). Foi utilizada a
-tradução em português do instrumento reproduzida no Anexo 3 (material
-suplementar S2 Questionnaire) de \cite{debortoli2019}, arquivo
-\texttt{questionarios/bfi10.json}; implementação em
-\texttt{gerar\_agentes.py}, função \texttt{calcular\_bfi10} (ou nome
-equivalente na versão do script usada para gerar o dataset principal --
-\FIXME{confirmar o nome exato da função na versão do script que gerou
-\texttt{resultados/dataset\_llama31\_8b.csv}, já que o \texttt{gerar\_agentes.py}
-atual no repositório foi posteriormente atualizado para uma versão de 44
-itens do instrumento, o BFI-44 -- ver nota abaixo}).
+A Tabela \ref{tab:bfi44-resumo} resume o número de itens por traço; o
+instrumento completo (44 afirmações) não é reproduzido no corpo do texto
+por sua extensão -- está disponível em \texttt{questionarios/bfi44.json}.
+
+\begin{table}[htb]
+    \caption{Número de itens do BFI-44, por traço}
+    \label{tab:bfi44-resumo}
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+        Traço & Itens (total) & Diretos & Reversos \\
+        \midrule
+        Abertura à Experiência & 10 & 8 & 2 \\
+        Afabilidade            & 9  & 5 & 4 \\
+        Consciência             & 9  & 5 & 4 \\
+        Extroversão             & 8  & 5 & 3 \\
+        Neuroticismo            & 8  & 5 & 3 \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: elaborado pela autora a partir de \texttt{questionarios/bfi44.json}.}
+\end{table}
+
+Por ter mais itens por traço que o BFI-10 (2 por traço), o BFI-44 produz
+uma média menos sensível ao ruído de um único item -- foi esse o principal
+motivo para migrar o estudo piloto (BFI-10) para o BFI-44 como instrumento
+da análise principal: uma checagem de manipulação mais granular permite
+distinguir com mais confiança entre "o traço não foi incorporado pelo
+agente" e "o traço foi incorporado, mas 1-2 itens específicos tiveram
+resposta ruidosa" (ver seção \ref{sec:limitacoes-pipeline} sobre o viés de
+itens com formulação invertida, que afeta mais um instrumento curto do que
+um longo).
+
+\subsection{Estudo piloto: BFI-10}
+\label{sec:bfi10-piloto}
+
+Antes da análise principal (BFI-44) descrita acima, foi conduzido um
+estudo piloto com o \textbf{BFI-10} \cite{rammstedtjohn2007}, versão
+reduzida de 10 itens do \textit{Big Five Inventory}, na tradução em
+português reproduzida no Anexo 3 (material suplementar S2 Questionnaire)
+de \cite{debortoli2019}, arquivo \texttt{questionarios/bfi10.json}. Cada
+um dos cinco traços do Big Five é medido por 2 itens -- um com escore
+direto e outro com escore reverso --, e a pontuação da dimensão é a média
+dos seus 2 itens (mesma regra de reversão do BFI-44). Implementação em
+\texttt{gerar\_agentes.py}, função \texttt{calcular\_bfi10}.
 
 A Tabela \ref{tab:bfi10-resumo} resume os 10 itens e o traço medido por
 cada um; o texto integral das instruções, da escala de resposta e dos
@@ -92,19 +145,46 @@ experimentos de comparação entre modelos de linguagem (seção
 llama3.1:8b --, de forma deliberada: manter o mesmo instrumento de checagem
 de manipulação em todos os modelos testados é o que torna válida a
 comparação entre eles; usar instrumentos diferentes para modelos diferentes
-confundiria efeito do modelo com efeito do instrumento.
+confundiria efeito do modelo com efeito do instrumento. Os resultados do
+estudo piloto (dataset \texttt{dataset\_llama31\_8b.csv}, N=300) são
+reportados na seção \ref{sec:resultados-piloto}, e permanecem relevantes
+mesmo após a migração para o BFI-44: foram eles que motivaram a escolha do
+\texttt{llama3.1:8b} como modelo principal (seção
+\ref{sec:selecao-modelo}) e produziram o primeiro indício do achado
+central deste trabalho (Abertura à Experiência), posteriormente
+confirmado com o instrumento mais granular.
 
-\FIXME{O script \texttt{gerar\_agentes.py} atualmente no repositório já
-foi atualizado para usar uma versão de 44 itens do instrumento (BFI-44),
-mas essa versão do script ainda não gerou nenhum dataset -- todos os dados
-analisados neste TCC até agora (o estudo piloto acima) vêm do BFI-10.
-PLANO CONFIRMADO 2026-08-20 com a Mariana: quando o dataset baseado em
-BFI-44 for gerado e ela enviar os resultados, esta seção precisa ser
-reescrita com o BFI-44 como instrumento da análise \textbf{principal}
-(não como adendo) e os capítulos de Resultados/Discussão recalculados em
-torno dele (ver skill \texttt{atualizar-figuras}); o conteúdo atual desta
-seção (BFI-10) deve ser reposicionado como descrição do estudo piloto.
-Até os dados chegarem, não escrever nenhum resultado do BFI-44 aqui.}
+\subsection{Experimentos A e B: indução simultânea vs. isolada de traços}
+\label{sec:exp-a-b}
+
+Além da migração de instrumento (BFI-10 → BFI-44), dois desenhos de
+indução foram testados com o BFI-44, mantendo o mesmo modelo
+(\texttt{llama3.1:8b}) e N=300 em cada um:
+
+\begin{itemize}
+    \item \textbf{Experimento A (multi-traço)}: mesmo desenho do estudo
+    piloto -- os 5 traços variam Baixo/Médio/Alto de forma independente e
+    simultânea em cada agente (seção \ref{sec:desenho-fatorial}). É o
+    dataset da \textbf{análise principal} deste trabalho, reportado no
+    Capítulo \ref{cap:resultados};
+    \item \textbf{Experimento B (traço dominante)}: cada agente tem
+    apenas 1 dos 5 traços sorteado para variar Baixo/Médio/Alto; os
+    outros 4 permanecem fixos em "Médio" no \textit{system prompt}.
+\end{itemize}
+
+O Experimento B não substitui o A -- é um teste de robustez metodológica,
+motivado por uma questão levantada durante a orientação deste trabalho:
+induzir os 5 traços simultaneamente no mesmo \textit{prompt} poderia
+diluir ou confundir o sinal de cada traço individual, em comparação a
+manipular apenas 1 por vez? Se as correlações entre nível induzido e
+autorrelato (checagem de manipulação) forem comparáveis nos dois desenhos,
+isso é evidência de que a indução simultânea -- que é também o desenho
+mais próximo da personalidade humana real, onde os 5 traços coexistem
+sempre em algum nível, e é o desenho adotado por
+\citeonline{debortoli2019} e \citeonline{jiangpengyan2024} -- não
+compromete a qualidade da manipulação. Os resultados dessa comparação
+estão na seção \ref{sec:resultados-exp-b} e são interpretados no Capítulo
+\ref{cap:discussao}.
 
 \subsection{IPA — perfil de investidor (variável dependente)}
 
@@ -157,19 +237,22 @@ não respondida pelo modelo — dado demográfico inaplicável a agentes de IA
 
 \subsection{Justificativa da escolha dos instrumentos}
 
-A escolha do BFI-10 e do IPA como instrumentos deste trabalho -- e não de
-outras versões do Big Five ou de outros questionários de perfil de
-investidor -- foi motivada por três razões principais.
+A escolha dos instrumentos deste trabalho -- e não de outras versões do
+Big Five ou de outros questionários de perfil de investidor -- foi
+motivada por três razões principais, sendo a terceira delas responsável
+pela evolução do instrumento de autorrelato entre o estudo piloto e a
+análise principal (seção \ref{sec:exp-a-b}).
 
-Em primeiro lugar, e mais importante, \textbf{ambos os instrumentos são os
-mesmos utilizados por De Bortoli et al. \cite{debortoli2019}}, o
-artigo-base cujo desenho experimental -- a categorização dos traços do Big
-Five em três níveis (Baixo/Moderado/Alto) -- é adotado diretamente neste
-trabalho (seção \ref{cap:metodologia}). Usar os mesmos instrumentos que o
-artigo de referência permite uma comparação metodologicamente mais direta
-entre os achados deste TCC e os daquele estudo (Capítulo
-\ref{cap:discussao}), o que não seria possível com a mesma precisão caso
-instrumentos diferentes fossem adotados.
+Em primeiro lugar, e mais importante, \textbf{o IPA e a categorização dos
+traços do Big Five em três níveis são os mesmos de De Bortoli et al.
+\cite{debortoli2019}}, o artigo-base cujo desenho experimental é adotado
+diretamente neste trabalho (seção \ref{cap:metodologia}). Isso vale tanto
+para o estudo piloto quanto para a análise principal -- migrar o
+instrumento de \textit{autorrelato} de personalidade (BFI-10 → BFI-44) não
+alterou essa base comum, já que o IPA e a categorização Baixo/Médio/Alto
+permaneceram idênticos nos dois. Usar o mesmo IPA que o artigo de
+referência permite uma comparação metodologicamente mais direta entre os
+achados deste TCC e os daquele estudo (Capítulo \ref{cap:discussao}).
 
 Em segundo lugar, o IPA é um instrumento de \textit{suitability}
 efetivamente utilizado no mercado financeiro brasileiro (adaptado do
@@ -177,17 +260,24 @@ questionário do Banco do Brasil/ANBIMA), o que dá ao instrumento --
 independentemente dos resultados deste trabalho -- relevância prática para
 além do contexto acadêmico (seção \ref{sec:trabalho-realizado-intro}).
 
-Em terceiro lugar, considerações práticas de implementação do pipeline
-favoreceram instrumentos mais curtos e de resposta estruturada. O BFI-10
-tem 10 itens (contra, por exemplo, os 44 itens do BFI-44 -- ver nota
-abaixo), e o IPA é composto por perguntas de múltipla escolha (a-d) em vez
-de escalas abertas ou itens de texto livre. Instrumentos mais curtos e com
-formato de resposta fechado reduzem o custo computacional de gerar
-respostas de cada agente e, sobretudo, tornam o \textit{parsing}
-automático das respostas do LLM -- necessário para calcular os escores de
-cada agente em escala -- mais simples e confiável (seção
-\ref{sec:pipeline}; ver também \texttt{referencias/comparacao\_modelos.md}
-quanto à taxa de erro de \textit{parsing} obtida com esse formato).
+Em terceiro lugar, a escolha do instrumento de \textit{autorrelato} de
+personalidade (o que muda entre piloto e análise principal) refletiu um
+equilíbrio diferente em cada fase entre custo computacional e granularidade
+da checagem de manipulação. O BFI-10 (10 itens, o mesmo de De Bortoli et
+al.) foi usado como instrumento fixo durante a fase de \textbf{comparação
+entre 4 modelos de linguagem} (seção \ref{sec:selecao-modelo}): com 4
+modelos a testar, um instrumento mais curto reduzia o custo computacional
+de gerar respostas e simplificava o \textit{parsing} automático necessário
+para calcular os escores em escala (seção \ref{sec:pipeline}; ver
+\texttt{referencias/comparacao\_modelos.md} quanto à taxa de erro de
+\textit{parsing} obtida com esse formato). Uma vez concluída essa
+comparação e definido o \texttt{llama3.1:8b} como modelo único da análise
+principal, esse motivo para preferir um instrumento curto deixou de se
+aplicar -- restava rodar o pipeline uma única vez, não repeti-lo por
+modelo --, e a granularidade adicional do BFI-44 (mais itens por traço,
+seção \ref{sec:exp-a-b}) passou a valer o custo computacional extra,
+motivando a migração do instrumento de autorrelato para a análise
+principal.
 
 \section{Pipeline de geração dos agentes}
 \label{sec:pipeline}
@@ -208,13 +298,17 @@ o pipeline executa:
 \end{enumerate}
 
 \subsection{Desenho experimental: sorteio aleatório em vez de fatorial}
+\label{sec:desenho-fatorial}
 
 Com 5 dimensões x 3 níveis, um desenho fatorial completo teria $3^5 = 243$
 combinações -- inviável de repetir um número razoável de vezes dentro do
 tempo disponível. Optou-se por sortear cada traço de forma independente por
 agente, permitindo tratar o nível induzido como variável ordinal (1/2/3) e
 usar todos os N agentes em uma única análise de correlação/regressão sobre
-os 5 traços simultaneamente.
+os 5 traços simultaneamente. Esse é o desenho do estudo piloto e do
+Experimento A (seção \ref{sec:exp-a-b}); o Experimento B usa uma variação
+desse sorteio em que apenas 1 traço, também escolhido por sorteio, varia
+por agente.
 
 \subsection{Variáveis do estudo}
 
@@ -237,13 +331,63 @@ personalidade e perfil de investidor.
 \section{Seleção do modelo de linguagem}
 \label{sec:selecao-modelo}
 
-\FIXME{Desenvolver a partir de \texttt{referencias/comparacao\_modelos.md}:
-descrever os 4 modelos testados (llama3.2:1b, llama3.2:3b, gemma3:4b,
-llama3.1:8b), os critérios de comparação (checagem de manipulação,
-distribuição do IPA, R\textsuperscript{2} da OLS) e a decisão final pelo
-llama3.1:8b como dataset principal (Tabela \FIXME{referenciar tabela
-comparativa}). Considere incluir a Tabela 6 de comparacao\_modelos.md como
-tabela formal do capítulo (usar \texttt{booktabs}).}
+Antes de fixar o modelo para a análise principal, quatro modelos de
+linguagem foram testados quanto à qualidade da indução de personalidade,
+todos com o mesmo instrumento de checagem (BFI-10) e o mesmo
+\textit{system prompt}: \texttt{llama3.2:1b} (1,2B parâmetros),
+\texttt{llama3.2:3b} (3,2B), \texttt{gemma3:4b} (4,3B) e
+\texttt{llama3.1:8b} (8,0B). Os três primeiros foram executados
+localmente via CPU; o \texttt{llama3.1:8b}, por exigir mais capacidade
+computacional, foi executado no Google Colab com GPU NVIDIA T4 (seção
+\ref{sec:pipeline}).
+
+A Tabela \ref{tab:comparacao-modelos} resume os critérios de comparação.
+O critério decisivo foi a checagem de manipulação: o \texttt{llama3.2:1b}
+não incorporou nenhum dos 5 traços de forma estatisticamente detectável e
+foi descartado; o \texttt{llama3.2:3b} incorporou parcialmente (3 dos 5
+traços, com Abertura à Experiência e Extroversão especialmente fracos,
+$\rho$=0,077 e $\rho$=0,185 respectivamente); o \texttt{gemma3:4b}, testado apenas
+em piloto reduzido (N=30) por apresentar viés de conservadorismo
+acentuado (60\% dos agentes classificados como Conservador, 0\% como
+Arrojado), incorporou os 5 traços mas com uma distribuição de perfil IPA
+pouco variável para fins de análise estatística; e o \texttt{llama3.1:8b}
+foi o único modelo com manipulação forte e significativa nos 5 traços
+simultaneamente, além do maior poder explicativo (R²) e da maior
+variância no escore do IPA -- pré-requisitos para que os efeitos de
+personalidade sobre o IPA, se existentes, tenham chance de ser detectados
+com significância estatística.
+
+\begin{table}[htb]
+    \caption{Comparação entre os 4 modelos de linguagem testados}
+    \label{tab:comparacao-modelos}
+    \centering
+    \small
+    \begin{tabular}{lcccc}
+        \toprule
+        Critério & \texttt{llama3.2:1b} & \texttt{llama3.2:3b} & \texttt{gemma3:4b} & \texttt{llama3.1:8b} \\
+        \midrule
+        Manipulação (5 traços)     & Falha total    & Parcial (3/5)  & Boa (5/5, N=30) & \textbf{Forte (5/5)} \\
+        Manipulação -- Abertura    & $\sim$0,09 n.s. & 0,077 n.s.    & 0,629***        & \textbf{0,739***} \\
+        \% Arrojado no IPA         & 2\%            & 9\%            & 0\%             & \textbf{17\%} \\
+        Desvio padrão IPA (Q2--Q8) & $\sim$1,5      & 1,99           & 1,64            & \textbf{2,74} \\
+        R² do modelo (OLS)         & --             & 0,067          & -- (N=30)       & \textbf{0,169} \\
+        Traços significativos      & Nenhum         & Abertura       & Extroversão (N=30) & \textbf{Abertura + Extroversão} \\
+        Viés de resposta           & Centralidade   & Centralidade   & Conservadorismo & \textbf{Centralidade (atenuado)} \\
+        Velocidade                 & $\sim$45s/CPU  & $\sim$45s/CPU  & $\sim$55s/CPU   & \textbf{$\sim$3,6s/GPU} \\
+        N gerado                   & 316            & 299            & 30 (piloto)     & \textbf{300} \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: elaborado pela autora a partir de \texttt{referencias/comparacao\_modelos.md}. Todos os valores de manipulação e R² referem-se ao estudo piloto (BFI-10, seção \ref{sec:bfi10-piloto}), etapa em que a comparação entre modelos foi conduzida.}
+\end{table}
+
+A progressão 1b → 3b → 8b mostra melhora sistemática e consistente dentro
+da própria família Llama em todos os critérios -- manipulação,
+variância do IPA e poder explicativo --, o que reforça a interpretação de
+que o tamanho do modelo, e não apenas a família, é determinante para a
+validade deste tipo de simulação (discutido em maior profundidade no
+Capítulo \ref{cap:discussao}). O \texttt{llama3.1:8b} foi portanto adotado
+como modelo único tanto para o estudo piloto (BFI-10) quanto para os
+Experimentos A e B (BFI-44, seção \ref{sec:exp-a-b}).
 
 \section{Limitações conhecidas do pipeline}
 \label{sec:limitacoes-pipeline}
@@ -259,16 +403,60 @@ tabela formal do capítulo (usar \texttt{booktabs}).}
     Abertura à Experiência em modelos menores (ver seção
     \ref{sec:selecao-modelo});
     \item \textbf{Temperatura fixa em 0,7}: introduz variabilidade entre
-    execuções -- \FIXME{discutir se/como isso foi controlado (seed fixo para
-    o sorteio de personalidade, mas não necessariamente para a geração de
-    texto do LLM).}
+    execuções, ou seja, dois agentes com o mesmo nível de personalidade
+    induzido podem gerar respostas diferentes aos questionários. O
+    parâmetro \texttt{--seed} do \texttt{gerar\_agentes.py} controla
+    apenas o sorteio dos níveis de personalidade de cada agente (tornando
+    reprodutível \textit{quais} combinações de traços foram geradas), não
+    a geração de texto do LLM em si -- não há, portanto, controle de
+    semente sobre a variabilidade introduzida pela temperatura. Essa
+    variabilidade é tratada como ruído amostral, absorvido pelo tamanho
+    da amostra (N=300) e pelos testes de significância estatística, e não
+    foi isolada ou quantificada separadamente (ver Capítulo
+    \ref{cap:conclusao} quanto a réplicas com \textit{seeds}/temperaturas
+    diferentes como direção de trabalho futuro).
 \end{itemize}
 
 \section{Análise estatística}
+\label{sec:analise-estatistica}
 
-\FIXME{Descrever formalmente os métodos usados: correlação de Spearman
-(nível induzido x escore IPA, por traço) e regressão OLS com os 5 traços
-como regressores simultâneos (replicando a abordagem de
-\cite{jiangpengyan2024}). Especificar software/bibliotecas usadas (ver
-\texttt{analise\_resultados.ipynb}) e nível de significância adotado
-(provavelmente $\alpha = 0{,}05$).}
+Dois métodos estatísticos foram aplicados a cada um dos três datasets
+deste trabalho (estudo piloto, Experimento A e Experimento B), sempre
+sobre os agentes com perfil IPA válido (Conservador, Moderado ou
+Arrojado):
+
+\begin{enumerate}
+    \item \textbf{Correlação de Spearman} ($\rho$) entre o nível de
+    personalidade induzido (1/2/3) e o escore do IPA (soma das perguntas
+    2 a 8, variando de 7 a 28), calculada separadamente para cada um dos
+    5 traços. A correlação de Spearman, não paramétrica, foi preferida à
+    de Pearson por não assumir relação linear nem distribuição normal
+    dos resíduos, adequada a uma variável independente ordinal de apenas
+    3 níveis;
+    \item \textbf{Regressão linear múltipla (OLS)}, com o escore do IPA
+    como variável dependente e os 5 níveis de personalidade induzidos
+    (como variáveis numéricas 1/2/3) como regressores simultâneos,
+    replicando a abordagem adotada por \citeonline{jiangpengyan2024}. Ao
+    contrário da correlação de Spearman por traço, a regressão OLS
+    estima o efeito de cada traço \textit{controlando} pelos demais,
+    permitindo distinguir um efeito próprio de um traço de um efeito
+    decorrente apenas de sua correlação com outro traço mais relevante.
+\end{enumerate}
+
+Os dois métodos foram aplicados adicionalmente ao par (nível induzido,
+escore do autorrelato de personalidade) de cada traço, para a checagem de
+manipulação (seção \ref{sec:selecao-modelo}). No Experimento B, a mesma
+correlação de Spearman foi calculada também de forma estratificada --
+apenas entre os agentes em que aquele traço específico era o "traço
+dominante" (seção \ref{sec:exp-a-b}) --, já que a maioria dos agentes tem
+cada traço individual fixo em "Médio" e portanto sem variância a
+correlacionar.
+
+O nível de significância adotado em todo o trabalho é $\alpha=0,05$;
+resultados são reportados com três níveis de significância convencionais
+(* $p<0,05$; ** $p<0,01$; *** $p<0,001$; "n.s." para $p \geq 0,05$). As
+análises foram implementadas em Python, com as bibliotecas
+\texttt{pandas} (manipulação dos dados), \texttt{scipy.stats}
+(\texttt{spearmanr}) e \texttt{statsmodels} (\texttt{OLS}) -- ver
+\texttt{analise\_resultados.ipynb} (estudo piloto) e
+\texttt{analise\_experimentos\_bfi44.ipynb} (Experimentos A e B).

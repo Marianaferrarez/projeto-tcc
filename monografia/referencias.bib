@@ -35,19 +35,26 @@
   number  = {1},
   pages   = {203--212},
   doi     = {10.1016/j.jrp.2006.02.001},
-  note    = {Instrumento original do BFI-10 -- é o que efetivamente gerou os dados analisados neste TCC (confirmado em 2026-08-11 pelo campo bfi\_raw dos CSVs em resultados/, que tem 10 notas). A tradução em português usada no pipeline vem de debortoli2019, Anexo 3.}
+  note    = {Instrumento original do BFI-10 -- usado no estudo PILOTO deste TCC (dataset\_llama31\_8b.csv, confirmado em 2026-08-11 pelo campo bfi\_raw dos CSVs, que tem 10 notas). A análise principal, a partir de 2026-08-27, usa o BFI-44 (ver johndonahuekentle1991); o piloto continua reportado no texto, subordinado à análise principal. A tradução em português do BFI-10 usada no pipeline vem de debortoli2019, Anexo 3.}
 }
 
-% BFI-44 (44 itens): versão mais recente do questionário, já implementada
-% em gerar_agentes.py (questionarios/bfi44.json), mas que AINDA não gerou
-% nenhum dataset em resultados/ -- não citar como instrumento usado nos
-% capítulos de Metodologia/Resultados até que isso mude.
-% PLANO CONFIRMADO COM A MARIANA EM 2026-08-20: quando esse dataset for
-% gerado e ela enviar os resultados, o BFI-44 vira o instrumento da
-% análise PRINCIPAL do TCC (o BFI-10 acima passa a descrever o estudo
-% piloto) -- não é mais um teste complementar opcional. Adicionar aqui a
-% referência do instrumento (John, Donahue & Kentle, 1991 e/ou John &
-% Srivastava, 1999) nesse momento.
+@techreport{johndonahuekentle1991,
+  author      = {John, Oliver P. and Donahue, Elizabeth M. and Kentle, Robert L.},
+  title       = {The {Big Five} Inventory},
+  institution = {Institute of Personality and Social Research, University of California},
+  address     = {Berkeley, CA},
+  year        = {1991},
+  note        = {VERIFICAR: dados retirados do campo "fonte" de questionarios/bfi44.json (não de um PDF conferido nesta conversa) -- instrumento original do BFI-44 (44 itens), efetivamente usado nos Experimentos A e B a partir de 2026-08-27. Confirmar antes da entrega final (ver Regra 2 do CLAUDE.md).}
+}
+
+@phdthesis{andrade2008,
+  author  = {Andrade, Juliana Moreira},
+  title   = {Evidências de validade do inventário dos cinco grandes fatores de personalidade para o {Brasil}},
+  school  = {Universidade de Brasília},
+  address = {Brasília, DF},
+  year    = {2008},
+  note    = {VERIFICAR: dados retirados do campo "fonte" de questionarios/bfi44.json (não de um PDF conferido nesta conversa) -- validação psicométrica brasileira do BFI-44, tradução efetivamente usada no pipeline (questionarios/bfi44.json). Confirmar antes da entrega final (ver Regra 2 do CLAUDE.md).}
+}
 
 % ----------------------------------------------------------------------------
 % Fundamentação teórica: personalidade e modelo Big Five (referencial
@@ -84,7 +91,7 @@
   edition   = {2},
   year      = {1999},
   pages     = {102--138},
-  note      = {VERIFICAR: edição e páginas exatas contra a fonte. Citação geral sobre a taxonomia Big Five (não é a citação do instrumento BFI-44, que não é usado neste TCC -- ver nota acima).}
+  note      = {VERIFICAR: edição e páginas exatas contra a fonte. Citação geral sobre a taxonomia Big Five -- não é a citação do instrumento BFI-44 em si (esse é johndonahuekentle1991); esta entrada é sobre a teoria dos cinco fatores, não sobre um questionário específico.}
 }
 
 @techreport{cvm539_2013,
