@@ -16,7 +16,12 @@ NIVEL_ORDEM = ['Baixo', 'Médio', 'Alto']
 PERFIL_ORDEM = ['Conservador', 'Moderado', 'Arrojado']
 CORES = {'Conservador': '#E74C3C', 'Moderado': '#F5B041', 'Arrojado': '#27AE60'}
 
-df = pd.read_csv('resultados/dataset_llama31_8b.csv')
+# Dataset principal: Experimento A (BFI-44, multi-traço, N=300).
+# dataset_llama31_8b.csv (BFI-10) é o estudo piloto -- suas figuras foram
+# preservadas como fig*_piloto.png antes de rodar este script pela primeira
+# vez com o dataset novo (2026-08-28). Se precisar regenerar as figuras do
+# piloto, troque a linha abaixo temporariamente.
+df = pd.read_csv('resultados/exp_a_bfi44_multitraco_8b.csv')
 df = df[df['ipa_perfil'].isin(PERFIL_ORDEM)].copy()
 df['ipa_score_sem_q1'] = df['ipa_score'] - df['ipa_q1_atribuida'].map({'a':4,'b':3,'c':2,'d':1})
 
@@ -49,6 +54,35 @@ plt.tight_layout(pad=0.3)
 plt.savefig(f'{OUTDIR}/fig1_spearman.png', dpi=150, bbox_inches='tight', pad_inches=0.15)
 plt.close()
 print('fig1 ok')
+
+
+# ── Fig 2: Boxplots (escore IPA por nível induzido, um painel por traço) ────
+# NOTA: este bloco não existia no regen_figs.py apesar de fig2_boxplots.png
+# já existir no repo -- reconstruído em 2026-08-28 a partir do estilo dos
+# demais gráficos deste script (ver commit "Migrar figuras principais...").
+fig_b, axes_b = plt.subplots(1, 5, figsize=(15, 4.0), sharey=True)
+for ax, trait, short in zip(axes_b, DIMS, [d.replace('à Experiência', '\nà Experiência') for d in DIMS]):
+    dados = [df[df[f'nivel_{trait}'] == n]['ipa_score_sem_q1'].values for n in NIVEL_ORDEM]
+    bp = ax.boxplot(dados, tick_labels=NIVEL_ORDEM, patch_artist=True, widths=0.55,
+                     medianprops=dict(color='#1F3864', linewidth=2),
+                     flierprops=dict(marker='o', markersize=3, alpha=0.5))
+    for patch in bp['boxes']:
+        patch.set_facecolor('#AED6F1')
+        patch.set_alpha(0.85)
+    r, p = stats.spearmanr(df[f'nivel_{trait}_num'], df['ipa_score_sem_q1'])
+    sig = '***' if p < 0.001 else ('**' if p < 0.01 else ('*' if p < 0.05 else 'n.s.'))
+    ax.set_title(f'{short}\nρ={r:+.3f} {sig}', fontsize=10, fontweight='bold',
+                 color='#1F3864' if p < 0.05 else '#888888')
+    ax.tick_params(axis='x', labelsize=9)
+    ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
+    if ax is axes_b[0]:
+        ax.set_ylabel('Escore IPA (Q2–Q8)', fontsize=10)
+fig_b.suptitle('Distribuição do escore IPA por nível induzido — llama3.1:8b (N=%d)' % len(df),
+               fontsize=12, fontweight='bold', color='#1F3864', y=1.02)
+plt.tight_layout(pad=0.5)
+plt.savefig(f'{OUTDIR}/fig2_boxplots.png', dpi=150, bbox_inches='tight', pad_inches=0.15)
+plt.close()
+print('fig2 ok')
 
 
 # ── Fig 3: OLS ───────────────────────────────────────────────────────────────
@@ -100,6 +134,15 @@ plt.close()
 print('fig4 ok')
 
 
+# ── Fig 5, 6, 7: ATENÇÃO -- têm ρ HARDCODED como texto (não recalculado a
+# partir de df) e fig5/fig7 assumem especificamente que só Abertura e
+# Extroversão são significativos, o que era verdade no piloto BFI-10 mas
+# não é mais com o Experimento A (4 dos 5 traços significativos agora).
+# NÃO rode esta parte do script no dataset atual sem reescrever -- os
+# fig5/6/7 atuais em resultados/figuras/ continuam sendo os do piloto
+# (preservados como fig*_piloto.png antes desta migração, 2026-08-28) e
+# não foram substituídos. Regenerar para o Experimento A fica como
+# trabalho pendente, não crítico para o texto do TCC.
 # ── Fig 5: barras empilhadas (2 traços) ──────────────────────────────────────
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
 for ax, trait, rho in zip(axes, ['Abertura à Experiência', 'Extroversão'], ['+0,326', '+0,221']):
