@@ -218,7 +218,7 @@ completo e as alternativas estão no Anexo \ref{anexo:ipa-perguntas}.
 Como o artigo original não publica os
 pesos das alternativas nem os cortes de classificação, foi definida uma
 regra própria de pontuação (Apêndice \ref{apendice:ipa-pontuacao}; arquivo
-\texttt{questionarios/ipa.json}, campo \texttt{pontuacao\_perfil}):
+\texttt{questionarios/\allowbreak ipa.json}, campo \texttt{pontuacao\_perfil}):
 
 \begin{itemize}
     \item Cada alternativa vale de 1 a 4 pontos (1 = mais conservador,
@@ -361,7 +361,7 @@ com significância estatística.
     \caption{Comparação entre os 4 modelos de linguagem testados}
     \label{tab:comparacao-modelos}
     \centering
-    \small
+    \resizebox{\textwidth}{!}{%
     \begin{tabular}{lcccc}
         \toprule
         Critério & \texttt{llama3.2:1b} & \texttt{llama3.2:3b} & \texttt{gemma3:4b} & \texttt{llama3.1:8b} \\
@@ -376,7 +376,8 @@ com significância estatística.
         Velocidade                 & $\sim$45s/CPU  & $\sim$45s/CPU  & $\sim$55s/CPU   & \textbf{$\sim$3,6s/GPU} \\
         N gerado                   & 316            & 299            & 30 (piloto)     & \textbf{300} \\
         \bottomrule
-    \end{tabular}
+    \end{tabular}%
+    }
     \legend{Fonte: elaborado pela autora a partir de \texttt{referencias/comparacao\_modelos.md}. Todos os valores de manipulação e R² referem-se ao estudo piloto (BFI-10, seção \ref{sec:bfi10-piloto}), etapa em que a comparação entre modelos foi conduzida.}
 \end{table}
 
