@@ -41,12 +41,12 @@ estudo (Estados Unidos, Austrália e Alemanha). Os autores deste segundo
 artigo decompõem o mecanismo por trás desse efeito: ao contrário do
 Neuroticismo, cujo efeito passa pela leitura pessimista do cenário
 econômico, o efeito de Abertura à Experiência não depende de crenças
-sobre o mercado -- decorre de uma disposição mais direta a aceitar risco,
+sobre o mercado: decorre de uma disposição mais direta a aceitar risco,
 independentemente de como o investidor avalia as perspectivas econômicas
 (seção \ref{cap:referencial}).
 
-Esse padrão -- o mesmo traço, na mesma direção, em três contextos
-metodologicamente distintos -- é uma evidência relevante de robustez,
+Esse padrão, o mesmo traço na mesma direção em três contextos
+metodologicamente distintos, é uma evidência relevante de robustez,
 embora não uma prova. As três amostras diferem em praticamente tudo que
 poderia gerar um resultado espúrio: sujeitos (estudantes brasileiros;
 investidores reais americanos, majoritariamente homens brancos com mais
@@ -59,7 +59,7 @@ efeito que se sustenta apesar dessa variação tem menor probabilidade de
 ser um artefato de amostra, de instrumento ou de escolha estatística
 específica de um dos três estudos. Ao mesmo tempo, essa convergência não
 deve ser lida como evidência de que o agente de IA ``possui'' uma
-disposição psicológica real ao risco equivalente à humana -- ela mostra,
+disposição psicológica real ao risco equivalente à humana; ela mostra,
 de forma mais modesta, que o pipeline de indução e mensuração deste
 trabalho é capaz de reproduzir, ao menos para este traço, uma relação já
 bem estabelecida na literatura, o que funciona também como uma validação
@@ -71,12 +71,12 @@ capítulo.
 (traço não significativo naquele estudo) e está apenas parcialmente
 alinhada com \citeonline{jiangpengyan2024}, que encontram Extroversão
 associada a expectativas mais otimistas sobre o mercado, mas sem efeito
-significativo sobre a alocação real em ações -- ou seja, o mecanismo que
+significativo sobre a alocação real em ações; ou seja, o mecanismo que
 Jiang et al. relatam para Extroversão é indireto e não se traduz em
 comportamento, enquanto neste trabalho o efeito sobre o escore do IPA é
 direto e significativo (coeficiente 1,19, p $<$ 0,001, Tabela
 \ref{tab:ols}). Duas observações relativizam esse achado. Primeiro, o
-efeito só emergiu no modelo \texttt{llama3.1:8b} -- no
+efeito só emergiu no modelo \texttt{llama3.1:8b}: no
 \texttt{llama3.2:3b}, com manipulação de Extroversão mais fraca
 ($\rho$=0,185), Extroversão não é significativa (Tabela
 \ref{tab:comparacao-modelos}), o que é consistente tanto com a
@@ -86,7 +86,7 @@ quando o modelo tem manipulação forte o bastante para gerar variância
 suficiente na variável dependente. Segundo, e mais diretamente, o
 Experimento B (traço isolado, seção \ref{sec:exp-a-b}) não confirma este
 achado com significância estatística ($\rho$=0,242, p=0,070, N=57, Tabela
-\ref{tab:ipa-exp-b}) -- a magnitude é parecida à do Experimento A (0,340),
+\ref{tab:ipa-exp-b}), embora a magnitude seja parecida à do Experimento A (0,340),
 o que sugere que a perda de significância pode refletir apenas o N bem
 menor por traço no desenho isolado, não a ausência do efeito (discutido
 em detalhe na seção \ref{sec:discussao-exp-b}). Por essas duas razões,
@@ -111,20 +111,20 @@ artigos-base para esses dois traços: de De Bortoli et al. por encontrar
 efeito onde eles não encontraram, e de Jiang et al. por encontrar o sinal
 oposto ao deles. Não há, neste trabalho, dados que permitam decidir entre
 duas explicações concorrentes para esse padrão: (i) o mecanismo humano
-que Jiang et al. descrevem para Neuroticismo -- leitura mais pessimista
-do cenário econômico, que reduz alocação em ações -- pode simplesmente
+que Jiang et al. descrevem para Neuroticismo (leitura mais pessimista
+do cenário econômico, que reduz alocação em ações) pode simplesmente
 não se manifestar da mesma forma em um agente de LLM, cujas "crenças"
 sobre o mercado não são geradas pelos mesmos processos cognitivos
 descritos na literatura de finanças comportamentais; ou (ii) a descrição
 de personalidade usada no \textit{prompt} para Consciência e Neuroticismo
 (perfis\_personalidade.json) pode estar sendo interpretada pelo modelo de
-um modo que favorece respostas mais decididas/arrojadas no IPA -- por
+um modo que favorece respostas mais decididas/arrojadas no IPA: por
 exemplo, se o modelo associa "alta Consciência" (organização, disciplina,
 orientação a objetivos) a uma postura mais assertiva de investimento, em
 vez de à cautela esperada pela literatura humana. O Experimento B (seção
 \ref{sec:discussao-exp-b}) mostra que, isolados, nenhum dos dois traços
 mantém significância estatística, e Neuroticismo inverte de sinal
-novamente ($\rho$=$-$0,116, Tabela \ref{tab:ipa-exp-b}) -- entre os
+novamente ($\rho$=$-$0,116, Tabela \ref{tab:ipa-exp-b}). Entre os
 quatro traços significativos no Experimento A, esses dois são os que
 menos se sustentam quando testados de forma isolada, o que pesa a favor
 de tratá-los com mais cautela do que Abertura à Experiência e até mesmo
@@ -133,7 +133,7 @@ Extroversão.
 \textbf{Amabilidade} é o único traço sem nenhuma divergência a discutir:
 não apresentou efeito significativo em nenhum dos três datasets deste
 trabalho (piloto, Experimento A ou Experimento B, isolado ou não), o que
-é consistente com os dois artigos-base -- Amabilidade também não é
+é consistente com os dois artigos-base: Amabilidade também não é
 significativa em \citeonline{debortoli2019} e tem "papel mínimo" em
 \citeonline{jiangpengyan2024}. Dos cinco traços investigados, é o único
 em que os quatro estudos (os dois artigos-base e os dois desenhos deste
@@ -144,24 +144,24 @@ trabalho) concordam integralmente.
 
 O Experimento B foi motivado por uma pergunta metodológica levantada
 durante a orientação deste trabalho: será que induzir os 5 traços do Big
-Five simultaneamente no mesmo \textit{prompt} -- o desenho do Experimento
+Five simultaneamente no mesmo \textit{prompt}, o desenho do Experimento
 A, herdado da forma como a personalidade é medida em sujeitos humanos nos
 dois artigos-base, que sempre possuem os 5 traços presentes em algum
-nível -- dilui ou confunde o sinal de cada traço individual, em
+nível, dilui ou confunde o sinal de cada traço individual, em
 comparação a manipular apenas 1 traço por vez? O Experimento B testa essa
 possibilidade diretamente, mantendo modelo e instrumento fixos e variando
 apenas o desenho de indução (seção \ref{sec:exp-a-b}).
 
 A resposta, com os dados deste trabalho, é dividida em duas partes. Na
-\textbf{checagem de manipulação} -- ou seja, na capacidade do modelo de
-incorporar corretamente o nível de personalidade pedido --, os dois
+\textbf{checagem de manipulação}, ou seja, na capacidade do modelo de
+incorporar corretamente o nível de personalidade pedido, os dois
 desenhos produzem resultados praticamente idênticos (Tabela
 \ref{tab:manipulacao-exp-b}, Figura \ref{fig:exp-ab-manipulacao}): a correlação entre nível induzido e
 autorrelato varia entre 0,81 e 0,93 tanto com os 5 traços variando juntos
 quanto com apenas 1 variando isoladamente, sem diferença sistemática a
 favor de nenhum dos dois desenhos. Isso é evidência direta \textbf{contra}
 a hipótese de que a indução simultânea prejudica a capacidade do modelo
-de incorporar cada traço -- se houvesse esse tipo de interferência, seria
+de incorporar cada traço: se houvesse esse tipo de interferência, seria
 razoável esperar uma checagem de manipulação mais fraca no Experimento A
 (5 traços competindo por "atenção" no mesmo \textit{prompt}) do que no B
 (1 traço isolado), o que não se observa.
@@ -169,22 +169,22 @@ razoável esperar uma checagem de manipulação mais fraca no Experimento A
 Já na \textbf{ligação com o escore do IPA} (Tabela \ref{tab:ipa-exp-b},
 Figura \ref{fig:exp-ab-ipa}), o resultado é mais heterogêneo por traço. Abertura à Experiência não só
 se mantém significativa isolada como fica mais forte ($\rho$=0,792 contra
-0,530 no Experimento A) -- o achado mais robusto deste trabalho continua
+0,530 no Experimento A); o achado mais robusto deste trabalho continua
 robusto sob o desenho alternativo. Os outros quatro traços, no entanto,
 perdem significância estatística quando isolados, incluindo os três que
 emergiram como novidade no Experimento A (Extroversão, Consciência e
 Neuroticismo, seção anterior). A explicação mais provável para essa
-perda não é interferência entre traços -- que já foi descartada pela
-checagem de manipulação idêntica nos dois desenhos --, e sim
+perda não é interferência entre traços, já descartada pela
+checagem de manipulação idêntica nos dois desenhos, e sim
 \textbf{poder estatístico}: o Experimento B tem, para cada traço
 individual, entre 49 e 69 agentes (só os agentes em que aquele traço foi
 sorteado como dominante), contra 300 no Experimento A. Para Extroversão,
 por exemplo, a magnitude do efeito é semelhante nos dois desenhos (0,340
-no A, 0,242 no B) -- a diferença é se esse coeficiente atinge o limiar de
+no A, 0,242 no B); a diferença é se esse coeficiente atinge o limiar de
 significância com N=300 ou com N=57, não necessariamente se o efeito
 existe. Neuroticismo é a exceção mais chamativa, invertendo de sinal
 entre os dois desenhos (positivo no A, negativo no B, Tabela
-\ref{tab:ipa-exp-b}) -- com N=69, essa inversão é compatível com
+\ref{tab:ipa-exp-b}); com N=69, essa inversão é compatível com
 instabilidade de amostra pequena, mas também reforça que esse é o traço
 com evidência menos consistente entre todos os testados neste trabalho.
 
@@ -195,7 +195,7 @@ que foi implementado aqui (N pequeno por traço), \textbf{não tem poder
 estatístico suficiente para confirmar ou refutar com segurança} os
 achados secundários do Experimento A. Isso reforça a robustez de Abertura
 à Experiência como o achado central deste trabalho e recomenda cautela
-específica na interpretação de Extroversão, Consciência e Neuroticismo --
+específica na interpretação de Extroversão, Consciência e Neuroticismo,
 tratados aqui como achados exploratórios do desenho principal, não
 confirmados de forma independente.
 
@@ -205,17 +205,17 @@ Além da comparação entre desenhos de indução (seção anterior), a
 comparação entre os 4 modelos de linguagem testados (Tabela
 \ref{tab:comparacao-modelos}, seção \ref{sec:selecao-modelo}) é, em si,
 um resultado deste trabalho: mostra que a qualidade da indução de
-personalidade não é uniforme entre modelos, e que essa qualidade -- não
-apenas o tamanho do modelo isoladamente -- é pré-requisito para
+personalidade não é uniforme entre modelos, e que essa qualidade, não
+apenas o tamanho do modelo isoladamente, é pré-requisito para
 interpretar qualquer efeito sobre o IPA. O caso mais claro é Abertura à
 Experiência: não significativa no \texttt{llama3.2:1b} ($\rho\approx$0,09
 n.s.) nem no \texttt{llama3.2:3b} ($\rho$=0,077 n.s.) na checagem de
 manipulação, e por consequência também não significativa na relação com
-o IPA nesses dois modelos -- mas fortemente incorporada no
+o IPA nesses dois modelos, mas fortemente incorporada no
 \texttt{llama3.1:8b} ($\rho$=0,739 no piloto BFI-10; 0,913 no Experimento
 A com BFI-44), onde o efeito sobre o IPA finalmente emerge com
 significância. A interpretação mais direta é que os modelos menores não
-"desconfirmam" a relação entre Abertura e perfil de investidor -- eles
+"desconfirmam" a relação entre Abertura e perfil de investidor: eles
 simplesmente falham em incorporar o traço de forma detectável, tornando
 impossível testar a relação com esses dados. Sem a checagem de
 manipulação, um resultado não significativo em um modelo pequeno poderia
@@ -229,11 +229,11 @@ Os quatro modelos testados apresentam vieses de resposta ao IPA que
 independem da personalidade induzida. O mais consistente é o
 \textbf{viés de centralidade}: os modelos da família Llama concentram
 respostas no perfil Moderado, em proporção que diminui à medida que o
-modelo cresce -- aproximadamente 96\% no \texttt{llama3.2:1b}, 90\% no
+modelo cresce: aproximadamente 96\% no \texttt{llama3.2:1b}, 90\% no
 \texttt{llama3.2:3b} e 78\% no \texttt{llama3.1:8b} (estudo piloto,
 BFI-10). No Experimento A (BFI-44), o mesmo modelo (\texttt{llama3.1:8b})
 concentrou 82,3\% dos agentes no perfil Moderado (Tabela
-\ref{tab:distribuicao-ipa}) -- proporção semelhante à do piloto, o que
+\ref{tab:distribuicao-ipa}), proporção semelhante à do piloto, o que
 sugere que o viés de centralidade é uma característica do modelo, não do
 instrumento de checagem de manipulação usado. O \texttt{gemma3:4b}
 apresenta um viés distinto, de \textbf{conservadorismo}: no piloto
@@ -244,14 +244,14 @@ induzidas variadas.
 Esses vieses são relevantes por dois motivos. Primeiro, como limitação de
 validade: um modelo com viés de centralidade forte comprime a variância
 do escore do IPA, o que reduz o poder estatístico disponível para
-detectar qualquer efeito real da personalidade sobre esse escore --
+detectar qualquer efeito real da personalidade sobre esse escore,
 prejudicando sistematicamente os modelos menores duas vezes (manipulação
 mais fraca e menor variância na variável dependente). Segundo, como
 achado metodológico por si só: a atenuação do viés de centralidade com o
 aumento do modelo (96\%→90\%→78\%→82,3\%, aproximadamente) sugere que
 não é só a capacidade de incorporar personalidade que melhora com modelos
 maiores, mas também a disposição do modelo a dar respostas mais
-extremas/decididas em geral -- um comportamento de LLMs como sujeitos
+extremas/decididas em geral, um comportamento de LLMs como sujeitos
 simulados que merece atenção em trabalhos futuros que usem esse tipo de
 questionário de múltipla escolha com agentes de IA.
 
@@ -267,7 +267,7 @@ questionário de múltipla escolha com agentes de IA.
     (\citeonline{andrade2008}), não corresponde exatamente nem ao BFI-10
     de De Bortoli et al. nem ao SAPA-20 de \citeonline{jiangpengyan2024}.
     Essa é uma limitação real de comparabilidade introduzida pela
-    migração de instrumento (seção \ref{sec:exp-a-b}) -- mitigada, mas
+    migração de instrumento (seção \ref{sec:exp-a-b}), mitigada, mas
     não eliminada, pelo fato de os itens do BFI-44 medirem os mesmos 5
     traços do mesmo modelo teórico (Big Five), com escala de resposta
     idêntica à do BFI-10;
@@ -279,18 +279,18 @@ questionário de múltipla escolha com agentes de IA.
     \item \textbf{Os cortes de classificação do perfil IPA
     (Conservador/Moderado/Arrojado) são uma operacionalização própria
     deste trabalho}, não publicada no artigo original de referência para
-    o questionário (Apêndice \ref{apendice:ipa-pontuacao}) -- outra
+    o questionário (Apêndice \ref{apendice:ipa-pontuacao}); outra
     escolha de corte poderia produzir uma distribuição de perfis
     diferente, embora não afete as correlações de Spearman nem os
     coeficientes da OLS, calculados sobre o escore contínuo;
     \item \textbf{Validade externa}: os sujeitos deste trabalho são
-    agentes de linguagem artificial, não investidores reais -- os
+    agentes de linguagem artificial, não investidores reais: os
     achados dizem respeito a como um modelo de linguagem específico
     responde quando instruído a simular uma personalidade, não
     necessariamente a como pessoas reais com essas personalidades se
     comportariam;
     \item \textbf{Dependência de um único modelo} (\texttt{llama3.1:8b})
-    na análise principal -- a comparação entre 4 modelos (seção
+    na análise principal: a comparação entre 4 modelos (seção
     \ref{sec:selecao-modelo}) mostra que os achados variam
     substancialmente com o modelo usado, o que significa que os
     resultados reportados neste trabalho podem não generalizar para
@@ -301,7 +301,7 @@ questionário de múltipla escolha com agentes de IA.
     não foi isolada ou quantificada separadamente do ruído amostral
     (seção \ref{sec:limitacoes-pipeline});
     \item \textbf{N pequeno por traço no Experimento B} (49 a 69 agentes,
-    contra 300 no Experimento A) -- como discutido na seção
+    contra 300 no Experimento A), como discutido na seção
     \ref{sec:discussao-exp-b}, isso limita a capacidade desse experimento
     de confirmar ou refutar com segurança os achados secundários
     (Extroversão, Consciência, Neuroticismo) do Experimento A.

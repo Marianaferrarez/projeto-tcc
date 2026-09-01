@@ -11,8 +11,8 @@
 A teoria financeira tradicional parte do pressuposto de que investidores
 tomam decisões de forma racional, buscando maximizar sua utilidade
 esperada a partir das informações disponíveis. As finanças comportamentais
-questionam esse pressuposto ao mostrar que fatores psicológicos --
-heurísticas, vieses cognitivos e diferenças individuais de personalidade --
+questionam esse pressuposto ao mostrar que fatores psicológicos, como
+heurísticas, vieses cognitivos e diferenças individuais de personalidade,
 influenciam sistematicamente as decisões financeiras, afastando-as do
 ideal puramente racional \cite{jiangpengyan2024}. Dentro dessa perspectiva,
 um instrumento amplamente utilizado pelo mercado financeiro para orientar
@@ -27,12 +27,12 @@ Ainda que o perfil de investidor seja operacionalizado, em geral, por meio
 de questionários padronizados sobre horizonte de tempo, patrimônio e
 tolerância declarada ao risco, uma linha de pesquisa em finanças
 comportamentais busca relacionar esse perfil a características de
-personalidade mais estáveis do indivíduo -- em particular, ao modelo
+personalidade mais estáveis do indivíduo, em particular ao modelo
 \textbf{Big Five} de personalidade (Capítulo \ref{cap:referencial}).
 Jiang, Peng e Yan \cite{jiangpengyan2024}, em uma pesquisa com 3.325
 investidores reais, e De Bortoli et al. \cite{debortoli2019}, em um estudo
 com 124 estudantes universitários, encontraram evidências de que traços de
-personalidade -- destacadamente Abertura à Experiência e Neuroticismo --
+personalidade, destacadamente Abertura à Experiência e Neuroticismo,
 se relacionam com crenças sobre o mercado, aversão ao risco e alocação de
 carteira, com poder explicativo comparável ao de variáveis demográficas
 tradicionais. Esses dois estudos servem de base teórica e metodológica
@@ -40,13 +40,13 @@ para o presente trabalho e são discutidos em detalhe no Capítulo
 \ref{cap:referencial}.
 
 Paralelamente, o avanço recente de modelos de linguagem de grande escala
-(\textit{Large Language Models} -- LLMs) tem aberto uma nova possibilidade
+(\textit{Large Language Models}, doravante LLMs) tem aberto uma nova possibilidade
 metodológica para as ciências comportamentais: usar agentes de
 inteligência artificial como respondentes simulados em pesquisas que, com
 sujeitos humanos, demandariam tempo e recursos consideráveis. Um LLM pode
 ser instruído, por meio de um \textit{prompt} de sistema, a responder como
-se tivesse determinadas características -- por exemplo, um perfil de
-personalidade específico --, o que permite gerar, em escala e a baixo
+se tivesse determinadas características, como um perfil de
+personalidade específico, o que permite gerar, em escala e a baixo
 custo, um número arbitrariamente grande de "agentes" com personalidade
 controlada experimentalmente. Essa abordagem carrega limitações de
 validade externa evidentes (um agente de IA não é um investidor real, e
@@ -55,9 +55,9 @@ oferece, em contrapartida, um ambiente de simulação totalmente controlado:
 o nível de personalidade "verdadeiro" de cada agente é conhecido por
 construção, sem o erro de medida inerente a autorrelatos humanos.
 
-É nesse cruzamento -- entre a literatura de personalidade e perfil de
-investidor, de um lado, e o uso de LLMs como sujeitos simulados, de outro
--- que se insere este trabalho: agentes de IA recebem uma personalidade
+É nesse cruzamento entre a literatura de personalidade e perfil de
+investidor, de um lado, e o uso de LLMs como sujeitos simulados, de outro,
+que se insere este trabalho: agentes de IA recebem uma personalidade
 Big Five induzida por instrução, respondem a um questionário de
 autorrelato de personalidade (para verificar se a personalidade induzida
 foi de fato "incorporada" pelo agente) e a um questionário de perfil de
@@ -74,12 +74,12 @@ predizem o escore do questionário de perfil de investidor?}
 
 Investigar essa pergunta contribui, por um lado, para avaliar se relações
 já documentadas entre personalidade e comportamento de risco financeiro em
-seres humanos se reproduzem em um ambiente de simulação com agentes de IA
--- o que teria implicações tanto para a validade desse tipo de simulação
+seres humanos se reproduzem em um ambiente de simulação com agentes de IA,
+o que teria implicações tanto para a validade desse tipo de simulação
 em pesquisas comportamentais quanto para a compreensão de possíveis vieses
 desses modelos ao lidar com temas financeiros. Por outro lado, o desenho
-experimental adotado -- indução controlada de personalidade, seguida de
-checagem de manipulação -- oferece um paralelo metodológico direto ao
+experimental adotado (indução controlada de personalidade, seguida de
+checagem de manipulação) oferece um paralelo metodológico direto ao
 desenho de De Bortoli et al. \cite{debortoli2019}, permitindo comparação
 relativamente direta entre os achados deste trabalho e os da literatura de
 referência.
@@ -90,7 +90,7 @@ Este trabalho se justifica em três frentes complementares. Em primeiro
 lugar, do ponto de vista teórico, ele testa, em um ambiente controlado e de
 baixo custo, se relações já estabelecidas na literatura de finanças
 comportamentais entre personalidade e comportamento de investimento se
-replicam em um contexto de simulação com agentes de IA -- gerar 300
+replicam em um contexto de simulação com agentes de IA: gerar 300
 respondentes simulados como os deste trabalho seria inviável em tempo e
 custo com sujeitos humanos reais.
 
@@ -99,9 +99,9 @@ para a discussão, ainda incipiente, sobre o uso de LLMs como sujeitos
 simulados em pesquisa comportamental: ao comparar explicitamente diferentes
 modelos de linguagem quanto à qualidade da indução de personalidade (seção
 \ref{sec:selecao-modelo}), o trabalho evidencia que essa qualidade não é
-uniforme entre modelos e que a checagem de manipulação -- verificar se o
+uniforme entre modelos e que a checagem de manipulação (verificar se o
 agente de fato incorporou a personalidade pedida antes de interpretar
-qualquer efeito sobre a variável dependente -- é uma etapa metodológica
+qualquer efeito sobre a variável dependente) é uma etapa metodológica
 necessária, não apenas desejável, nesse tipo de simulação.
 
 Em terceiro lugar, do ponto de vista prático, entender melhor os
@@ -153,8 +153,8 @@ agentes, medido por um questionário de perfil de investidor (IPA).
 \label{sec:trabalho-realizado-intro}
 
 Como etapa preliminar à análise apresentada neste trabalho, foram testados
-quatro modelos de linguagem distintos -- \texttt{llama3.2:1b},
-\texttt{llama3.2:3b}, \texttt{gemma3:4b} e \texttt{llama3.1:8b} -- quanto à
+quatro modelos de linguagem distintos (\texttt{llama3.2:1b},
+\texttt{llama3.2:3b}, \texttt{gemma3:4b} e \texttt{llama3.1:8b}) quanto à
 sua capacidade de incorporar de forma consistente a personalidade induzida
 por instrução (seção \ref{sec:selecao-modelo}). Esse levantamento mostrou
 que a qualidade da indução de personalidade varia substancialmente entre
@@ -170,7 +170,7 @@ formalidade dispensável.
 
 O dataset descrito acima, baseado no instrumento de autorrelato BFI-10,
 constitui o \textbf{estudo piloto} deste trabalho (seção
-\ref{sec:bfi10-piloto}) -- foi ele que motivou tanto a escolha do
+\ref{sec:bfi10-piloto}). Foi esse piloto que motivou tanto a escolha do
 \texttt{llama3.1:8b} quanto o primeiro indício do achado central deste
 trabalho, a associação entre Abertura à Experiência e o escore do IPA.
 
@@ -199,7 +199,7 @@ revisão detalhada dos dois artigos-base que fundamentam as hipóteses deste
 trabalho. O Capítulo \ref{cap:metodologia} descreve o desenho experimental,
 os instrumentos utilizados, o pipeline de geração dos agentes, o processo
 de seleção do modelo de linguagem e os métodos de análise estatística. O
-Capítulo \ref{cap:resultados} apresenta os resultados obtidos -- checagem
+Capítulo \ref{cap:resultados} apresenta os resultados obtidos: checagem
 de manipulação, distribuição do perfil de investidor e associações entre
 personalidade induzida e escore do IPA. O Capítulo \ref{cap:discussao}
 interpreta esses resultados à luz da literatura de referência e discute as
