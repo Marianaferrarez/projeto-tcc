@@ -4,28 +4,140 @@
 \chapter{Conclusão}
 \label{cap:conclusao}
 
-\FIXME{Retomar a pergunta de pesquisa (capítulo \ref{cap:introducao}) e
-respondê-la diretamente, em 1-2 parágrafos, sem introduzir informação nova.}
+A pergunta de pesquisa que orientou este trabalho (Capítulo
+\ref{cap:introducao}) era se níveis induzidos de personalidade Big Five em
+agentes de inteligência artificial predizem o escore do questionário de
+perfil de investidor (IPA). A resposta, com os dados da análise principal
+(Experimento A, BFI-44, N=300, \texttt{llama3.1:8b}), é afirmativa, porém
+parcial: dos cinco traços do Big Five, quatro apresentaram coeficiente
+positivo e estatisticamente significativo na regressão OLS (Abertura à
+Experiência, Extroversão, Consciência e Neuroticismo), com o modelo
+completo explicando 45,9\% da variância do escore IPA (R²=0,459,
+p$<$0,001, Tabela \ref{tab:ols}). Apenas um desses quatro traços, no
+entanto, se sustenta quando testado de forma isolada em vez de simultânea
+(Experimento B): a Abertura à Experiência, cujo efeito não só se mantém
+significativo como se intensifica ($\rho$=0,792 contra 0,530, Tabela
+\ref{tab:ipa-exp-b}). Os outros três efeitos são tratados, ao longo deste
+trabalho, como achados exploratórios, dependentes do desenho de indução
+simultânea e ainda não confirmados de forma independente.
 
-\FIXME{Retomar os objetivos específicos um a um e indicar se/como cada um
-foi atingido.}
+Esse padrão de resultado, um efeito central robusto e replicado em três
+contextos metodologicamente distintos (Abertura à Experiência), cercado de
+efeitos secundários que carecem de confirmação adicional, é consistente
+com o que a literatura de referência já indicava: tanto
+\citeonline{debortoli2019} quanto \citeonline{jiangpengyan2024} apontam
+Abertura à Experiência como um dos traços mais consistentemente associados
+a comportamento de risco financeiro, e a convergência entre um estudo com
+124 estudantes, um estudo com 3.325 investidores reais e a simulação com
+agentes de IA deste trabalho é a evidência mais forte que este TCC produz
+em favor da pergunta de pesquisa. Ao mesmo tempo, essa mesma convergência
+não deve ser generalizada aos demais traços nem lida como prova de que um
+agente de linguagem "possui" personalidade no sentido psicológico do
+termo: ela indica, de forma mais modesta, que o pipeline de indução e
+checagem de manipulação usado neste trabalho é capaz de reproduzir, ao
+menos para esse traço, uma relação já bem estabelecida entre humanos.
+
+Retomando os objetivos específicos definidos na introdução, um a um:
+
+\begin{enumerate}
+    \item \textbf{Induzir e verificar níveis de personalidade por
+    instrução}: atingido. A checagem de manipulação confirmou incorporação
+    forte e estatisticamente significativa dos cinco traços tanto no
+    Experimento A ($\rho$ entre 0,813 e 0,929, Tabela \ref{tab:manipulacao})
+    quanto no Experimento B ($\rho$ entre 0,837 e 0,930 por traço, Tabela
+    \ref{tab:manipulacao-exp-b}), com o \texttt{llama3.1:8b} escolhido
+    justamente por ser o único, entre os quatro modelos testados, a
+    atingir esse patamar de manipulação em todos os traços simultaneamente;
+    \item \textbf{Aplicar o IPA e obter escore contínuo e classificação
+    categórica}: atingido. Os 300 agentes do Experimento A foram
+    classificados, pelo escore total do IPA (8 perguntas, 8 a 32 pontos,
+    Apêndice \ref{apendice:ipa-pontuacao}), em 3,7\% Conservador, 82,3\%
+    Moderado e 14,0\% Arrojado (Tabela \ref{tab:distribuicao-ipa}); para a
+    análise estatística que segue, foi usado o escore contínuo restrito às
+    perguntas 2 a 8 (média 17,58, desvio padrão 2,72), que exclui a
+    pergunta 1 sorteada aleatoriamente;
+    \item \textbf{Testar a associação estatística entre nível induzido e
+    escore do IPA}: atingido para os cinco traços, por correlação de
+    Spearman (Tabela \ref{tab:spearman-ipa}) e regressão OLS (Tabela
+    \ref{tab:ols}), com quatro dos cinco coeficientes estatisticamente
+    significativos, discutido no parágrafo anterior;
+    \item \textbf{Comparar os achados com De Bortoli et al. e Jiang, Peng
+    e Yan}: atingido (Capítulo \ref{cap:discussao}, seção "Alinhamento com
+    a literatura de referência"). Abertura à Experiência converge com os dois
+    artigos-base; Amabilidade converge com os dois por ausência de efeito;
+    Extroversão diverge de ambos, mas de forma parcial; Consciência e
+    Neuroticismo divergem dos dois artigos-base, por motivos diferentes:
+    de \citeonline{debortoli2019} por apresentarem efeito onde os dois
+    traços não eram significativos naquele estudo, e de
+    \citeonline{jiangpengyan2024} pelo sinal invertido do efeito, uma
+    divergência substantiva discutida em detalhe no Capítulo
+    \ref{cap:discussao};
+    \item \textbf{Comparar diferentes modelos de linguagem quanto à
+    qualidade da indução}: atingido (Capítulo \ref{cap:metodologia}, seção
+    \ref{sec:selecao-modelo}). A comparação entre \texttt{llama3.2:1b},
+    \texttt{llama3.2:3b}, \texttt{gemma3:4b} e \texttt{llama3.1:8b} mostrou
+    que a qualidade da indução de personalidade não é uniforme entre
+    modelos e cresce com o tamanho/família do modelo, o que por si só é um
+    resultado metodológico deste trabalho, não apenas uma etapa
+    preparatória;
+    \item \textbf{Testar se a indução simultânea dos cinco traços afeta a
+    qualidade da indução ou a força da associação com o IPA}: atingido
+    (Experimento B, seção \ref{sec:discussao-exp-b}). A indução simultânea
+    não prejudica a checagem de manipulação em si, mas o desenho isolado,
+    com N entre 49 e 69 por traço, não teve poder estatístico suficiente
+    para confirmar ou refutar com segurança os três achados secundários do
+    Experimento A.
+\end{enumerate}
 
 \section{Contribuições}
 
-\FIXME{O que este trabalho acrescenta: (1) evidência de que agentes LLM
-adequadamente induzidos e verificados replicam parcialmente relações
-conhecidas entre Big Five e perfil de investidor; (2) metodologia replicável
-de indução + checagem de manipulação + análise estatística para uso de LLMs
-como sujeitos simulados em pesquisa comportamental; (3) comparação
-sistemática entre modelos, mostrando que tamanho/qualidade do modelo é
-pré-requisito metodológico.}
+Este trabalho contribui em três frentes. Em primeiro lugar, produz
+evidência de que agentes de IA baseados em LLM, quando adequadamente
+induzidos e submetidos a uma checagem de manipulação, reproduzem
+parcialmente relações já documentadas entre personalidade Big Five e
+comportamento de risco financeiro: a convergência de Abertura à
+Experiência entre os dois artigos-base e este trabalho é o achado central
+nesse sentido, ao passo que os demais traços, discutidos como achados
+exploratórios, delimitam com igual clareza até onde essa replicação se
+sustenta com os dados atualmente disponíveis.
+
+Em segundo lugar, o trabalho propõe e aplica uma metodologia replicável
+para o uso de LLMs como sujeitos simulados em pesquisa comportamental:
+indução de personalidade por instrução, checagem de manipulação
+obrigatória antes de interpretar qualquer efeito sobre a variável
+dependente, e um teste de robustez sobre o próprio desenho de indução
+(Experimento A contra Experimento B). Em particular, o resultado de que a
+indução simultânea de múltiplos traços não compromete a checagem de
+manipulação, mas que o poder estatístico do desenho de indução isolada
+depende diretamente do N por traço, é uma contribuição metodológica que
+pode orientar o desenho de trabalhos futuros nessa mesma linha, para além
+do objeto específico deste TCC (personalidade e perfil de investidor).
+
+Em terceiro lugar, a comparação sistemática entre quatro modelos de
+linguagem de tamanhos e famílias distintas (\texttt{llama3.2:1b},
+\texttt{llama3.2:3b}, \texttt{gemma3:4b} e \texttt{llama3.1:8b}) mostra que
+o tamanho e a qualidade do modelo não são um detalhe de implementação, mas
+um pré-requisito metodológico: o modelo mais leve testado não incorporou
+nenhum dos cinco traços de forma estatisticamente detectável, o que
+tornaria qualquer conclusão obtida com ele, sobre a relação entre
+personalidade e perfil de investidor, inválida por construção. Checar a
+manipulação antes de interpretar o efeito sobre a variável dependente, o
+procedimento seguido neste trabalho, é o que torna essa limitação visível
+em vez de silenciosa.
 
 \section{Recomendações para trabalhos futuros}
 
 \begin{itemize}
-    \item \FIXME{Utilizar modelos com pelo menos 7--8B parâmetros para
-    garantir manipulação confiável de todos os traços do Big Five;}
-    \item \FIXME{Adaptar o IPA (ou usar outro instrumento de tolerância ao
-    risco) ao contexto de agentes de IA, removendo itens demográficos
-    inaplicáveis.}
+    \item Utilizar modelos de linguagem com pelo menos 7 a 8 bilhões de
+    parâmetros para garantir manipulação confiável de todos os traços do
+    Big Five, já que os modelos menores testados neste trabalho
+    (\texttt{llama3.2:1b} e \texttt{llama3.2:3b}) não atingiram esse
+    patamar de manipulação para todos os cinco traços (Tabela
+    \ref{tab:comparacao-modelos});
+    \item Adaptar o IPA, ou adotar outro instrumento de tolerância ao
+    risco validado, ao contexto específico de agentes de IA, removendo ou
+    ajustando itens originalmente pensados para respondentes humanos (como
+    a pergunta de faixa etária, atribuída aleatoriamente neste trabalho
+    por não fazer sentido ser respondida pelo modelo, seção
+    \ref{sec:limitacoes-pipeline}).
 \end{itemize}
