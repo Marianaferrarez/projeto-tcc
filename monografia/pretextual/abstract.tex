@@ -1,7 +1,9 @@
 % ----------------------------------------------------------
 % ABSTRACT (inglês) — tradução fiel do resumo, ABNT NBR 6028
+% Wrapper do ambiente (\begin{englishabstract}{...}) fica em main.tex; o
+% otherlanguage* interno continua necessário porque o documento inteiro
+% permanece em português (babel), só este trecho troca de idioma.
 % ----------------------------------------------------------
-\begin{resumo}[\begin{otherlanguage*}{english}Abstract\end{otherlanguage*}]
     \begin{otherlanguage*}{english}
         This work investigates whether Big Five personality traits, induced
         through prompting in artificial intelligence agents based on large
@@ -27,10 +29,9 @@
         for the use of such agents as a low-cost exploratory tool in this
         research area.
 
-        \vspace{\onelineskip}
+        \vspace{\baselineskip}
 
         \noindent
         \textbf{Keywords}: Big Five. Investor profile. Artificial
         intelligence. Language models. Behavioral finance.
     \end{otherlanguage*}
-\end{resumo}

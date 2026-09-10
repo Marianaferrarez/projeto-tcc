@@ -6,8 +6,11 @@
 % classificação de perfil (ver observações em questionarios/ipa.json).
 % Os valores abaixo são a definição própria usada no pipeline deste TCC
 % (gerar_agentes.py) -- não são um dado reproduzido de outra fonte.
+% \appendix já é chamado em main.tex antes deste \input (projetofinal-dcc.cls
+% usa report.cls puro: \appendix troca a numeração de capítulo para letras e
+% o rótulo do cabeçalho para "Apêndice" automaticamente; sem ambiente
+% abntex2 dedicado, diferente da versão anterior deste arquivo).
 % ============================================================================
-\begin{apendicesenv}
 
 \chapter{Regra de pontuação do IPA}
 \label{apendice:ipa-pontuacao}
@@ -75,5 +78,3 @@ efetivamente respondeu.
     \end{tabular}
     \legend{Fonte: elaborado pela autora (\texttt{questionarios/ipa.json}).}
 \end{table}
-
-\end{apendicesenv}

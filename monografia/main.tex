@@ -1,118 +1,30 @@
 % ============================================================================
 % TCC — Big Five x Perfil de Investidor: simulação com agentes de IA
-% Template ABNT via classe abntex2 (https://www.abntex.net.br/)
+% Template oficial do DCC/UFRRJ (projetofinal-dcc.cls, Prof. Filipe Braida),
+% adaptado do modelo original do DCC/UFRJ.
+% Fonte do template: https://github.com/filipebraida/monografia-latex
 %
 % Como compilar: ver .claude/skills/compilar-tese/SKILL.md
-% (resumo: latexmk -pdf -interaction=nonstopmode main.tex, de dentro de monografia/)
+% (resumo: pdflatex + bibtex + pdflatex x2, de dentro de monografia/)
 % ============================================================================
-
-\documentclass[
-    12pt,           % tamanho da fonte
-    oneside,        % impressão em um só lado (mude para twoside se exigido)
-    a4paper,        % tamanho do papel
-    chapter=TITLE,  % títulos de capítulo em caixa alta
-    section=TITLE,
-    english,        % idioma do sumário/abstract em inglês
-    brazilian       % idioma principal do documento
-]{abntex2}
+\documentclass{projetofinal-dcc}
 
 % ---------------------------------------------------------------------------
 % Pacotes
 % ---------------------------------------------------------------------------
 \usepackage{lmodern}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lastpage}
-\usepackage{indentfirst}
-\usepackage{color}
-\usepackage{graphicx}
-\usepackage{microtype}
-\usepackage{booktabs}     % tabelas mais limpas (usadas nos capítulos de resultados)
-\usepackage{amsmath}
-\usepackage[para,flushmargin]{footmisc}
-\usepackage{xcolor}
+% inputenc/fontenc/graphicx/amsmath/hyperref/color/booktabs/xcolor/abntex2cite/
+% microtype/csquotes/acronym/ccaption já são carregados por projetofinal-dcc.cls
 
 % Marcador visual de pendência — some ao comentar a linha abaixo (versão final)
 \newcommand{\FIXME}[1]{\textbf{\textcolor{red}{[PENDENTE: #1]}}}
 
-% Citações no padrão ABNT (autor-data)
-\usepackage[
-    alf,                 % citação autor-data
-    abnt-etal-cite=3,    % "et al." a partir de 3 autores
-    abnt-etal-list=0
-]{abntex2cite}
-
-% ---------------------------------------------------------------------------
-% Dados do trabalho — PREENCHER
-% ---------------------------------------------------------------------------
-\titulo{Traços de Personalidade Big Five e Perfil de Investidor: uma Simulação com Agentes de Inteligência Artificial}
-\autor{Mariana Ferreira Ferrarez Ribeiro}
-\local{Nova Iguaçu, RJ}
-\data{2026}
-\instituicao{
-    Universidade Federal Rural do Rio de Janeiro (UFRRJ)
-    \par
-    Departamento de Ciência da Computação
-    \par
-    Ciência da Computação
-}
-\tipotrabalho{Trabalho de Conclusão de Curso}
-% O preambulo é um texto que será exibido antes do resumo, tipo um trabalho
-% acadêmico normal.
-% FIXME(Mariana): "Bacharel em Ciência da Computação" é a hipótese mais
-% provável dado o curso, mas confirme a redação exata exigida pela UFRRJ
-% (ex.: se é "grau de Bacharel" ou outra formulação-padrão do curso).
-\preambulo{
-    Trabalho de Conclusão de Curso apresentado ao Curso de
-    Ciência da Computação da Universidade
-    Federal Rural do Rio de Janeiro, como requisito
-    parcial para obtenção do título de Bacharel em Ciência da Computação.
-}
-\orientador[Orientador]{Leandro Guimarães Marques Alvim}
-% \coorientador[Coorientador]{[NOME -- PREENCHER]} % se houver
-
-% O \imprimircapa padrão do abntex2 NÃO inclui o nome da instituição (só a
-% folha de rosto tem isso por padrão) -- a maioria dos modelos de TCC de
-% universidade, porém, espera a instituição também na capa. Redefinindo
-% \imprimircapa para incluir \imprimirinstituicao no topo, no mesmo padrão
-% da folha de rosto (ver \folhaderostocontent na classe abntex2.cls).
-\makeatletter
-\renewcommand{\imprimircapa}{%
-  \begin{capa}%
-    \center
-    {\ABNTEXchapterfont\large\imprimirinstituicao}
-
-    \vspace*{2cm}
-
-    {\ABNTEXchapterfont\large\imprimirautor}
-
-    \vspace*{0.2cm}
-
-    {\ABNTEXchapterfont\normalsize Matrícula: 20230001113}
-
-    \vfill
-    \begin{center}
-      \ABNTEXchapterfont\bfseries\LARGE\imprimirtitulo
-    \end{center}
-    \vfill
-
-    \large\imprimirlocal
-
-    \large\imprimirdata
-
-    \vspace*{1cm}
-  \end{capa}%
-}
-\makeatother
-
 % ---------------------------------------------------------------------------
 % Configurações de aparência do PDF
 % ---------------------------------------------------------------------------
-\makeatletter
 \hypersetup{
-    pdftitle={\@title},
-    pdfauthor={\@author},
-    pdfsubject={\imprimirpreambulo},
+    pdftitle={Traços de Personalidade Big Five e Perfil de Investidor: uma Simulação com Agentes de Inteligência Artificial},
+    pdfauthor={Mariana Ferreira Ferrarez Ribeiro},
     pdfkeywords={Big Five}{Personalidade}{Perfil de Investidor}{Inteligência Artificial}{LLM}{Finanças Comportamentais},
     colorlinks=true,
     linkcolor=black,
@@ -121,86 +33,137 @@
     filecolor=black,
     bookmarksdepth=4
 }
-\makeatother
-
-% Espaçamento entre linhas: ABNT pede 1,5 (já é o padrão do abntex2)
-\SingleSpacing % use \OnehalfSpacing para 1,5; ajuste conforme exigência do curso
-
-% Bibliografia (abntex2cite usa bibtex, não biblatex — \bibliography{} é
-% chamado apenas uma vez, na seção pós-textual, mais abaixo neste arquivo)
 
 % ---------------------------------------------------------------------------
 % Início do documento
 % ---------------------------------------------------------------------------
 \begin{document}
 
-\selectlanguage{brazilian}
-\frenchspacing
+% título é obrigatório
+\title{Traços de Personalidade Big Five e Perfil de Investidor: uma Simulação com Agentes de Inteligência Artificial}
 
-% ----------------------------------------------------------
-% ELEMENTOS PRÉ-TEXTUAIS
-% ----------------------------------------------------------
-\pretextual
+% autor é obrigatório; agradecimentos entram como 2º argumento
+\author{Mariana Ferreira Ferrarez Ribeiro}{\input{pretextual/agradecimentos}}
 
-\imprimircapa
-\imprimirfolhaderosto
+% orientador é obrigatório
+% FIXME(Mariana): confirme a titulação exata do orientador (D.Sc./M.Sc./Dr.)
+% antes de fixar "D.Sc." abaixo -- não foi confirmada nesta sessão.
+\advisor[Prof.]{Leandro Guimarães Marques Alvim,~\FIXME{titulação}}{DCC~-~UFRRJ}{}
 
-% \input{pretextual/folha-aprovacao}   % descomente após definir banca
-% \input{pretextual/dedicatoria}       % opcional
-% \input{pretextual/agradecimentos}
-% \input{pretextual/epigrafe}          % opcional
+% banca (máx. 3 membros; orientador já é adicionado automaticamente)
+% FIXME(Mariana): preencher com os nomes reais definidos pelo curso.
+\banca[Prof.]{\FIXME{membro da banca 1}}{DCC~-~UFRRJ}
+\banca[Prof.]{\FIXME{membro da banca 2}}{DCC~-~UFRRJ}
 
-\input{pretextual/resumo}
-\input{pretextual/abstract}
+\dept{dcc}
+\curso{cbcc}
 
-\pdfbookmark[0]{\listfigurename}{lof}
-\listoffigures*
-\cleardoublepage
+\location{Nova Iguaçu}{RJ}{Brasil}
 
-\pdfbookmark[0]{\listtablename}{lot}
-\listoftables*
-\cleardoublepage
+% mês e ano de defesa
+% FIXME(Mariana): preencher o mês previsto de defesa.
+\date{\FIXME{mês}}{2026}
+\maketitle
 
-% Lista de abreviaturas e siglas
-\begin{siglas}
-    \item[ABNT] Associação Brasileira de Normas Técnicas
-    \item[ANBIMA] Associação Brasileira das Entidades dos Mercados Financeiro e de Capitais
-    \item[BFI] Big Five Inventory
-    \item[CPU] Central Processing Unit
-    \item[CRT] Cognitive Reflection Test
-    \item[GPU] Graphics Processing Unit
-    \item[IA] Inteligência Artificial
-    \item[IPA] Índice/Instrumento de Perfil do Investidor
-    \item[LLM] Large Language Model (Modelo de Linguagem de Grande Escala)
-    \item[OLS] Ordinary Least Squares (Mínimos Quadrados Ordinários)
-    \item[TCC] Trabalho de Conclusão de Curso
-    \item[UFRRJ] Universidade Federal Rural do Rio de Janeiro
-\end{siglas}
+\startdocument
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%A G R A D E C I M E N T O S
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makethankspage
 
-\pdfbookmark[0]{\contentsname}{toc}
-\tableofcontents*
-\cleardoublepage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%R E S U M O  /  A B S T R A C T
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}{
+  \input{pretextual/resumo}
+}
+\end{abstract}
 
-% ----------------------------------------------------------
-% ELEMENTOS TEXTUAIS
-% ----------------------------------------------------------
-\textual
+\begin{englishabstract}{
+  \input{pretextual/abstract}
+}
+\end{englishabstract}
 
-\include{capitulos/01-introducao}
-\include{capitulos/02-referencial-teorico}
-\include{capitulos/03-metodologia}
-\include{capitulos/04-resultados}
-\include{capitulos/05-discussao}
-\include{capitulos/06-conclusao}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%L I S T A S
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makefigurespage
+\maketablespage
 
-% ----------------------------------------------------------
-% ELEMENTOS PÓS-TEXTUAIS
-% ----------------------------------------------------------
-\postextual
+% Abreviaturas e siglas (ordem alfabética)
+% \acused{} força a entrada a aparecer na lista mesmo sem uso via \ac{} no
+% corpo do texto -- o pacote acronym é carregado com [printonlyused] pela
+% classe (projetofinal-dcc.cls), e a monografia escreve as siglas direto
+% na prosa (ex. "IPA"), não via \ac{IPA}; sem \acused{}, a lista sairia
+% vazia.
+\makeabrevpage{
+  \begin{acronym}[ANBIMA]
+    \acro{ABNT}{Associação Brasileira de Normas Técnicas}
+    \acro{ANBIMA}{Associação Brasileira das Entidades dos Mercados Financeiro e de Capitais}
+    \acro{BFI}{Big Five Inventory}
+    \acro{CPU}{Central Processing Unit}
+    \acro{CRT}{Cognitive Reflection Test}
+    \acro{GPU}{Graphics Processing Unit}
+    \acro{IA}{Inteligência Artificial}
+    \acro{IPA}{Índice/Instrumento de Perfil do Investidor}
+    \acro{LLM}{Large Language Model (Modelo de Linguagem de Grande Escala)}
+    \acro{OLS}{Ordinary Least Squares (Mínimos Quadrados Ordinários)}
+    \acro{TCC}{Trabalho de Conclusão de Curso}
+    \acro{UFRRJ}{Universidade Federal Rural do Rio de Janeiro}
+    \acused{ABNT}\acused{ANBIMA}\acused{BFI}\acused{CPU}\acused{CRT}%
+    \acused{GPU}\acused{IA}\acused{IPA}\acused{LLM}\acused{OLS}%
+    \acused{TCC}\acused{UFRRJ}
+  \end{acronym}
+}
 
-\bibliography{referencias}
+% Símbolos (ordem alfabética; notação estatística usada no trabalho)
+\makesymbolspage{
+  \begin{acronym}[XXXX]
+    \acro{F}{Estatística F do teste de significância global da regressão OLS}
+    \acro{N}{Tamanho da amostra}
+    \acro{p}{Valor-p (nível descritivo de significância estatística)}
+    \acro{R2}[$R^2$]{Coeficiente de determinação da regressão OLS}
+    \acro{rho}[$\rho$]{Coeficiente de correlação de Spearman}
+    \acused{F}\acused{N}\acused{p}\acused{R2}\acused{rho}
+  \end{acronym}
+}
 
-\include{postextual/apendices}
-\include{postextual/anexos}
+\maketocpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%C O N T E Ú D O
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\startcontent
+\input{capitulos/01-introducao}
+\input{capitulos/02-referencial-teorico}
+\input{capitulos/03-metodologia}
+\input{capitulos/04-resultados}
+\input{capitulos/05-discussao}
+\input{capitulos/06-conclusao}
+\pagebreak
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% B I B L I O G R A F I A
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makebibspage{referencias}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% A P Ê N D I C E
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\input{postextual/apendices}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% A N E X O
+% projetofinal-dcc.cls só define \appendix (Apêndice); a sequência de Anexo
+% (numeração própria A, B, ... e o rótulo "Anexo") é replicada manualmente
+% aqui, no mesmo padrão que \appendix usa internamente (ver report.cls).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\makeatletter
+\gdef\@chapapp{\annexname}
+\makeatother
+\input{postextual/anexos}
 
 \end{document}
