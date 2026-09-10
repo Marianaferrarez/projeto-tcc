@@ -26,7 +26,14 @@ df = df[df['ipa_perfil'].isin(PERFIL_ORDEM)].copy()
 df['ipa_score_sem_q1'] = df['ipa_score'] - df['ipa_q1_atribuida'].map({'a':4,'b':3,'c':2,'d':1})
 
 DIMS = ['Extroversão', 'Afabilidade', 'Consciência', 'Neuroticismo', 'Abertura à Experiência']
-nomes_curtos = ['Extroversão', 'Afabilidade', 'Consciência', 'Neuroticismo', 'Abertura\nà Experiência']
+# 'Afabilidade' em DIMS é o sufixo real das colunas do CSV
+# (nivel_Afabilidade, bfi_Afabilidade -- gerar_agentes.py/perfis_personalidade.json
+# usam esse nome internamente) e não deve ser alterado, senão os lookups
+# df[f'nivel_{d}_num'] etc. quebram. O nome usado na monografia é
+# "Amabilidade" (terminologia fixada no texto); ROTULO traduz DIMS só para
+# exibição nos gráficos, sem tocar nos lookups de dado.
+ROTULO = {d: ('Amabilidade' if d == 'Afabilidade' else d) for d in DIMS}
+nomes_curtos = [ROTULO[d] if d != 'Abertura à Experiência' else 'Abertura\nà Experiência' for d in DIMS]
 OUTDIR = 'resultados/figuras'
 
 
@@ -61,7 +68,7 @@ print('fig1 ok')
 # já existir no repo -- reconstruído em 2026-08-28 a partir do estilo dos
 # demais gráficos deste script (ver commit "Migrar figuras principais...").
 fig_b, axes_b = plt.subplots(1, 5, figsize=(15, 4.0), sharey=True)
-for ax, trait, short in zip(axes_b, DIMS, [d.replace('à Experiência', '\nà Experiência') for d in DIMS]):
+for ax, trait, short in zip(axes_b, DIMS, [ROTULO[d].replace('à Experiência', '\nà Experiência') for d in DIMS]):
     dados = [df[df[f'nivel_{trait}'] == n]['ipa_score_sem_q1'].values for n in NIVEL_ORDEM]
     bp = ax.boxplot(dados, tick_labels=NIVEL_ORDEM, patch_artist=True, widths=0.55,
                      medianprops=dict(color='#1F3864', linewidth=2),
@@ -116,17 +123,20 @@ for d in DIMS:
     r, _ = stats.spearmanr(df[f'nivel_{d}_num'], df[f'bfi_{d}'])
     rhos_m.append(r)
 
-fig, ax = plt.subplots(figsize=(8, 3.8))
+fig, ax = plt.subplots(figsize=(8, 4.3))
 bars = ax.barh(nomes_curtos, rhos_m, color=['#27ae60' if r >= 0.5 else '#f39c12' for r in rhos_m], alpha=0.85, height=0.55)
 for bar, r in zip(bars, rhos_m):
     ax.text(r + 0.01, bar.get_y() + bar.get_height()/2,
             f'ρ={r:.3f}', va='center', ha='left', fontsize=10, fontweight='bold')
 ax.axvline(0.5, color='#27ae60', linewidth=1.5, linestyle='--', alpha=0.6, label='Forte (ρ≥0,50)')
 ax.axvline(0.3, color='#f39c12', linewidth=1.5, linestyle='--', alpha=0.6, label='Moderada (ρ≥0,30)')
-ax.set_xlim(0, 1.05)
+ax.set_xlim(0, 1.15)
 ax.set_xlabel('ρ — nível induzido × BFI-10 autorrelatado', fontsize=11)
 ax.set_title('Checagem de Manipulação — llama3.1:8b (N=300)\nO modelo incorporou a personalidade do prompt?', fontsize=12, fontweight='bold', color='#1F3864')
-ax.legend(loc='lower right', fontsize=9)
+# Legenda fora da área de barras (dentro do plot ela sobrepunha o rótulo de
+# Abertura à Experiência, cuja barra é a mais longa) -- mesmo padrão usado
+# em fig8/fig9 (legenda abaixo do eixo).
+ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.18), ncol=2, fontsize=9, frameon=False)
 ax.invert_yaxis(); ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
 plt.tight_layout(pad=0.3)
 plt.savefig(f'{OUTDIR}/fig4_manipulacao.png', dpi=150, bbox_inches='tight', pad_inches=0.15)
@@ -201,7 +211,7 @@ cores_linha = {'Abertura à Experiência': '#27AE60', 'Extroversão': '#2E75B6',
                'Afabilidade': '#D5D5D5', 'Consciência': '#D5D5D5', 'Neuroticismo': '#D5D5D5'}
 for trait in DIMS:
     medias = [df[df[f'nivel_{trait}'] == n]['ipa_score_sem_q1'].mean() for n in NIVEL_ORDEM]
-    label = trait.replace('à Experiência', '')
+    label = ROTULO[trait].replace('à Experiência', '')
     is_sig = trait in ['Abertura à Experiência', 'Extroversão']
     ax3.plot([0, 1, 2], medias,
              marker='o' if is_sig else '.',
