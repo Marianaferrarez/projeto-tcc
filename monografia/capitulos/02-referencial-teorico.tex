@@ -249,9 +249,62 @@ adotado neste trabalho, detalhado no Capítulo \ref{cap:metodologia}.
 
 \section{Agentes de IA e modelos de linguagem como sujeitos simulados}
 
-\FIXME{Revisão de literatura sobre uso de LLMs para simular respondentes
-humanos em pesquisa comportamental/de opinião (\textit{silicon sampling},
-\textit{LLM personas}), buscar literatura adicional além dos dois artigos-base,
-já que eles não tratam de LLMs diretamente. Discutir vieses conhecidos
-(centralidade de resposta, dificuldade com itens de pontuação invertida)
-e por que a checagem de manipulação é metodologicamente necessária.}
+A pesquisa revisada na seção anterior foi conduzida com sujeitos humanos,
+e nenhum dos dois artigos-base trata do uso de modelos de linguagem como
+respondentes. Justificar a checagem de manipulação como etapa
+metodológica necessária neste trabalho (seção
+\ref{sec:limitacoes-pipeline}) exige recorrer a uma linha de pesquisa
+distinta, ainda recente, sobre o uso de LLMs como sujeitos simulados em
+ciências comportamentais.
+
+\citeonline{argyle2023} cunharam o termo \textit{silicon sampling} para
+descrever essa abordagem: ao condicionar um LLM (GPT-3) com descrições
+sociodemográficas de participantes reais, os autores reproduziram
+distribuições de opinião do \textit{American National Election Study}
+com alta fidelidade em relação às amostras humanas originais. Esse
+resultado inaugural sustentou a expectativa de que modelos de linguagem,
+adequadamente instruídos, poderiam funcionar como substitutos de baixo
+custo para respondentes humanos em pesquisas de opinião e comportamento.
+\citeonline{ong2024} situa esse uso dentro de uma tipologia mais ampla de
+paradigmas de pesquisa com LLMs, que o autor chama de \textit{GPT-ology},
+LLMs como modelos computacionais da cognição e \textit{silicon sampling}
+propriamente dito, destacando que, em qualquer desses paradigmas, a
+validade das inferências obtidas depende de como as respostas do modelo
+são interpretadas, não apenas de o modelo produzir respostas plausíveis.
+
+Estudos subsequentes qualificam esse otimismo inicial. \citeonline{park2024}
+reproduziram 14 estudos do projeto de replicação \textit{Many Labs 2}
+usando GPT-3.5 e conseguiram replicar apenas 37,5\% dos resultados
+originais; mais relevante para este trabalho, os autores documentaram que
+o modelo respondia a perguntas de opinião com variação quase nula entre
+execuções, convergindo repetidamente para uma mesma resposta
+aparentemente "correta", padrão que chamam de \textit{diminished
+diversity of thought} (diversidade de pensamento diminuída).
+\citeonline{petrov2024}, especificamente sobre instrumentos de
+personalidade, testaram GPT-3.5 e GPT-4 respondendo a questionários
+padronizados de traços de personalidade, incluindo o Big Five, sob
+diferentes personas: descrições genéricas de pessoa produziram respostas
+com propriedades psicométricas relativamente próximas de normas humanas,
+mas perfis demográficos específicos, mais próximos do que este trabalho
+pede ao induzir um nível de cada traço, produziram propriedades
+psicométricas ruins. Os autores concluem que, nos modelos testados, a
+resposta de um LLM instruído a simular uma persona é um sinal fraco do
+traço latente que supostamente representa.
+
+Esses dois achados, tomados em conjunto, sustentam diretamente a
+necessidade da checagem de manipulação adotada neste trabalho: se a
+capacidade de um LLM de incorporar uma personalidade induzida não pode
+ser assumida a priori, tampouco pode ser assumida a validade de qualquer
+relação estatística observada entre essa personalidade e uma variável
+dependente, sem antes confirmar que a indução de fato ocorreu. Não é uma
+etapa formal ou dispensável; é uma condição para que os resultados do
+Capítulo \ref{cap:resultados} sejam interpretáveis. Vale notar que os
+três estudos citados nesta seção testam modelos da família GPT (OpenAI),
+não da família Llama usada neste trabalho (seção
+\ref{sec:selecao-modelo}); os achados servem como motivação e paralelo
+conceitual, não como previsão direta do comportamento dos modelos
+efetivamente usados aqui. O próprio pipeline deste trabalho documentou
+vieses de resposta na mesma direção do que essa literatura relata (viés
+de centralidade, maior dificuldade com itens de pontuação invertida em
+modelos menores), discutidos em detalhe nas seções
+\ref{sec:limitacoes-pipeline} e no Capítulo \ref{cap:discussao}.
