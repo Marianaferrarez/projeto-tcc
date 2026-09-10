@@ -91,11 +91,18 @@
 \maketablespage
 
 % Abreviaturas e siglas (ordem alfabética)
-% \acused{} força a entrada a aparecer na lista mesmo sem uso via \ac{} no
-% corpo do texto -- o pacote acronym é carregado com [printonlyused] pela
-% classe (projetofinal-dcc.cls), e a monografia escreve as siglas direto
-% na prosa (ex. "IPA"), não via \ac{IPA}; sem \acused{}, a lista sairia
-% vazia.
+% O pacote acronym é carregado com [printonlyused] pela classe
+% (projetofinal-dcc.cls), que só lista uma sigla se \ac{} for usado no
+% corpo do texto. A monografia escreve as siglas direto na prosa (ex.
+% "IPA"), não via \ac{IPA}, então a lista sairia vazia por padrão.
+% \acused{} NÃO resolve isso (testado e confirmado: só marca a sigla como
+% "já introduzida" para fins de \ac{} subsequente, não ativa o \write no
+% .aux que o printonlyused verifica -- ver acronym.sty, comandos
+% \acused/\AC@logged). A forma robusta e independente de número de
+% passadas é desligar \AC@printonlyused localmente só dentro deste bloco.
+\makeatletter
+\AC@printonlyusedfalse
+\makeatother
 \makeabrevpage{
   \begin{acronym}[ANBIMA]
     \acro{ABNT}{Associação Brasileira de Normas Técnicas}
@@ -110,9 +117,6 @@
     \acro{OLS}{Ordinary Least Squares (Mínimos Quadrados Ordinários)}
     \acro{TCC}{Trabalho de Conclusão de Curso}
     \acro{UFRRJ}{Universidade Federal Rural do Rio de Janeiro}
-    \acused{ABNT}\acused{ANBIMA}\acused{BFI}\acused{CPU}\acused{CRT}%
-    \acused{GPU}\acused{IA}\acused{IPA}\acused{LLM}\acused{OLS}%
-    \acused{TCC}\acused{UFRRJ}
   \end{acronym}
 }
 
@@ -124,9 +128,11 @@
     \acro{p}{Valor-p (nível descritivo de significância estatística)}
     \acro{R2}[$R^2$]{Coeficiente de determinação da regressão OLS}
     \acro{rho}[$\rho$]{Coeficiente de correlação de Spearman}
-    \acused{F}\acused{N}\acused{p}\acused{R2}\acused{rho}
   \end{acronym}
 }
+\makeatletter
+\AC@printonlyusedtrue
+\makeatother
 
 \maketocpage
 
