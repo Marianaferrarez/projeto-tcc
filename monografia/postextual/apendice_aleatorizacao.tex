@@ -1,0 +1,92 @@
+% ============================================================================
+% APÊNDICE — Verificação do sorteio aleatório das personalidades
+%
+% Todos os números deste apêndice vêm de analise_aleatorizacao.py:
+% tabelas em resultados/tabelas/aleatorizacao_*.tex e macros \aleat... em
+% resultados/tabelas/aleatorizacao_numeros.tex (carregado em main.tex).
+% Se algum dataset mudar, rode o script de novo; não digite números aqui.
+% ============================================================================
+
+\chapter{Verificação do sorteio aleatório das personalidades}
+\label{apendice:aleatorizacao}
+
+Como os níveis de personalidade de cada agente foram definidos por sorteio
+(seção \ref{sec:desenho-fatorial}), foi verificado se esse sorteio ficou
+equilibrado entre os níveis e independente entre os traços. Um sorteio
+concentrado em alguns níveis, ou com traços correlacionados entre si,
+poderia fazer o efeito de um traço ser atribuído a outro. O estudo piloto e
+o Experimento A usaram exatamente o mesmo sorteio (\textit{seed} 123), de
+modo que as verificações abaixo valem para os dois.
+
+\section{Equilíbrio entre os níveis}
+
+Em cada um dos 5 traços, cada nível recebeu entre \aleatContagemMin{} e
+\aleatContagemMax{} dos \aleatN{} agentes, sem desvio significativo da
+distribuição uniforme em nenhum traço (p $\geq$ \aleatPFreqMin; Tabela
+\ref{tab:aleat-frequencias} e Figura \ref{fig:aleat-niveis}). A soma dos 5
+níveis por agente teve média \aleatSomaMedia{} e desvio-padrão
+\aleatSomaDP, próximos dos valores esperados para um sorteio uniforme (10
+e 1,83). A distribuição também se manteve estável ao longo da geração: os
+primeiros e os últimos 150 agentes não diferem em nenhum traço (p entre
+\aleatPMetadesMin{} e \aleatPMetadesMax).
+
+\input{../resultados/tabelas/aleatorizacao_frequencias}
+
+\begin{figure}[htb]
+    \caption{Número de agentes por nível induzido em cada traço (Experimento A)}
+    \label{fig:aleat-niveis}
+    \centering
+    \includegraphics[width=0.85\textwidth]{../resultados/figuras/fig10_aleatorizacao_niveis.png}
+    \legend{Fonte: dados da pesquisa. Linha tracejada: contagem esperada em um sorteio uniforme.}
+\end{figure}
+
+\section{Independência entre os traços}
+
+Nenhum par de traços apresentou associação significativa entre os níveis
+sorteados ($|\rho| \leq$ \aleatRhoMax, p $\geq$ \aleatPRhoMin; V de Cramér
+$\leq$ \aleatCramerMax; Tabela \ref{tab:aleat-independencia}). Na regressão
+OLS com os 5 traços, o fator de inflação da variância ficou entre
+\aleatVIFMin{} e \aleatVIFMax, ou seja, sem multicolinearidade entre os
+preditores.
+
+\input{../resultados/tabelas/aleatorizacao_independencia}
+
+\section{Comparação com sorteios simulados}
+
+Para avaliar se o sorteio obtido é típico do acaso, foram simulados
+\aleatNSim{} sorteios com o mesmo desenho. Em todos os indicadores da
+Tabela \ref{tab:aleat-montecarlo}, o sorteio obtido ficou dentro da faixa
+produzida pelas simulações. O número de combinações distintas de níveis
+(\aleatCombUnicas{} das 243 possíveis) é próximo da média simulada
+(\aleatCombEsperado); combinações sem nenhum agente são, portanto, uma
+propriedade esperada do desenho por sorteio, e não uma falha dele.
+
+\input{../resultados/tabelas/aleatorizacao_montecarlo}
+
+\section{Impacto sobre os resultados}
+
+Se o sorteio tivesse produzido traços correlacionados, o coeficiente de um
+traço mudaria ao incluir os demais no modelo. A Tabela
+\ref{tab:aleat-impacto} mostra que isso não ocorre: os coeficientes da
+regressão simples e da OLS com os 5 traços são muito próximos (Abertura à
+Experiência: \aleatAberturaCoefSimples{} e \aleatAberturaCoefMulti), e os
+traços significativos são os mesmos nos dois modelos.
+
+\input{../resultados/tabelas/aleatorizacao_impacto}
+
+\section{Experimento B e pergunta 1 do IPA}
+
+No Experimento B, o traço dominante foi distribuído de forma equilibrada
+entre os agentes ($\chi^2$ = \aleatDominanteChi, p = \aleatDominanteP;
+Tabela \ref{tab:aleat-exp-b}). O único desequilíbrio está nos níveis de
+Neuroticismo quando dominante (p = \aleatNeuroBP), que deixa de ser
+significativo após a correção de Bonferroni para os 5 testes (limite de
+0,01). Esse desequilíbrio reduz um pouco o poder do teste de Neuroticismo
+isolado, mas não altera a direção do efeito estimado.
+
+\input{../resultados/tabelas/aleatorizacao_exp_b}
+
+A pergunta 1 do IPA (faixa etária), também sorteada, não se afastou da
+distribuição uniforme no Experimento A ($\chi^2$ = \aleatQUmChi, p =
+\aleatQUmP). Como as análises usam o escore IPA sem essa pergunta, ela não
+interfere nos resultados.
