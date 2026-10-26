@@ -13,6 +13,7 @@ monografia/*.fls
 monografia/*.lof
 monografia/*.log
 monografia/*.lot
+monografia/*.loq
 monografia/*.out
 monografia/*.run.xml
 monografia/*.synctex.gz

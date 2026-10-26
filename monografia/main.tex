@@ -16,6 +16,24 @@
 % inputenc/fontenc/graphicx/amsmath/hyperref/color/booktabs/xcolor/abntex2cite/
 % microtype/csquotes/acronym/ccaption já são carregados por projetofinal-dcc.cls
 
+% Quadros (ABNT: informação textual, diferente de Tabela, que é numérica).
+% Numeração por capítulo, como figuras e tabelas, e lista própria.
+\usepackage{newfloat}
+\DeclareFloatingEnvironment[fileext=loq, listname={Lista de Quadros}, name=Quadro, within=chapter]{quadro}
+
+% Caixa para prompts enviados ao modelo de linguagem: fonte monoespaçada
+% dentro de um quadro com borda, padrão usual de apresentação de prompts.
+\usepackage[most]{tcolorbox}
+\newtcolorbox{promptbox}{
+    enhanced, sharp corners,
+    colback=gray!6, colframe=gray!55, boxrule=0.6pt,
+    left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+    fontupper=\ttfamily\footnotesize,
+    before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{0.5em}\raggedright}
+}
+% Trecho variável dentro de um prompt (preenchido pelo código para cada agente)
+\newcommand{\campo}[1]{\textit{\{#1\}}}
+
 % Marcador visual de pendência — some ao comentar a linha abaixo (versão final)
 \newcommand{\FIXME}[1]{\textbf{\textcolor{red}{[PENDENTE: #1]}}}
 
@@ -91,6 +109,9 @@
 %L I S T A S
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \makefigurespage
+\addcontentsline{toc}{chapter}{Lista de Quadros}
+\listofquadros
+\pagebreak
 \maketablespage
 
 % Abreviaturas e siglas (ordem alfabética)
@@ -156,24 +177,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \makebibspage{referencias}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% A P Ê N D I C E
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\appendix
-\input{postextual/apendices}
-\input{postextual/apendice_aleatorizacao}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% A N E X O
-% projetofinal-dcc.cls só define \appendix (Apêndice); a sequência de Anexo
-% (numeração própria A, B, ... e o rótulo "Anexo") é replicada manualmente
-% aqui, no mesmo padrão que \appendix usa internamente (ver report.cls).
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\setcounter{chapter}{0}
-\renewcommand{\thechapter}{\Alph{chapter}}
-\makeatletter
-\gdef\@chapapp{\annexname}
-\makeatother
-\input{postextual/anexos}
+% Sem apêndices nem anexos: a pedido do orientador, os instrumentos (BFI-10,
+% BFI-44, IPA), a regra de pontuação do IPA e os prompts ficam no Cap. 3, e a
+% verificação do sorteio no Cap. 4. Os antigos postextual/apendices.tex e
+% postextual/anexos.tex podem ser recuperados pelo histórico do git.
 
 \end{document}

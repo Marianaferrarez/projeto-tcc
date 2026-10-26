@@ -220,7 +220,7 @@ def pval(p):
     return "$<$ 0,001" if p < 0.001 else num(p)
 
 
-def tabela(label, caption, colunas, cabecalho, linhas, legenda):
+def tabela(label, caption, colunas, cabecalho, linhas, legenda, tamanho="\\small"):
     corpo = "\n".join("        " + " & ".join(l) + r" \\" for l in linhas)
     return (
         "% Gerado por analise_aleatorizacao.py -- não editar à mão; rode o script de novo.\n"
@@ -228,6 +228,7 @@ def tabela(label, caption, colunas, cabecalho, linhas, legenda):
         f"    \\caption{{{caption}}}\n"
         f"    \\label{{{label}}}\n"
         "    \\centering\n"
+        f"    {tamanho}\n"
         f"    \\begin{{tabular}}{{{colunas}}}\n"
         "        \\toprule\n"
         f"        {' & '.join(cabecalho)} \\\\\n"
@@ -267,7 +268,8 @@ def gerar_latex(R):
         "tab:aleat-independencia",
         "Associação entre os níveis induzidos de cada par de traços (Experimento A)",
         "lccccc", ["Par de traços", "$\\rho$", "p ($\\rho$)", "$\\chi^2$", "p ($\\chi^2$)", "V de Cramér"], linhas,
-        f"{fonte} $\\rho$: correlação de Spearman; $\\chi^2$: teste de independência (4 graus de liberdade).")
+        f"{fonte} $\\rho$: correlação de Spearman; $\\chi^2$: teste de independência (4 graus de liberdade).",
+        tamanho="\\footnotesize")
 
     c, mc = a["combinacoes"], a["monte_carlo"]
     linhas = [
@@ -284,7 +286,8 @@ def gerar_latex(R):
         "tab:aleat-montecarlo",
         f"Sorteio obtido vs. {mc['n_sim']:,} sorteios simulados".replace(",", "."),
         "lcc", ["Indicador", "Obtido", "Simulação"], linhas,
-        f"{fonte} Simulação: {n} agentes, 5 traços, 3 níveis equiprováveis e independentes.")
+        f"{fonte} Simulação: {n} agentes, 5 traços, 3 níveis equiprováveis e independentes.",
+        tamanho="\\footnotesize")
 
     linhas = []
     for d in sorted(DIMENSOES, key=lambda d: -a["impacto"][d]["coef_multi"]):

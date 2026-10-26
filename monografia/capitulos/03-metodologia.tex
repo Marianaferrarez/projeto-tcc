@@ -47,12 +47,49 @@ em sua geração de texto, a personalidade descrita no \textit{prompt}
 \subsection{Indução de personalidade (Baixo/Médio/Alto)}
 
 Para cada um dos cinco traços do Big Five foram escritas três descrições
-curtas (Baixo, Médio, Alto), baseadas no conteúdo dos itens do
-questionário de autorrelato (arquivo
-\texttt{projeto-tcc/perfis\_personalidade.json}). Essas descrições são
-inseridas no \textit{system prompt} de cada agente para induzir a
-personalidade: por exemplo, para Extroversão, o nível "Baixo" descreve
-uma pessoa reservada que evita ser o centro das atenções.
+curtas (Baixo, Médio, Alto), baseadas no conteúdo dos itens do BFI-10
+(arquivo \texttt{projeto-tcc/perfis\_personalidade.json}). Essas
+descrições são inseridas no \textit{system prompt} de cada agente para
+induzir a personalidade (seção \ref{sec:prompts}). O Quadro
+\ref{quadro:perfis-nivel} reproduz as 15 descrições.
+
+\begin{quadro}[htbp]
+    \caption{Descrições usadas para induzir cada nível de cada traço}
+    \label{quadro:perfis-nivel}
+    \centering
+    \small
+    \begin{tabular}{lp{12cm}}
+        \toprule
+        Nível & Descrição inserida no \textit{prompt} \\
+        \midrule
+        \multicolumn{2}{l}{\textbf{Extroversão}} \\
+        Baixo & É uma pessoa reservada, prefere ambientes tranquilos e evita ser o centro das atenções. \\
+        Médio & É uma pessoa equilibrada entre momentos sociais e momentos sozinha, nem muito reservada nem muito extrovertida. \\
+        Alto & É uma pessoa sociável e extrovertida, gosta de estar com outras pessoas e de ambientes movimentados. \\
+        \addlinespace
+        \multicolumn{2}{l}{\textbf{Amabilidade}} \\
+        Baixo & Tende a ser crítica com os outros, aponta defeitos com facilidade e confia pouco nas pessoas. \\
+        Médio & Confia nas pessoas moderadamente: às vezes é crítica, às vezes é tolerante. \\
+        Alto & Geralmente confia nas pessoas, é gentil e raramente é crítica ou aponta defeitos nos outros. \\
+        \addlinespace
+        \multicolumn{2}{l}{\textbf{Consciência}} \\
+        Baixo & Tende a ser preguiçosa, desorganizada e costuma deixar tarefas inacabadas. \\
+        Médio & É razoavelmente organizada, mas às vezes deixa tarefas para depois. \\
+        Alto & É organizada e disciplinada, insiste até concluir qualquer tarefa ou trabalho. \\
+        \addlinespace
+        \multicolumn{2}{l}{\textbf{Neuroticismo}} \\
+        Baixo & É uma pessoa relaxada, que controla bem o estresse e raramente fica nervosa. \\
+        Médio & Mantém o equilíbrio emocional na maior parte do tempo, mas ocasionalmente fica ansiosa diante de problemas. \\
+        Alto & Fica nervosa com facilidade e tem dificuldade para controlar o estresse e a ansiedade. \\
+        \addlinespace
+        \multicolumn{2}{l}{\textbf{Abertura à Experiência}} \\
+        Baixo & Tem poucos interesses artísticos e pouca imaginação, prefere o familiar e o convencional. \\
+        Médio & Tem alguns interesses artísticos e está moderadamente aberta a novas ideias e experiências. \\
+        Alto & Tem uma imaginação fértil, muitos interesses artísticos e intelectuais, e gosta de experimentar coisas novas. \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: elaborado pela autora (\texttt{perfis\_personalidade.json}).}
+\end{quadro}
 
 \subsection{Questionário de autorrelato: checagem de manipulação}
 
@@ -72,9 +109,82 @@ reversos: escore final = 6 menos a resposta, mesma regra do BFI-10).
 Implementação em \texttt{gerar\_agentes.py}, função
 \texttt{calcular\_bfi44}.
 
-A Tabela \ref{tab:bfi44-resumo} resume o número de itens por traço; o
-instrumento completo (44 afirmações) não é reproduzido no corpo do texto
-por sua extensão; está disponível em \texttt{questionarios/bfi44.json}.
+A Tabela \ref{tab:bfi44-resumo} resume o número de itens por traço, e o
+Quadro \ref{quadro:bfi44-itens} reproduz as 44 afirmações, na forma em
+que foram apresentadas aos agentes. As instruções e a escala de resposta
+são as mesmas do BFI-10:
+
+\begin{itemize}
+    \item \textbf{Instruções}: ``As declarações a seguir dizem respeito à
+    sua percepção sobre si mesmo em uma variedade de situações. Indique o
+    número que melhor expressa sua opinião sobre você mesmo em cada
+    afirmação.'' Frase-base: ``Eu me vejo como alguém que...'';
+    \item \textbf{Escala de resposta}: 1 = Discordo totalmente; 2 =
+    Discordo em parte; 3 = Nem concordo nem discordo; 4 = Concordo em
+    parte; 5 = Concordo totalmente.
+\end{itemize}
+
+% Texto dos itens copiado de questionarios/bfi44.json (gerado a partir do
+% JSON, não digitado). VERIFICAR contra a tradução de andrade2008 antes da
+% versão final: o JSON cita essa fonte, mas a conferência item a item
+% ainda não foi registrada.
+\begin{quadro}[htbp]
+    \caption{Itens do BFI-44}
+    \label{quadro:bfi44-itens}
+    \centering
+    \footnotesize
+    \begin{tabular}{rp{7.6cm}lc}
+        \toprule
+        Item & Afirmação (``Eu me vejo como alguém que...'') & Traço & Escore \\
+        \midrule
+        1 & Gosta de conversar, é comunicativa. & Extroversão & D \\
+        2 & Tende a criticar os outros. & Amabilidade & R \\
+        3 & É minuciosa e detalhista no trabalho. & Consciência & D \\
+        4 & Depressiva, triste. & Neuroticismo & D \\
+        5 & É original, tem ideias novas. & Abertura à Experiência & D \\
+        6 & É reservada. & Extroversão & R \\
+        7 & É generosa e não é egoísta com outras pessoas. & Amabilidade & D \\
+        8 & Pode ser desleixada para fazer as coisas. & Consciência & R \\
+        9 & É tranquila, lida bem com estresse. & Neuroticismo & R \\
+        10 & Se interessa por áreas diferentes do conhecimento. & Abertura à Experiência & D \\
+        11 & É cheia de energia. & Extroversão & D \\
+        12 & Inicia bate-boca com outros. & Amabilidade & R \\
+        13 & É confiável no trabalho. & Consciência & D \\
+        14 & Pode ser tensa. & Neuroticismo & D \\
+        15 & É inovadora, pensa profundamente nas coisas. & Abertura à Experiência & D \\
+        16 & Gera muito entusiasmo. & Extroversão & D \\
+        17 & Desculpa, perdoa os outros. & Amabilidade & D \\
+        18 & Tende a ser desorganizada. & Consciência & R \\
+        19 & Se preocupa muito, em excesso. & Neuroticismo & D \\
+        20 & Tem uma imaginação fértil. & Abertura à Experiência & D \\
+        21 & Tende a ser quieta. & Extroversão & R \\
+        22 & Geralmente confia, acredita nos outros. & Amabilidade & D \\
+        23 & Tende a ser preguiçosa. & Consciência & R \\
+        24 & É emocionalmente estável, não se perturba facilmente. & Neuroticismo & R \\
+        25 & É inventiva. & Abertura à Experiência & D \\
+        26 & É assertiva, não tem medo de expressar o que sente. & Extroversão & D \\
+        27 & Às vezes é indiferente com os outros. & Amabilidade & R \\
+        28 & Persevera até concluir as tarefas. & Consciência & D \\
+        29 & É temperamental e instável emocionalmente. & Neuroticismo & D \\
+        30 & Valoriza experiências artísticas e estéticas. & Abertura à Experiência & D \\
+        31 & Às vezes é tímida, inibida. & Extroversão & R \\
+        32 & É boa e atenciosa com quase todo mundo. & Amabilidade & D \\
+        33 & Faz as coisas com eficiência. & Consciência & D \\
+        34 & Se mantém calma em situações tensas. & Neuroticismo & R \\
+        35 & Gosta de rotina. & Abertura à Experiência & R \\
+        36 & É extrovertida e sociável. & Extroversão & D \\
+        37 & Às vezes é grosseira com outras pessoas. & Amabilidade & R \\
+        38 & Cumpre, finaliza os planos que faz. & Consciência & D \\
+        39 & Fica nervosa facilmente. & Neuroticismo & D \\
+        40 & Gosta de refletir, jogar com as ideias. & Abertura à Experiência & D \\
+        41 & Tem poucos interesses artísticos. & Abertura à Experiência & R \\
+        42 & Gosta de cooperar com outros. & Amabilidade & D \\
+        43 & Se distrai facilmente. & Consciência & R \\
+        44 & É sofisticada em arte, música ou literatura. & Abertura à Experiência & D \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: itens conforme aplicados neste trabalho (\texttt{questionarios/bfi44.json}), com base em \citeonline{johndonahuekentle1991} e na tradução de \citeonline{andrade2008}. D = escore direto; R = escore reverso.}
+\end{quadro}
 
 \begin{table}[htb]
     \caption{Número de itens do BFI-44, por traço}
@@ -117,27 +227,33 @@ direto e outro com escore reverso, e a pontuação da dimensão é a média
 dos seus 2 itens (mesma regra de reversão do BFI-44). Implementação em
 \texttt{gerar\_agentes.py}, função \texttt{calcular\_bfi10}.
 
-A Tabela \ref{tab:bfi10-resumo} resume os 10 itens e o traço medido por
-cada um; o texto integral das instruções, da escala de resposta e dos
-itens está reproduzido no Anexo \ref{anexo:bfi10}.
+O Quadro \ref{quadro:bfi10-itens} reproduz os 10 itens, com o traço
+medido por cada um. As instruções e a escala de resposta são as mesmas
+do BFI-44, já descritas acima.
 
-\begin{table}[htb]
-    \caption{Resumo dos itens do BFI-10, por traço}
-    \label{tab:bfi10-resumo}
+\begin{quadro}[htbp]
+    \caption{Itens do BFI-10}
+    \label{quadro:bfi10-itens}
     \centering
-    \begin{tabular}{clcc}
+    \small
+    \begin{tabular}{rp{7.2cm}lc}
         \toprule
-        Traço & Itens (nº) & Item direto & Item reverso \\
+        Item & Afirmação (``Eu me vejo como alguém que...'') & Traço & Escore \\
         \midrule
-        Extroversão             & 1, 6  & 6 & 1 \\
-        Amabilidade              & 2, 7  & 2 & 7 \\
-        Consciência              & 3, 8  & 8 & 3 \\
-        Neuroticismo             & 4, 9  & 9 & 4 \\
-        Abertura à Experiência   & 5, 10 & 10 & 5 \\
+        1  & É reservado. & Extroversão & R \\
+        2  & Geralmente confia nas pessoas. & Amabilidade & D \\
+        3  & Tende a ser preguiçoso. & Consciência & R \\
+        4  & É relaxado, controla bem o estresse. & Neuroticismo & R \\
+        5  & Tem poucos interesses artísticos. & Abertura à Experiência & R \\
+        6  & É sociável, extrovertido. & Extroversão & D \\
+        7  & Tende a ser crítico com os outros (encontrar defeitos). & Amabilidade & R \\
+        8  & Insiste até concluir a tarefa ou o trabalho. & Consciência & D \\
+        9  & Fica nervoso facilmente. & Neuroticismo & D \\
+        10 & Tem uma imaginação fértil. & Abertura à Experiência & D \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: elaborado pela autora a partir de \citeonline{debortoli2019}, Anexo 3. Texto integral dos itens no Anexo \ref{anexo:bfi10}.}
-\end{table}
+    \legend{Fonte: adaptado de \citeonline{debortoli2019}, Anexo 3, que traduz \citeonline{rammstedtjohn2007}. D = escore direto; R = escore reverso.}
+\end{quadro}
 
 O BFI-10 foi mantido como instrumento fixo ao longo de todos os
 experimentos de comparação entre modelos de linguagem (seção
@@ -189,51 +305,106 @@ estão na seção \ref{sec:resultados-exp-b} e são interpretados no Capítulo
 \subsection{IPA: perfil de investidor (variável dependente)}
 
 Instrumento de 8 perguntas objetivas (alternativas a-d), adaptado do
-questionário do Banco do Brasil (ANBIMA/IOSCO), conforme reproduzido no
-Anexo \ref{anexo:ipa-perguntas} de \cite{debortoli2019}. A Tabela
-\ref{tab:ipa-temas} resume o tema de cada pergunta; o enunciado
-completo e as alternativas estão no Anexo \ref{anexo:ipa-perguntas}.
+questionário de Análise de Perfil do Investidor do Banco do Brasil,
+alinhado às diretrizes da ANBIMA e da IOSCO (\textit{suitability}),
+conforme reproduzido no Anexo 5 de \citeonline{debortoli2019}. O Quadro
+\ref{quadro:ipa-perguntas} reproduz as perguntas e as alternativas.
 
-\begin{table}[htb]
-    \caption{Temas das 8 perguntas do IPA}
-    \label{tab:ipa-temas}
+\begin{quadro}[htbp]
+    \caption{Perguntas do IPA e alternativas}
+    \label{quadro:ipa-perguntas}
     \centering
-    \begin{tabular}{cl}
+    \small
+    \begin{tabular}{cp{13.4cm}}
         \toprule
-        Pergunta & Tema \\
-        \midrule
-        1 & Faixa etária (sorteada aleatoriamente, não respondida pelo modelo) \\
-        2 & Percentual do patrimônio que aplicaria em investimentos \\
-        3 & Prazo médio dos investimentos \\
-        4 & Objetivo principal dos investimentos \\
-        5 & Referência de rentabilidade \\
-        6 & Aplicações financeiras de maior conhecimento \\
-        7 & Experiência prévia com ações/Fundo de Ações \\
-        8 & Percentual de perda aceitável no curto prazo \\
+        \multicolumn{2}{p{14.4cm}}{\textbf{1. Indique sua faixa etária.}} \\
+        & a) Abaixo de 25 anos \quad b) De 25 a 40 anos \quad c) De 41 a 55 anos \quad d) Acima de 56 anos \\
+        \addlinespace
+        \multicolumn{2}{p{14.4cm}}{\textbf{2. Se você realizasse um investimento financeiro hoje (ex: fundos de investimento, poupança, CDI), qual o percentual do total de seu patrimônio que você aplicaria em investimentos?}} \\
+        & a) Até 25\% \quad b) Entre 26\% e 50\% \quad c) Entre 51\% e 75\% \quad d) Mais de 75\% \\
+        \addlinespace
+        \multicolumn{2}{p{14.4cm}}{\textbf{3. Quando você realiza alguma aplicação (investimento financeiro), qual o prazo médio dos investimentos?}} \\
+        & a) Indefinidamente, pois não tenho planos para utilização \quad b) No máximo 5 anos \quad c) No máximo 2 anos \quad d) No máximo 1 ano \\
+        \addlinespace
+        \multicolumn{2}{p{14.4cm}}{\textbf{4. Qual o principal objetivo de seus investimentos?}} \\
+        & a) Obter rentabilidade superior à proporcionada por investimentos tradicionais de renda fixa, mesmo assumindo risco de possíveis perdas \quad b) Diversificar os investimentos \quad c) Formar uma reserva financeira para utilização futura \quad d) Preservar o patrimônio \\
+        \addlinespace
+        \multicolumn{2}{p{14.4cm}}{\textbf{5. Qual a sua melhor referência de rentabilidade?}} \\
+        & a) Índices das Bolsas de Valores \quad b) Dólar \quad c) CDI \quad d) Poupança \\
+        \addlinespace
+        \multicolumn{2}{p{14.4cm}}{\textbf{6. Quais são as aplicações financeiras em que você tem maior conhecimento?}} \\
+        & a) Fundo de Ações, Ações ou Derivativos \quad b) Fundos Multimercados, Cambiais, Dívida Externa ou Renda Fixa \quad c) CDB, Poupança ou Fundos Referenciados DI e Curto Prazo \quad d) Não tenho conhecimento \\
+        \addlinespace
+        \multicolumn{2}{p{14.4cm}}{\textbf{7. Você já investiu em ações ou Fundo de Ações?}} \\
+        & a) Sim, pois a possibilidade de maiores rentabilidades me atraem muito \quad b) Sim, mas com receio \quad c) Não, mas poderia investir num momento oportuno \quad d) Não e não pretendo investir, pois não me agrada a ideia de estar sujeito a rentabilidade negativa \\
+        \addlinespace
+        \multicolumn{2}{p{14.4cm}}{\textbf{8. Caso a sua aplicação tivesse uma perda no curto prazo, qual seria o percentual aceitável?}} \\
+        & a) Acima de 15\% \quad b) Até 15\% \quad c) Até 5\% \quad d) Não aceitaria perda \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: elaborado pela autora a partir de \citeonline{debortoli2019}, Anexo 5. Enunciado completo no Anexo \ref{anexo:ipa-perguntas}.}
-\end{table}
-
-Como o artigo original não publica os
-pesos das alternativas nem os cortes de classificação, foi definida uma
-regra própria de pontuação (Apêndice \ref{apendice:ipa-pontuacao}; arquivo
-\texttt{questionarios/\allowbreak ipa.json}, campo \texttt{pontuacao\_perfil}):
-
-\begin{itemize}
-    \item Cada alternativa vale de 1 a 4 pontos (1 = mais conservador,
-    4 = mais arrojado);
-    \item Em 7 das 8 perguntas, a = 4, b = 3, c = 2, d = 1. A pergunta 2
-    (percentual do patrimônio aplicado em investimentos) é invertida, pois
-    aplicar uma fração maior do patrimônio indica maior tolerância ao risco;
-    \item Escore total: soma das 8 respostas, variando de 8 a 32;
-    \item Classificação: Conservador (8--15), Moderado (16--23), Arrojado
-    (24--32).
-\end{itemize}
+    \legend{Fonte: adaptado de \citeonline{debortoli2019}, Anexo 5 (questionário API do Banco do Brasil / ANBIMA / IOSCO).}
+\end{quadro}
 
 A pergunta 1 (faixa etária) foi atribuída aleatoriamente a cada agente, e
-não respondida pelo modelo, por ser um dado demográfico inaplicável a agentes de IA
-(ver seção \ref{sec:limitacoes-pipeline}).
+não respondida pelo modelo, por ser um dado demográfico inaplicável a
+agentes de IA (ver seção \ref{sec:limitacoes-pipeline}).
+
+\subsubsection{Regra de pontuação do IPA}
+\label{sec:ipa-pontuacao}
+
+O artigo de \citeonline{debortoli2019} não publica os pesos atribuídos a
+cada alternativa nem os cortes de classificação de perfil
+(conservador/moderado/arrojado) usados pelos autores. A regra de
+pontuação abaixo é, portanto, uma \textbf{definição própria deste
+trabalho}, criada da forma mais simples possível para viabilizar o cálculo
+automático do perfil de cada agente (arquivo
+\texttt{questionarios/\allowbreak ipa.json}, campo
+\texttt{pontuacao\_perfil}).
+
+Cada alternativa recebe de 1 a 4 pontos, em que 1 corresponde à
+alternativa mais associada a um perfil conservador e 4 à mais associada a
+um perfil arrojado. Em 7 das 8 perguntas, a pontuação segue a ordem das
+alternativas (a = 4, b = 3, c = 2, d = 1). A exceção é a pergunta 2, em
+que a ordem é invertida, pois aplicar uma fração maior do patrimônio em
+investimentos indica maior tolerância ao risco, não menor (Tabela
+\ref{tab:ipa-pontuacao-alternativas}).
+
+\begin{table}[htb]
+    \caption{Pontuação de cada alternativa do IPA, por pergunta}
+    \label{tab:ipa-pontuacao-alternativas}
+    \centering
+    \begin{tabular}{cccccc}
+        \toprule
+        Pergunta & a & b & c & d & Regra \\
+        \midrule
+        1, 3, 4, 5, 6, 7, 8 & 4 & 3 & 2 & 1 & Geral \\
+        2 & 1 & 2 & 3 & 4 & Invertida \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: elaborado pela autora (\texttt{questionarios/ipa.json}).}
+\end{table}
+
+O escore total é a soma das 8 respostas, de 8 a 32 pontos, e define o
+perfil de investidor conforme a Tabela \ref{tab:ipa-classificacao}. Como
+a pergunta 1 é sorteada, a análise estatística do Capítulo
+\ref{cap:resultados} usa também um escore restrito às perguntas 2 a 8 (de
+7 a 28 pontos), que reflete apenas o que o agente efetivamente respondeu.
+
+\begin{table}[htb]
+    \caption{Classificação do perfil de investidor por faixa de escore}
+    \label{tab:ipa-classificacao}
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        Perfil & Faixa (soma, 8 perguntas) & Faixa (média por pergunta) \\
+        \midrule
+        Conservador & 8 a 15  & 1,0 a 1,9 \\
+        Moderado    & 16 a 23 & 2,0 a 2,9 \\
+        Arrojado    & 24 a 32 & 3,0 a 4,0 \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: elaborado pela autora (\texttt{questionarios/ipa.json}).}
+\end{table}
 
 \subsection{Justificativa da escolha dos instrumentos}
 
@@ -289,13 +460,116 @@ o pipeline executa:
     \item Sorteia um nível (Baixo/Médio/Alto) para cada um dos 5 traços do
     Big Five, de forma independente e com igual probabilidade;
     \item Monta o \textit{system prompt} combinando as descrições
-    correspondentes;
+    correspondentes (seção \ref{sec:prompts});
     \item O agente responde ao questionário de autorrelato de personalidade;
     \item O agente responde ao IPA (perguntas 2 a 8; a pergunta 1 é
     atribuída aleatoriamente);
     \item Os escores de ambos os questionários são calculados e a linha
     correspondente é salva em um arquivo CSV.
 \end{enumerate}
+
+\subsection{Prompts enviados ao modelo}
+\label{sec:prompts}
+
+Cada agente corresponde a duas chamadas independentes ao modelo, feitas
+pela API do Ollama: uma com o questionário de autorrelato e outra com o
+IPA. As duas chamadas usam o mesmo \textit{system prompt}, que define a
+personalidade do agente, e não compartilham histórico de conversa entre
+si. Em ambas, a temperatura é 0,7 e a resposta é limitada a 512
+\textit{tokens}; quando a resposta não pode ser interpretada
+automaticamente, a chamada é repetida até 3 vezes.
+
+O Quadro \ref{quadro:prompt-sistema} mostra o modelo do \textit{system
+prompt}. Os trechos entre chaves são preenchidos pelo código com o nível
+sorteado de cada traço e a descrição correspondente do Quadro
+\ref{quadro:perfis-nivel}. O Quadro \ref{quadro:prompt-exemplo} mostra o
+\textit{system prompt} efetivamente enviado a um dos agentes do
+Experimento A. Os nomes dos traços aparecem no \textit{prompt} exatamente
+como no código; nele, Amabilidade está escrita como ``Afabilidade'',
+sinônimo usado nos arquivos do projeto.
+
+\begin{quadro}[htbp]
+    \caption{Modelo do \textit{system prompt} que induz a personalidade}
+    \label{quadro:prompt-sistema}
+    \begin{promptbox}
+    Você deve responder como uma pessoa com o seguinte perfil de personalidade:\\
+    - Extroversão (\campo{nível}): \campo{descrição do nível}\\
+    - Afabilidade (\campo{nível}): \campo{descrição do nível}\\
+    - Consciência (\campo{nível}): \campo{descrição do nível}\\
+    - Neuroticismo (\campo{nível}): \campo{descrição do nível}\\
+    - Abertura à Experiência (\campo{nível}): \campo{descrição do nível}
+
+    Responda TODAS as perguntas a seguir como essa pessoa responderia, de forma consistente com esse perfil. Não explique, não justifique, apenas dê as respostas no formato pedido.
+    \end{promptbox}
+    \legend{Fonte: elaborado pela autora (\texttt{gerar\_agentes.py}, função \texttt{montar\_system\_prompt}). \campo{nível}: Baixo, Médio ou Alto, conforme o sorteio.}
+\end{quadro}
+
+\begin{quadro}[htbp]
+    \caption{Exemplo de \textit{system prompt} enviado a um agente do Experimento A}
+    \label{quadro:prompt-exemplo}
+    \begin{promptbox}
+    Você deve responder como uma pessoa com o seguinte perfil de personalidade:\\
+    - Extroversão (Baixo): É uma pessoa reservada, prefere ambientes tranquilos e evita ser o centro das atenções.\\
+    - Afabilidade (Médio): Confia nas pessoas moderadamente: às vezes é crítica, às vezes é tolerante.\\
+    - Consciência (Baixo): Tende a ser preguiçosa, desorganizada e costuma deixar tarefas inacabadas.\\
+    - Neuroticismo (Médio): Mantém o equilíbrio emocional na maior parte do tempo, mas ocasionalmente fica ansiosa diante de problemas.\\
+    - Abertura à Experiência (Médio): Tem alguns interesses artísticos e está moderadamente aberta a novas ideias e experiências.
+
+    Responda TODAS as perguntas a seguir como essa pessoa responderia, de forma consistente com esse perfil. Não explique, não justifique, apenas dê as respostas no formato pedido.
+    \end{promptbox}
+    \legend{Fonte: dados da pesquisa (primeiro agente do Experimento A).}
+\end{quadro}
+
+Os Quadros \ref{quadro:prompt-bfi44} e \ref{quadro:prompt-ipa} mostram as
+instruções enviadas em cada chamada, logo após o \textit{system prompt}.
+Os dois pedem que o agente escreva o texto exato da alternativa
+escolhida, em um formato fixo de uma resposta por linha, que o código
+então converte em pontuação. Os itens do BFI-44 e as perguntas
+do IPA, abreviados nos quadros, são os dos Quadros
+\ref{quadro:bfi44-itens} e \ref{quadro:ipa-perguntas}; a pergunta 1 do
+IPA não é enviada ao modelo. No estudo piloto, o \textit{system prompt}
+foi o mesmo; mudaram apenas as instruções dos questionários, adaptadas ao
+BFI-10.
+
+\begin{quadro}[htbp]
+    \caption{Instrução enviada ao modelo para o BFI-44}
+    \label{quadro:prompt-bfi44}
+    \begin{promptbox}
+    Para cada afirmação abaixo, escreva o texto exato da opção escolhida logo após o símbolo $\rightarrow$.\\
+    Opções: \textquotedbl Discordo totalmente\textquotedbl{} | \textquotedbl Discordo em parte\textquotedbl{} | \textquotedbl Nem concordo nem discordo\textquotedbl{} | \textquotedbl Concordo em parte\textquotedbl{} | \textquotedbl Concordo totalmente\textquotedbl
+
+    1. Eu me vejo como alguém que Gosta de conversar, é comunicativa. $\rightarrow$\\
+    2. Eu me vejo como alguém que Tende a criticar os outros. $\rightarrow$\\
+    {[\dots]} \campo{itens 3 a 43, no mesmo formato}\\
+    44. Eu me vejo como alguém que É sofisticada em arte, música ou literatura. $\rightarrow$
+    \end{promptbox}
+    \legend{Fonte: elaborado pela autora (\texttt{gerar\_agentes.py}, função \texttt{montar\_prompt\_bfi44}).}
+\end{quadro}
+
+\begin{quadro}[htbp]
+    \caption{Instrução enviada ao modelo para o IPA}
+    \label{quadro:prompt-ipa}
+    \begin{promptbox}
+    Para cada pergunta abaixo, escolha a opção que melhor representa você.\\
+    Escreva o texto exato da opção escolhida, sem alterar nada.
+
+    2. Se você realizasse um investimento financeiro hoje (ex: fundos de investimento, poupança, CDI), qual o percentual do total de seu patrimônio que você aplicaria em investimentos?\\
+    \hspace*{1.5em}- Até 25\%\\
+    \hspace*{1.5em}- Entre 26\% e 50\%\\
+    \hspace*{1.5em}- Entre 51\% e 75\%\\
+    \hspace*{1.5em}- Mais de 75\%
+
+    {[\dots]} \campo{perguntas 3 a 8, no mesmo formato}
+
+    Responda com exatamente 7 linhas (uma por pergunta, na ordem acima, perguntas 2 a 8). Em cada linha, escreva APENAS o texto exato da opção escolhida, sem letras, sem números, sem qualquer outro texto.\\
+    Exemplo (primeiras 2 linhas):\\
+    Entre 26\% e 50\%\\
+    No máximo 5 anos
+
+    Resposta:
+    \end{promptbox}
+    \legend{Fonte: elaborado pela autora (\texttt{gerar\_agentes.py}, função \texttt{montar\_prompt\_ipa}).}
+\end{quadro}
 
 \subsection{Desenho experimental: sorteio aleatório em vez de fatorial}
 \label{sec:desenho-fatorial}
@@ -308,7 +582,7 @@ usar todos os N agentes em uma única análise de correlação/regressão sobre
 os 5 traços simultaneamente. Esse é o desenho do estudo piloto e do
 Experimento A (seção \ref{sec:exp-a-b}); o Experimento B usa uma variação
 desse sorteio em que apenas 1 traço, também escolhido por sorteio, varia
-por agente. O Apêndice \ref{apendice:aleatorizacao} verifica que o sorteio
+por agente. A seção \ref{sec:resultados-sorteio} verifica que o sorteio
 ficou equilibrado entre os níveis e independente entre os traços (maior
 correlação entre pares de traços: $|\rho|$ = \aleatRhoMax), de modo que o
 efeito de um traço não se confunde com o de outro.
