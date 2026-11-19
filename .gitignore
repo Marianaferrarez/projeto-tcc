@@ -22,3 +22,6 @@ monografia/*.pdf
 monografia/capitulos/*.aux
 monografia/pretextual/*.aux
 monografia/postextual/*.aux
+
+# Chave de API (OpenRouter) -- nunca versionar
+.env
