@@ -30,6 +30,15 @@
     fontupper=\ttfamily\footnotesize,
     before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{0.5em}\raggedright}
 }
+% Figuras, quadros e tabelas aparecem na ordem do texto: o texto que vem
+% depois de um float só continua depois dele, para que nenhum float fique
+% no meio de um parágrafo.
+\usepackage{placeins}
+\usepackage{etoolbox}
+\AfterEndEnvironment{figure}{\FloatBarrier}
+\AfterEndEnvironment{table}{\FloatBarrier}
+\AfterEndEnvironment{quadro}{\FloatBarrier}
+
 % Diagramas (TikZ já é carregado pelo tcolorbox)
 \usetikzlibrary{arrows.meta,positioning,calc}
 \definecolor{azulfig}{HTML}{2E75B6}
