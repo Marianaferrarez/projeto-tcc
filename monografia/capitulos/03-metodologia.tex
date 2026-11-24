@@ -25,7 +25,7 @@ tarefas de escolha, e as hipóteses de referência deste trabalho
 (Capítulo \ref{cap:referencial}) vêm de estudos com sujeitos humanos,
 adaptadas por analogia. O método é o de
 \textbf{simulação computacional controlada}: diferentemente de um
-levantamento ou experimento com sujeitos humanos, o "nível verdadeiro" de
+levantamento ou experimento com sujeitos humanos, o ``nível verdadeiro'' de
 personalidade de cada agente é conhecido por construção (definido pelo
 sorteio que gera o \textit{prompt}), o que elimina o erro de medida da
 variável independente presente em estudos com autorrelato humano, ao
@@ -202,9 +202,9 @@ Por ter mais itens por traço que o BFI-10 (2 por traço), o BFI-44 produz
 uma média menos sensível ao ruído de um único item. Foi esse o principal
 motivo para migrar o estudo piloto (BFI-10) para o BFI-44 como instrumento
 da análise principal: uma checagem de manipulação mais granular permite
-distinguir com mais confiança entre "o traço não foi incorporado pelo
-agente" e "o traço foi incorporado, mas 1-2 itens específicos tiveram
-resposta ruidosa" (ver seção \ref{sec:limitacoes-pipeline} sobre o viés de
+distinguir com mais confiança entre ``o traço não foi incorporado pelo
+agente`` e ''o traço foi incorporado, mas 1-2 itens específicos tiveram
+resposta ruidosa'' (ver seção \ref{sec:limitacoes-pipeline} sobre o viés de
 itens com formulação invertida, que afeta mais um instrumento curto do que
 um longo).
 
@@ -279,7 +279,7 @@ indução foram testados com o BFI-44, mantendo o mesmo modelo
     Capítulo \ref{cap:resultados};
     \item \textbf{Experimento B (traço dominante)}: cada agente tem
     apenas 1 dos 5 traços sorteado para variar Baixo/Médio/Alto; os
-    outros 4 permanecem fixos em "Médio" no \textit{system prompt}.
+    outros 4 permanecem fixos em ``Médio'' no \textit{system prompt}.
 \end{itemize}
 
 O Experimento B não substitui o A: é um teste de robustez metodológica,
@@ -411,7 +411,7 @@ análise principal (seção \ref{sec:exp-a-b}).
 Em primeiro lugar, e mais importante, \textbf{o IPA e a categorização dos
 traços do Big Five em três níveis são os mesmos de De Bortoli et al.
 \cite{debortoli2019}}, o artigo-base cujo desenho experimental é adotado
-diretamente neste trabalho (seção \ref{cap:metodologia}). Isso vale tanto
+diretamente neste trabalho. Isso vale tanto
 para o estudo piloto quanto para a análise principal: migrar o
 instrumento de \textit{autorrelato} de personalidade (BFI-10 → BFI-44) não
 alterou essa base comum, já que o IPA e a categorização Baixo/Médio/Alto
@@ -727,7 +727,7 @@ Experimentos A e B (BFI-44, seção \ref{sec:exp-a-b}).
     por isso, essa pergunta passou a ser atribuída aleatoriamente em vez de
     respondida pelo modelo;
     \item \textbf{Itens de pontuação invertida}: o modelo tende a discordar
-    de itens com formulação negativa (ex.: "é reservado(a)") independentemente
+    de itens com formulação negativa (ex.: ``é reservado(a)'') independentemente
     da personalidade induzida, atenuando a manipulação de Extroversão e
     Abertura à Experiência em modelos menores (ver seção
     \ref{sec:selecao-modelo});
@@ -834,14 +834,14 @@ Os dois métodos foram aplicados adicionalmente ao par (nível induzido,
 escore do autorrelato de personalidade) de cada traço, para a checagem de
 manipulação (seção \ref{sec:selecao-modelo}). No Experimento B, a mesma
 correlação de Spearman foi calculada também de forma estratificada,
-apenas entre os agentes em que aquele traço específico era o "traço
-dominante" (seção \ref{sec:exp-a-b}), já que a maioria dos agentes tem
-cada traço individual fixo em "Médio" e portanto sem variância a
+apenas entre os agentes em que aquele traço específico era o ``traço
+dominante'' (seção \ref{sec:exp-a-b}), já que a maioria dos agentes tem
+cada traço individual fixo em ``Médio'' e portanto sem variância a
 correlacionar.
 
 O nível de significância adotado em todo o trabalho é $\alpha=0,05$;
 resultados são reportados com três níveis de significância convencionais
-(* $p<0,05$; ** $p<0,01$; *** $p<0,001$; "n.s." para $p \geq 0,05$). As
+(* $p<0,05$; ** $p<0,01$; *** $p<0,001$; ``n.s.'' para $p \geq 0,05$). As
 análises foram implementadas em Python, com as bibliotecas
 \texttt{pandas} (manipulação dos dados), \texttt{scipy.stats}
 (\texttt{spearmanr}) e \texttt{statsmodels} (\texttt{OLS}). As mesmas

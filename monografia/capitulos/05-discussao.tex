@@ -41,7 +41,7 @@ Neuroticismo, cujo efeito passa pela leitura pessimista do cenário
 econômico, o efeito de Abertura à Experiência não depende de crenças
 sobre o mercado: decorre de uma disposição mais direta a aceitar risco,
 independentemente de como o investidor avalia as perspectivas econômicas
-(seção \ref{cap:referencial}).
+(Capítulo \ref{cap:referencial}).
 
 Esse padrão, o mesmo traço na mesma direção em três contextos
 metodologicamente distintos, é uma evidência relevante de robustez,
@@ -107,21 +107,21 @@ e sim um efeito \textbf{na direção oposta} à relatada por
 \citeonline{jiangpengyan2024}, que encontram Consciência e Neuroticismo
 significativos e \textbf{negativos} sobre a alocação em ações, de forma
 robusta nas três amostras do artigo (Estados Unidos, Austrália e
-Alemanha; ver Capítulo \ref{cap:referencial}, seção "Síntese e hipóteses
-de referência"). Ou seja, este trabalho diverge de \emph{ambos} os
+Alemanha; ver Capítulo \ref{cap:referencial}, seção ``Síntese e hipóteses
+de referência''). Ou seja, este trabalho diverge de \emph{ambos} os
 artigos-base para esses dois traços: de De Bortoli et al. por encontrar
 efeito onde eles não encontraram, e de Jiang et al. por encontrar o sinal
 oposto ao deles. Não há, neste trabalho, dados que permitam decidir entre
 duas explicações concorrentes para esse padrão: (i) o mecanismo humano
 que Jiang et al. descrevem para Neuroticismo (leitura mais pessimista
 do cenário econômico, que reduz alocação em ações) pode simplesmente
-não se manifestar da mesma forma em um agente de LLM, cujas "crenças"
+não se manifestar da mesma forma em um agente de LLM, cujas ``crenças''
 sobre o mercado não são geradas pelos mesmos processos cognitivos
 descritos na literatura de finanças comportamentais; ou (ii) a descrição
 de personalidade usada no \textit{prompt} para Consciência e Neuroticismo
-(perfis\_personalidade.json) pode estar sendo interpretada pelo modelo de
+(\texttt{perfis\_personalidade.json}) pode estar sendo interpretada pelo modelo de
 um modo que favorece respostas mais decididas/arrojadas no IPA: por
-exemplo, se o modelo associa "alta Consciência" (organização, disciplina,
+exemplo, se o modelo associa ``alta Consciência'' (organização, disciplina,
 orientação a objetivos) a uma postura mais assertiva de investimento, em
 vez de à cautela esperada pela literatura humana. O Experimento B (seção
 \ref{sec:discussao-exp-b}) mostra que, isolados, nenhum dos dois traços
@@ -147,7 +147,7 @@ achado substantivo sobre os agentes.
 não apresentou efeito significativo em nenhum dos três datasets deste
 trabalho (piloto, Experimento A ou Experimento B, isolado ou não), o que
 é consistente com os dois artigos-base: Amabilidade também não é
-significativa em \citeonline{debortoli2019} e tem "papel mínimo" em
+significativa em \citeonline{debortoli2019} e tem ``papel mínimo'' em
 \citeonline{jiangpengyan2024}. Dos cinco traços investigados, é o único
 em que os quatro estudos (os dois artigos-base e os dois desenhos deste
 trabalho) concordam integralmente. Na análise de robustez, Amabilidade
@@ -181,7 +181,7 @@ favor de nenhum dos dois desenhos. Isso é evidência direta \textbf{contra}
 a hipótese de que a indução simultânea prejudica a capacidade do modelo
 de incorporar cada traço: se houvesse esse tipo de interferência, seria
 razoável esperar uma checagem de manipulação mais fraca no Experimento A
-(5 traços competindo por "atenção" no mesmo \textit{prompt}) do que no B
+(5 traços competindo por ``atenção'' no mesmo \textit{prompt}) do que no B
 (1 traço isolado), o que não se observa.
 
 Já na \textbf{ligação com o escore do IPA} (Tabela \ref{tab:ipa-exp-b},
@@ -319,7 +319,7 @@ o IPA nesses dois modelos, mas fortemente incorporada no
 \texttt{llama3.1:8b} ($\rho$=0,739 no piloto BFI-10; 0,913 no Experimento
 A com BFI-44), onde o efeito sobre o IPA finalmente emerge com
 significância. A interpretação mais direta é que os modelos menores não
-"desconfirmam" a relação entre Abertura e perfil de investidor: eles
+``desconfirmam'' a relação entre Abertura e perfil de investidor: eles
 simplesmente falham em incorporar o traço de forma detectável, tornando
 impossível testar a relação com esses dados. Sem a checagem de
 manipulação, um resultado não significativo em um modelo pequeno poderia
