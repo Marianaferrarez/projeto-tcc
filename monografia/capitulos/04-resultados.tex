@@ -773,8 +773,16 @@ temperaturas, o novo sorteio e os três modelos abertos adicionais.
     \legend{Fonte: dados da pesquisa (Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}). A coluna 0,7 corresponde ao Experimento A.}
 \end{table}
 
+\begin{figure}[htb]
+    \caption{Coeficientes OLS de cada traço nas oito rodadas com N=300}
+    \label{fig:robustez-coeficientes}
+    \centering
+    \includegraphics[width=\textwidth]{../resultados/figuras/fig11_robustez_coeficientes.png}
+    \legend{Fonte: dados da pesquisa (Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}). As cinco primeiras linhas usam o \texttt{llama3.1:8b}; a linha tracejada separa as rodadas com outros modelos. Círculos preenchidos: $p<0,05$.}
+\end{figure}
+
 Abertura à Experiência e Extroversão são positivas e significativas com
-$p<0,001$ nas oito rodadas. Consciência e Neuroticismo são significativos
+$p<0,001$ nas oito rodadas (Figura \ref{fig:robustez-coeficientes}). Consciência e Neuroticismo são significativos
 na maior parte das rodadas, mas perdem a significância com o novo sorteio
 e em parte dos modelos, e Consciência chega a inverter o sinal no
 \texttt{qwen2.5:7b}. Amabilidade, sem efeito no Experimento A, aparece

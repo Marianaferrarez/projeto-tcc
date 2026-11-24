@@ -30,6 +30,11 @@
     fontupper=\ttfamily\footnotesize,
     before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{0.5em}\raggedright}
 }
+% Diagramas (TikZ já é carregado pelo tcolorbox)
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{azulfig}{HTML}{2E75B6}
+\definecolor{azulescuro}{HTML}{1F3864}
+
 % Trecho variável dentro de um prompt (preenchido pelo código para cada agente)
 \newcommand{\campo}[1]{\textit{\{#1\}}}
 

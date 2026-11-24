@@ -460,6 +460,65 @@ o pipeline executa:
     correspondente é salva em um arquivo CSV.
 \end{enumerate}
 
+A Figura \ref{fig:pipeline} resume esse fluxo e as etapas seguintes, da
+geração dos agentes à análise estatística e à análise de robustez e
+generalização.
+
+\begin{figure}[htbp]
+    \caption{Pipeline de geração e análise dos agentes}
+    \label{fig:pipeline}
+    \centering
+    \begin{tikzpicture}[
+        node distance=6mm,
+        etapa/.style={rectangle, rounded corners=2pt, draw=azulfig, fill=azulfig!8,
+            line width=0.6pt, align=center, inner sep=5pt, font=\footnotesize,
+            text width=#1, execute at begin node={\hyphenpenalty=10000}},
+        etapa/.default=12.6cm,
+        llm/.style={etapa=5.9cm, fill=azulfig!18, minimum height=2.1cm},
+        seta/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, draw=azulescuro}
+    ]
+        \node[etapa] (sorteio) {\textbf{1. Sorteio do perfil de personalidade}\\
+            Um nível (Baixo, Médio ou Alto) para cada um dos 5 traços do Big Five,
+            de forma independente e equiprovável; a pergunta 1 do IPA (faixa
+            etária) também é sorteada};
+        \node[etapa, below=of sorteio] (prompt) {\textbf{2. \textit{System prompt}}\\
+            Descrições correspondentes aos níveis sorteados (Quadros
+            \ref{quadro:perfis-nivel} e \ref{quadro:prompt-sistema})};
+        \node[llm, below=9mm of prompt.south west, anchor=north west] (bfi)
+            {\textbf{3a. Chamada ao LLM: BFI-44}\\
+            44 itens, escala de 1 a 5\\[2pt]
+            $\downarrow$\\
+            Escore de autorrelato por traço\\
+            (checagem de manipulação)};
+        \node[llm, below=9mm of prompt.south east, anchor=north east] (ipa)
+            {\textbf{3b. Chamada ao LLM: IPA}\\
+            Perguntas 2 a 8\\[2pt]
+            $\downarrow$\\
+            Escore (Q2--Q8) e perfil de investidor\\
+            (Conservador, Moderado ou Arrojado)};
+        \node[etapa, anchor=north] (csv) at ($(prompt.south |- bfi.south) + (0,-9mm)$)
+            {\textbf{4. Registro}\\
+            Respostas convertidas em escores pelo código (até 3 tentativas por
+            chamada); uma linha por agente no arquivo CSV, repetida para os
+            N=300 agentes};
+        \node[etapa, below=of csv] (analise) {\textbf{5. Análise estatística}\\
+            Correlação de Spearman e regressão OLS entre o nível induzido e o
+            escore do IPA (seção \ref{sec:analise-estatistica})};
+        \node[etapa, below=of analise] (robustez) {\textbf{6. Robustez e generalização}\\
+            Repetição com outras temperaturas, outro sorteio de perfis e outros
+            modelos de linguagem (seção \ref{sec:metodo-robustez})};
+
+        \draw[seta] (sorteio) -- (prompt);
+        \draw[seta] (prompt.south) -- ++(0,-4.5mm) -| (bfi.north);
+        \draw[seta] (prompt.south) -- ++(0,-4.5mm) -| (ipa.north);
+        \draw[seta] (bfi.south) -- (bfi.south |- csv.north);
+        \draw[seta] (ipa.south) -- (ipa.south |- csv.north);
+        \draw[seta] (csv) -- (analise);
+        \draw[seta] (analise) -- (robustez);
+    \end{tikzpicture}
+    \legend{Fonte: elaborado pela autora. As duas chamadas ao modelo usam o mesmo \textit{system prompt} e não compartilham histórico de conversa.}
+\end{figure}
+
 \subsection{Prompts enviados ao modelo}
 \label{sec:prompts}
 

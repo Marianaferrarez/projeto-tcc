@@ -75,6 +75,7 @@ python src/analise/analise_temperatura_modelos.py  # robustez e generalização
 python src/analise/verificar_sorteio_seed456.py    # sorteio da rodada com semente 456
 python src/analise/regen_figs.py                   # figuras do Experimento A
 python src/analise/gerar_figs_exp_ab.py            # figuras Experimento A × B
+python src/analise/gerar_fig_robustez.py           # figura de síntese da robustez
 ```
 
 **Geração de agentes** (exige um modelo servido pelo [Ollama](https://ollama.com) em
