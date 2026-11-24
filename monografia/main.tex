@@ -4,8 +4,7 @@
 % adaptado do modelo original do DCC/UFRJ.
 % Fonte do template: https://github.com/filipebraida/monografia-latex
 %
-% Como compilar: ver .claude/skills/compilar-tese/SKILL.md
-% (resumo: pdflatex + bibtex + pdflatex x2, de dentro de monografia/)
+% Compilação: pdflatex + bibtex + pdflatex x2, de dentro de monografia/
 % ============================================================================
 \documentclass{projetofinal-dcc}
 
@@ -34,7 +33,7 @@
 % Trecho variável dentro de um prompt (preenchido pelo código para cada agente)
 \newcommand{\campo}[1]{\textit{\{#1\}}}
 
-% Marcador visual de pendência — some ao comentar a linha abaixo (versão final)
+% Marcador visual de pendência (não deve aparecer na versão final)
 \newcommand{\FIXME}[1]{\textbf{\textcolor{red}{[PENDENTE: #1]}}}
 
 % ---------------------------------------------------------------------------
@@ -67,14 +66,11 @@
 \author{Mariana Ferreira Ferrarez Ribeiro}{\input{pretextual/agradecimentos}}
 
 % orientador é obrigatório
-% FIXME(Mariana): confirme a titulação exata do orientador (D.Sc./M.Sc./Dr.)
-% antes de fixar "D.Sc." abaixo -- não foi confirmada nesta sessão.
-\advisor[Prof.]{Leandro Guimarães Marques Alvim,~\FIXME{titulação}}{DCC~-~UFRRJ}{}
+\advisor[Prof.]{Leandro Guimarães Marques Alvim,~D.Sc.}{DCC~-~UFRRJ}{}
 
 % banca (máx. 3 membros; orientador já é adicionado automaticamente)
-% FIXME(Mariana): preencher com os nomes reais definidos pelo curso.
-\banca[Prof.]{\FIXME{membro da banca 1}}{DCC~-~UFRRJ}
-\banca[Prof.]{\FIXME{membro da banca 2}}{DCC~-~UFRRJ}
+\banca[Prof.]{Filipe Braida do Carmo,~D.Sc.}{DCC~-~UFRRJ}
+\banca[Prof.]{Ronaldo e Silva Vieira,~M.Sc.}{DCC~-~UFRRJ}
 
 \dept{dcc}
 \curso{cbcc}
@@ -82,8 +78,7 @@
 \location{Nova Iguaçu}{RJ}{Brasil}
 
 % mês e ano de defesa
-% FIXME(Mariana): preencher o mês previsto de defesa.
-\date{\FIXME{mês}}{2026}
+\date{Dezembro}{2026}
 \maketitle
 
 \startdocument
@@ -139,6 +134,7 @@
     \acro{IPA}{Índice/Instrumento de Perfil do Investidor}
     \acro{LLM}{Large Language Model (Modelo de Linguagem de Grande Escala)}
     \acro{OLS}{Ordinary Least Squares (Mínimos Quadrados Ordinários)}
+    \acro{RQ}{Research Question (Questão de Pesquisa)}
     \acro{TCC}{Trabalho de Conclusão de Curso}
     \acro{UFRRJ}{Universidade Federal Rural do Rio de Janeiro}
   \end{acronym}
@@ -164,6 +160,9 @@
 %C O N T E Ú D O
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \startcontent
+% Folga extra na quebra de linha para parágrafos com termos longos em
+% \texttt (nomes de modelos), evitando linhas que ultrapassam a margem.
+\setlength{\emergencystretch}{3em}
 \input{capitulos/01-introducao}
 \input{capitulos/02-referencial-teorico}
 \input{capitulos/03-metodologia}

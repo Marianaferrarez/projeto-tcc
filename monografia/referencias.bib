@@ -1,14 +1,9 @@
 % ============================================================================
-% Referências bibliográficas — formato BibTeX, usado por abntex2cite (ABNT NBR 6023)
-%
-% IMPORTANTE: os dados abaixo (volume/número/páginas/DOI) foram preenchidos
-% de memória e devem ser CONFERIDOS contra os PDFs originais em
-% referencias/artigos/ antes da entrega final. Use a skill citacao-abnt
-% para adicionar novas entradas revisadas.
+% Referências bibliográficas (BibTeX, usado por abntex2cite, ABNT NBR 6023)
 % ============================================================================
 
 @article{debortoli2019,
-  author  = {De Bortoli, Daniel and Da Costa Jr., Newton and Goulart, Fabiana and Campara, Jaqueline},
+  author  = {{DE BORTOLI}, Daiane and Da Costa Jr., Newton and Goulart, Marco and Campara, Jéssica},
   title   = {Personality traits and investor profile analysis: A behavioral finance study},
   journal = {PLOS ONE},
   year    = {2019},
@@ -20,10 +15,12 @@
 
 @article{jiangpengyan2024,
   author  = {Jiang, Zhengyang and Peng, Cameron and Yan, Hongjun},
-  title   = {Personality Differences and Investment Decision-Making},
+  title   = {Personality differences and investment decision-making},
   journal = {Journal of Financial Economics},
   year    = {2024},
-  note    = {VERIFICAR: volume, número e páginas contra o PDF em referencias/artigos/jiang-peng-yan-2024.pdf}
+  volume  = {153},
+  pages   = {103776},
+  doi     = {10.1016/j.jfineco.2023.103776}
 }
 
 @article{rammstedtjohn2007,
@@ -34,32 +31,24 @@
   volume  = {41},
   number  = {1},
   pages   = {203--212},
-  doi     = {10.1016/j.jrp.2006.02.001},
-  note    = {Instrumento original do BFI-10 -- usado no estudo PILOTO deste TCC (dataset\_llama31\_8b.csv, confirmado em 2026-08-11 pelo campo bfi\_raw dos CSVs, que tem 10 notas). A análise principal, a partir de 2026-08-27, usa o BFI-44 (ver johndonahuekentle1991); o piloto continua reportado no texto, subordinado à análise principal. A tradução em português do BFI-10 usada no pipeline vem de debortoli2019, Anexo 3.}
+  doi     = {10.1016/j.jrp.2006.02.001}
 }
 
-@techreport{johndonahuekentle1991,
-  author      = {John, Oliver P. and Donahue, Elizabeth M. and Kentle, Robert L.},
-  title       = {The {Big Five} Inventory},
-  institution = {Institute of Personality and Social Research, University of California},
-  address     = {Berkeley, CA},
-  year        = {1991},
-  note        = {VERIFICAR: dados retirados do campo "fonte" de questionarios/bfi44.json (não de um PDF conferido nesta conversa) -- instrumento original do BFI-44 (44 itens), efetivamente usado nos Experimentos A e B a partir de 2026-08-27. Confirmar antes da entrega final (ver Regra 2 do CLAUDE.md).}
+@book{johndonahuekentle1991,
+  author    = {John, Oliver P. and Donahue, Eileen M. and Kentle, Robert L.},
+  title     = {The {Big Five Inventory}: Versions 4a and 54},
+  publisher = {Institute of Personality and Social Research, University of California},
+  address   = {Berkeley, CA},
+  year      = {1991}
 }
 
 @phdthesis{andrade2008,
-  author  = {Andrade, Juliana Moreira},
+  author  = {Andrade, Josemberg Moura},
   title   = {Evidências de validade do inventário dos cinco grandes fatores de personalidade para o {Brasil}},
   school  = {Universidade de Brasília},
   address = {Brasília, DF},
-  year    = {2008},
-  note    = {VERIFICAR: dados retirados do campo "fonte" de questionarios/bfi44.json (não de um PDF conferido nesta conversa) -- validação psicométrica brasileira do BFI-44, tradução efetivamente usada no pipeline (questionarios/bfi44.json). Confirmar antes da entrega final (ver Regra 2 do CLAUDE.md).}
+  year    = {2008}
 }
-
-% ----------------------------------------------------------------------------
-% Fundamentação teórica: personalidade e modelo Big Five (referencial
-% teórico geral, independente do instrumento de medida usado no TCC)
-% ----------------------------------------------------------------------------
 
 @article{goldberg1990,
   author  = {Goldberg, Lewis R.},
@@ -68,8 +57,7 @@
   year    = {1990},
   volume  = {59},
   number  = {6},
-  pages   = {1216--1229},
-  note    = {CONFERIDO em 2026-09-10 contra o PDF original (projects.ori.org/lrg/PDFs\_papers/Goldberg.Big-Five-FactorsStructure.JPSP.1990.pdf): autor, título, periódico, volume, número e páginas batem exatamente.}
+  pages   = {1216--1229}
 }
 
 @book{costamccrae1992,
@@ -77,8 +65,7 @@
   title     = {Revised {NEO} Personality Inventory ({NEO-PI-R}) and {NEO} Five-Factor Inventory ({NEO-FFI}): Professional Manual},
   publisher = {Psychological Assessment Resources},
   address   = {Odessa, FL},
-  year      = {1992},
-  note      = {CONFERIDO em 2026-09-10 contra referências cruzadas (Scientific Research Publishing, ScienceOpen): autores, título, editora e ano batem.}
+  year      = {1992}
 }
 
 @incollection{johnsrivastava1999,
@@ -90,34 +77,16 @@
   address   = {New York},
   edition   = {2},
   year      = {1999},
-  pages     = {102--138},
-  note      = {CONFERIDO em 2026-09-10 contra o PDF original do capítulo (jenni.uchicago.edu/econ-psych-traits/John\_Srivastava\_1995\_big5.pdf): título, autores, capítulo 4, editores, editora, 2ª edição e página inicial (102) batem exatamente. Citação geral sobre a taxonomia Big Five -- não é a citação do instrumento BFI-44 em si (esse é johndonahuekentle1991).}
-}
-
-@techreport{cvm539_2013,
-  author       = {{Comissão de Valores Mobiliários (CVM)}},
-  title        = {Instrução {CVM} nº 539, de 13 de novembro de 2013: dispõe sobre o dever de verificação da adequação de produtos, serviços e operações ao perfil do cliente (\textit{suitability})},
-  institution  = {Comissão de Valores Mobiliários},
-  address      = {Rio de Janeiro},
-  year         = {2013},
-  note         = {Conferido em 2026-09-10 direto no site da CVM (conteudo.cvm.gov.br/legislacao/instrucoes/inst539.html): dados bibliográficos batem, mas esta instrução está REVOGADA desde a Resolução CVM nº 30, de 11 de maio de 2021 (ver cvm30\_2021), que agora rege a matéria de suitability. NÃO é mais citada em nenhum capítulo -- as duas ocorrências que citavam esta instrução (Introdução e Referencial Teórico) foram trocadas para cvm30\_2021 em 2026-09-10. Mantida aqui só como registro histórico.}
+  pages     = {102--138}
 }
 
 @techreport{cvm30_2021,
-  author       = {{Comissão de Valores Mobiliários (CVM)}},
-  title        = {Resolução {CVM} nº 30, de 11 de maio de 2021: dispõe sobre o dever de verificação da adequação de produtos, serviços e operações ao perfil do cliente (\textit{suitability})},
+  author       = {{COMISSÃO DE VALORES MOBILIÁRIOS (CVM)}},
+  title        = {Resolução {CVM} nº 30, de 11 de maio de 2021: dispõe sobre o dever de verificação da adequação de produtos, serviços e operações ao perfil do cliente},
   institution  = {Comissão de Valores Mobiliários},
   address      = {Rio de Janeiro},
-  year         = {2021},
-  note         = {Adicionado em 2026-09-10: norma vigente que revogou a Instrução CVM 539/2013 (ver cvm539\_2013), confirmado direto em conteudo.cvm.gov.br/legislacao/resolucoes/resol030.html. Em vigor desde 01/06/2021, com alterações posteriores pelas Resoluções CVM 162/22 e 179/23 (não conferidas em detalhe, mas não afetam a ementa/dever geral de suitability citado neste TCC).}
+  year         = {2021}
 }
-
-% ----------------------------------------------------------------------------
-% Agentes de IA e LLMs como sujeitos simulados (seção 2.4) -- adicionadas
-% em 2026-09-10, a pedido da Mariana, verificando fontes que ela mesma
-% encontrou (descartadas 2, ver abaixo) e substituindo por 4 alternativas
-% conferidas diretamente contra o PDF/página original de cada uma.
-% ----------------------------------------------------------------------------
 
 @article{argyle2023,
   author  = {Argyle, Lisa P. and Busby, Ethan C. and Fulda, Nancy and Gubler, Joshua R. and Rytting, Christopher and Wingate, David},
@@ -127,8 +96,7 @@
   volume  = {31},
   number  = {3},
   pages   = {337--351},
-  doi     = {10.1017/pan.2023.2},
-  note    = {Conferido em 2026-09-10 (Cambridge Core, arXiv:2209.06899, IDEAS/RePEc): autores, título, periódico, volume, número e páginas batem. Artigo que cunhou o termo "silicon sampling".}
+  doi     = {10.1017/pan.2023.2}
 }
 
 @article{park2024,
@@ -139,15 +107,14 @@
   volume  = {56},
   number  = {6},
   pages   = {5754--5770},
-  doi     = {10.3758/s13428-023-02307-x},
-  note    = {Conferido em 2026-09-10 direto na página do artigo (pmc.ncbi.nlm.nih.gov/articles/PMC11335848): autores, afiliações (MIT, LSE, CVS Health), volume, número, páginas e DOI batem. Reproduz 14 estudos do Many Labs 2 com GPT-3.5: só 37,5\% de replicação e variação quase zero nas respostas ("diminished diversity of thought") -- achado de BAIXA variabilidade, não alta.}
+  doi     = {10.3758/s13428-023-02307-x}
 }
 
 @misc{petrov2024,
-  author = {Petrov, Nikolay B. and Serapio-García, Gregory and Rentfrow, Jason},
+  author = {Petrov, Nikolay B. and {SERAPIO-GARCÍA}, Gregory and Rentfrow, Jason},
   title  = {Limited Ability of {LLMs} to Simulate Human Psychological Behaviours: A Psychometric Analysis},
   year   = {2024},
-  note   = {Preprint arXiv:2405.07248 (Department of Psychology, University of Cambridge), conferido em 2026-09-10 direto no PDF original -- não achada publicação em periódico até a data desta conferência. Testa GPT-3.5/GPT-4 respondendo instrumentos padronizados de personalidade (incluindo Big Five) via personas; propriedades psicométricas ruins, sobretudo com perfis demográficos específicos.},
+  note   = {Preprint arXiv:2405.07248},
   doi    = {10.48550/arXiv.2405.07248}
 }
 
@@ -156,8 +123,7 @@
   title     = {{GPT}-ology, Computational Models, Silicon Sampling: How Should We Think About {LLMs} in Cognitive Science?},
   booktitle = {Proceedings of the 46th Annual Conference of the Cognitive Science Society},
   editor    = {Samuelson, L. K. and Frank, S. L. and Toneva, M. and Mackey, A. and Hazeltine, E.},
-  year      = {2024},
-  note      = {Conferido em 2026-09-10 direto no PDF original: autor (Depto. de Psicologia, University of Texas at Austin), título, anais, editores e ano batem (página 3968 do volume de anais). Local da conferência não conferido, por isso omitido. Licença CC BY 4.0.}
+  year      = {2024}
 }
 
 @article{condonrevelle2015,
@@ -167,26 +133,26 @@
   year    = {2015},
   volume  = {3},
   number  = {1},
-  note    = {Instrumento SAPA-20 usado em jiangpengyan2024; VERIFICAR número de página/artigo}
+  pages   = {e6},
+  doi     = {10.5334/jopd.al}
 }
 
-% ----------------------------------------------------------------------------
-% Modelos de linguagem e ferramentas — usar o tipo "misc" para software/sites
-% ----------------------------------------------------------------------------
-
-@misc{ollama,
-  author = {{Ollama}},
-  title  = {Ollama: Get up and running with large language models locally},
+@misc{borman2024,
+  author = {Borman, Harris and Leontjeva, Anna and Pizzato, Luiz and Jiang, Max Kun and Jermyn, Dan},
+  title  = {Do {LLM} Personas Dream of Bull Markets? Comparing Human and {AI} Investment Strategies Through the Lens of the Five-Factor Model},
   year   = {2024},
-  url    = {https://ollama.com},
-  note   = {Acesso em: [DATA -- PREENCHER]}
+  note   = {Preprint arXiv:2411.05801},
+  doi    = {10.48550/arXiv.2411.05801}
 }
 
-@misc{llama31,
-  author = {{Meta AI}},
-  title  = {The {Llama} 3 Herd of Models},
-  year   = {2024},
-  note   = {Modelo llama3.1:8b, usado como dataset principal deste trabalho}
+@inproceedings{hartley2025,
+  author    = {Hartley, John and Hamill, Conor Brian and Seddon, Dale and Batra, Devesh and Okhrati, Ramin and Khraishi, Raad},
+  title     = {How Personality Traits Shape {LLM} Risk-Taking Behaviour},
+  booktitle = {Findings of the Association for Computational Linguistics: {ACL} 2025},
+  editor    = {Che, Wanxiang and Nabende, Joyce and Shutova, Ekaterina and Pilehvar, Mohammad Taher},
+  publisher = {Association for Computational Linguistics},
+  address   = {Vienna, Austria},
+  year      = {2025},
+  pages     = {21068--21092},
+  doi       = {10.18653/v1/2025.findings-acl.1085}
 }
-
-% Adicione novas referências abaixo conforme o referencial teórico crescer.

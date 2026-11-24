@@ -1,13 +1,5 @@
 % ============================================================================
 % CAPÍTULO 3 — METODOLOGIA
-%
-% Este capítulo já pode ser desenvolvido com bastante conteúdo real, pois a
-% metodologia está integralmente documentada em:
-%   - referencias/resumo_artigos_base.md (seções 2, 3 e 4)
-%   - projeto-tcc/gerar_agentes.py (implementação)
-%   - projeto-tcc/perfis_personalidade.json, questionarios/*.json
-% O texto abaixo é um RASCUNHO gerado a partir dessas fontes — revise a
-% redação, o tom e confirme os números antes de considerar final.
 % ============================================================================
 \chapter{Metodologia}
 \label{cap:metodologia}
@@ -25,12 +17,13 @@ Trata-se de uma pesquisa \textbf{quantitativa}, pois a relação entre
 personalidade induzida e escore do IPA é testada por meios estatísticos
 (correlação de Spearman e regressão OLS, seção \ref{sec:analise-estatistica}),
 não por análise qualitativa das respostas dos agentes, e
-\textbf{exploratória}, no sentido de que não há, na literatura de
-finanças comportamentais, um estudo anterior sobre personalidade induzida
-em agentes de IA ao qual este trabalho possa se comparar diretamente; as
-hipóteses de referência (Capítulo \ref{cap:referencial}) vêm de estudos
-com sujeitos humanos, adaptadas por analogia, não de replicação direta de
-um desenho já testado com agentes de IA. O método é o de
+\textbf{exploratória}, no sentido de que não foi encontrado um estudo
+anterior que relacione personalidade induzida em agentes de IA a um
+questionário de perfil de investidor (\textit{suitability}): os estudos
+mais próximos com LLMs \cite{borman2024,hartley2025} medem o risco por
+tarefas de escolha, e as hipóteses de referência deste trabalho
+(Capítulo \ref{cap:referencial}) vêm de estudos com sujeitos humanos,
+adaptadas por analogia. O método é o de
 \textbf{simulação computacional controlada}: diferentemente de um
 levantamento ou experimento com sujeitos humanos, o "nível verdadeiro" de
 personalidade de cada agente é conhecido por construção (definido pelo
@@ -95,11 +88,16 @@ induzir a personalidade (seção \ref{sec:prompts}). O Quadro
 
 O instrumento utilizado como checagem de manipulação na análise principal
 deste trabalho é o \textbf{BFI-44} \cite{johndonahuekentle1991}, versão
-completa de 44 itens do \textit{Big Five Inventory}, na tradução e
-validação psicométrica para o português brasileiro de
-\citeonline{andrade2008}, com a mesma escala de concordância de 1
+completa de 44 itens do \textit{Big Five Inventory}, em uma versão em
+português que segue a ordem e o conteúdo dos 44 itens do instrumento
+original, com a mesma escala de concordância de 1
 (discordo totalmente) a 5 (concordo totalmente) usada no BFI-10 (seção
-\ref{sec:bfi10-piloto}). Cada um dos cinco traços é medido por um número
+\ref{sec:bfi10-piloto}). A validação psicométrica do BFI-44 para o
+Brasil foi conduzida por \citeonline{andrade2008}, com uma adaptação cuja
+ordem e redação dos itens diferem em parte das usadas aqui; por isso, as
+propriedades psicométricas relatadas por esse autor servem como
+referência geral para o instrumento, e não como validação da versão
+exata aplicada aos agentes. Cada um dos cinco traços é medido por um número
 diferente de itens: Extroversão e Neuroticismo com 8 cada, Abertura à
 Experiência com 10, e Amabilidade e Consciência com 9 cada, com itens
 diretos e reversos em proporção variável por traço (arquivo
@@ -124,10 +122,6 @@ são as mesmas do BFI-10:
     parte; 5 = Concordo totalmente.
 \end{itemize}
 
-% Texto dos itens copiado de questionarios/bfi44.json (gerado a partir do
-% JSON, não digitado). VERIFICAR contra a tradução de andrade2008 antes da
-% versão final: o JSON cita essa fonte, mas a conferência item a item
-% ainda não foi registrada.
 \begin{quadro}[htbp]
     \caption{Itens do BFI-44}
     \label{quadro:bfi44-itens}
@@ -183,7 +177,7 @@ são as mesmas do BFI-10:
         44 & É sofisticada em arte, música ou literatura. & Abertura à Experiência & D \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: itens conforme aplicados neste trabalho (\texttt{questionarios/bfi44.json}), com base em \citeonline{johndonahuekentle1991} e na tradução de \citeonline{andrade2008}. D = escore direto; R = escore reverso.}
+    \legend{Fonte: itens conforme aplicados neste trabalho (\texttt{questionarios/bfi44.json}), versão em português do instrumento de \citeonline{johndonahuekentle1991}. D = escore direto; R = escore reverso.}
 \end{quadro}
 
 \begin{table}[htb]
@@ -439,9 +433,7 @@ al.) foi usado como instrumento fixo durante a fase de \textbf{comparação
 entre 4 modelos de linguagem} (seção \ref{sec:selecao-modelo}): com 4
 modelos a testar, um instrumento mais curto reduzia o custo computacional
 de gerar respostas e simplificava o \textit{parsing} automático necessário
-para calcular os escores em escala (seção \ref{sec:pipeline}; ver
-\texttt{referencias/comparacao\_modelos.md} quanto à taxa de erro de
-\textit{parsing} obtida com esse formato). Uma vez concluída essa
+para calcular os escores em escala (seção \ref{sec:pipeline}). Uma vez concluída essa
 comparação e definido o \texttt{llama3.1:8b} como modelo único da análise
 principal, esse motivo para preferir um instrumento curto deixou de se
 aplicar, já que restava rodar o pipeline uma única vez, não repeti-lo por
@@ -596,7 +588,7 @@ efeito de um traço não se confunde com o de outro.
     \item \textbf{Variável de checagem de manipulação}: escore do
     autorrelato de personalidade respondido pelo próprio agente;
     \item \textbf{Variável dependente}: escore (8--32) e perfil
-    (Conservador/Moderado/Arrojado) do IPA.
+    (Conservador/\allowbreak Moderado/\allowbreak Arrojado) do IPA.
 \end{itemize}
 
 O nível induzido, e não o autorrelato, foi escolhido como variável
@@ -655,7 +647,7 @@ com significância estatística.
         \bottomrule
     \end{tabular}%
     }
-    \legend{Fonte: elaborado pela autora a partir de \texttt{referencias/comparacao\_modelos.md}. Todos os valores de manipulação e R² referem-se ao estudo piloto (BFI-10, seção \ref{sec:bfi10-piloto}), etapa em que a comparação entre modelos foi conduzida.}
+    \legend{Fonte: dados da pesquisa. Todos os valores de manipulação e R² referem-se ao estudo piloto (BFI-10, seção \ref{sec:bfi10-piloto}), etapa em que a comparação entre modelos foi conduzida.}
 \end{table}
 
 A progressão 1b → 3b → 8b mostra melhora sistemática e consistente dentro
@@ -680,20 +672,78 @@ Experimentos A e B (BFI-44, seção \ref{sec:exp-a-b}).
     da personalidade induzida, atenuando a manipulação de Extroversão e
     Abertura à Experiência em modelos menores (ver seção
     \ref{sec:selecao-modelo});
-    \item \textbf{Temperatura fixa em 0,7}: introduz variabilidade entre
-    execuções, ou seja, dois agentes com o mesmo nível de personalidade
-    induzido podem gerar respostas diferentes aos questionários. O
-    parâmetro \texttt{--seed} do \texttt{gerar\_agentes.py} controla
-    apenas o sorteio dos níveis de personalidade de cada agente (tornando
-    reprodutível \textit{quais} combinações de traços foram geradas), não
-    a geração de texto do LLM em si; não há, portanto, controle de
-    semente sobre a variabilidade introduzida pela temperatura. Essa
-    variabilidade é tratada como ruído amostral, absorvido pelo tamanho
-    da amostra (N=300) e pelos testes de significância estatística, e não
-    foi isolada ou quantificada separadamente (ver Capítulo
-    \ref{cap:conclusao} quanto a réplicas com \textit{seeds}/temperaturas
-    diferentes como direção de trabalho futuro).
+    \item \textbf{Temperatura de 0,7 na análise principal}: introduz
+    variabilidade entre execuções, ou seja, dois agentes com o mesmo nível
+    de personalidade induzido podem gerar respostas diferentes aos
+    questionários. O parâmetro \texttt{--seed} do
+    \texttt{gerar\_agentes.py} controla apenas o sorteio dos níveis de
+    personalidade de cada agente (tornando reprodutível \textit{quais}
+    combinações de traços foram geradas), não a geração de texto do LLM
+    em si. O efeito dessa variabilidade sobre os resultados foi avaliado
+    repetindo a análise principal com outras temperaturas (seção
+    \ref{sec:metodo-robustez}).
 \end{itemize}
+
+\section{Análise de robustez e generalização}
+\label{sec:metodo-robustez}
+
+Para avaliar se as associações encontradas no Experimento A dependem de
+condições específicas da sua geração, o Experimento A foi repetido
+variando um fator de cada vez e mantendo todo o restante do desenho
+(indução simultânea dos cinco traços, BFI-44, IPA e mesmos
+\textit{prompts}). Foram três frentes:
+
+\begin{enumerate}
+    \item \textbf{Sensibilidade à temperatura}: o Experimento A, gerado com
+    temperatura 0,7, foi repetido com temperaturas 0,0, 0,3 e 1,0, com o
+    mesmo modelo (\texttt{llama3.1:8b}) e N=300 em cada rodada. Todas as
+    rodadas usaram a mesma semente do sorteio (\texttt{--seed} 123), de
+    modo que os 300 perfis de personalidade e a pergunta 1 do IPA sorteada
+    são idênticos aos do Experimento A, agente a agente; a única diferença
+    entre as rodadas é a temperatura;
+    \item \textbf{Novo sorteio de perfis}: o Experimento A foi repetido com
+    outra semente (\texttt{--seed} 456), mesmo modelo, temperatura 0,7 e
+    N=300, o que produz 300 perfis de personalidade sorteados de novo. Esse
+    teste avalia se os resultados dependem do sorteio específico usado na
+    análise principal. O novo sorteio passou pelas mesmas verificações de
+    equilíbrio e independência da seção \ref{sec:resultados-sorteio};
+    \item \textbf{Outros modelos de linguagem}: o Experimento A foi
+    repetido com outros modelos, mantendo temperatura 0,7 e a semente 123
+    (mesmos perfis do Experimento A, agente a agente). Três modelos
+    abertos, executados via Ollama no Google Colab com GPU T4, foram
+    rodados com N=300: \texttt{qwen2.5:7b}, \texttt{mistral:7b} e
+    \texttt{gemma3:12b}. Para esses modelos, o limite de resposta foi
+    ampliado de 512 para 1.536 \textit{tokens}, porque alguns deles
+    repetem o texto de cada item do BFI-44 antes da resposta. Dois modelos
+    maiores, da família Nemotron (NVIDIA), foram acessados pela API do
+    OpenRouter em sua cota gratuita, que limita o número de chamadas por
+    dia; por isso, foram rodados apenas como piloto exploratório, com N=30
+    (os mesmos perfis dos 30 primeiros agentes do Experimento A), com o
+    raciocínio interno do modelo desligado e limite de resposta de 4.096
+    \textit{tokens}: Nemotron 3.5 Super e Nemotron 3 Ultra. Um terceiro
+    modelo previsto para essa etapa, o Gemma 4 31B, não pôde ser incluído:
+    o provedor que o disponibiliza na cota gratuita recusou quase todas as
+    chamadas por congestionamento ao longo de vários dias de tentativas,
+    e apenas 2 dos 30 agentes foram gerados, número insuficiente para
+    qualquer análise.
+\end{enumerate}
+
+Como as rodadas de temperatura e de outros modelos usam os mesmos perfis
+do Experimento A, além das mesmas análises da seção
+\ref{sec:analise-estatistica}, elas permitem uma comparação pareada,
+agente a agente: a correlação de Spearman entre o escore IPA obtido na
+rodada e o obtido no Experimento A, e a porcentagem de agentes que
+receberam o mesmo perfil de investidor nas duas rodadas.
+
+Complementarmente, a qualidade da indução no Experimento A foi avaliada
+também pela \textbf{correlação entre os traços autorrelatados}: como os
+níveis induzidos são sorteados de forma independente (seção
+\ref{sec:resultados-sorteio}), qualquer correlação entre os escores de
+autorrelato de dois traços é produzida pelo próprio modelo. Foram
+calculadas a correlação de Spearman entre os escores autorrelatados dos
+10 pares de traços e a correlação entre o nível induzido de cada traço e
+o autorrelato de cada um dos outros quatro, que indica o quanto a
+indução de um traço ``vaza'' para outro.
 
 \section{Análise estatística}
 \label{sec:analise-estatistica}
@@ -735,6 +785,7 @@ resultados são reportados com três níveis de significância convencionais
 (* $p<0,05$; ** $p<0,01$; *** $p<0,001$; "n.s." para $p \geq 0,05$). As
 análises foram implementadas em Python, com as bibliotecas
 \texttt{pandas} (manipulação dos dados), \texttt{scipy.stats}
-(\texttt{spearmanr}) e \texttt{statsmodels} (\texttt{OLS}); ver
-\texttt{analise\_resultados.ipynb} (estudo piloto) e
-\texttt{analise\_experimentos\_bfi44.ipynb} (Experimentos A e B).
+(\texttt{spearmanr}) e \texttt{statsmodels} (\texttt{OLS}). As mesmas
+análises foram aplicadas, sem nenhuma alteração, a cada rodada da análise
+de robustez e generalização (seção \ref{sec:metodo-robustez}), sempre
+sobre o escore IPA das perguntas 2 a 8.

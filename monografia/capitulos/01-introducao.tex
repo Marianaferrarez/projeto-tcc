@@ -1,9 +1,5 @@
 % ============================================================================
 % CAPÍTULO 1 — INTRODUÇÃO
-%
-% Use a skill redigir-capitulo para desenvolver este capítulo com o Claude.
-% Estrutura ABNT usual: contextualização -> problema -> justificativa ->
-% objetivos (geral + específicos) -> estrutura do trabalho.
 % ============================================================================
 \chapter{Introdução}
 \label{cap:introducao}
@@ -72,7 +68,28 @@ A pergunta de pesquisa que orienta este trabalho é: \textbf{níveis
 induzidos de personalidade Big Five em agentes de inteligência artificial
 predizem o escore do questionário de perfil de investidor?}
 
-Investigar essa pergunta contribui, por um lado, para avaliar se relações
+Essa pergunta geral é desdobrada em três questões de pesquisa (RQ, do
+inglês \textit{research questions}), respondidas ao longo do trabalho e
+retomadas de forma explícita no Capítulo \ref{cap:conclusao}:
+
+\begin{description}
+    \item[RQ1:] Os LLMs conseguem simular consistentemente os traços de
+    personalidade solicitados?
+    \item[RQ2:] Quais associações entre personalidade induzida e perfil de
+    investidor são robustas?
+    \item[RQ3:] Quanto essas associações e os perfis financeiros dependem
+    do modelo e dos parâmetros de geração?
+\end{description}
+
+A RQ1 trata da validade da própria simulação: sem uma indução de
+personalidade verificada, nenhuma associação com o perfil de investidor
+pode ser interpretada. A RQ2 separa, entre as associações observadas na
+análise principal, as que se repetem sob diferentes condições das que
+dependem de uma condição específica. A RQ3 avalia em que medida os
+resultados são uma propriedade do modelo de linguagem e da configuração
+de geração usados, e não da relação entre personalidade e risco em si.
+
+Investigar essas questões contribui, por um lado, para avaliar se relações
 já documentadas entre personalidade e comportamento de risco financeiro em
 seres humanos se reproduzem em um ambiente de simulação com agentes de IA,
 o que teria implicações tanto para a validade desse tipo de simulação
@@ -146,7 +163,11 @@ agentes, medido por um questionário de perfil de investidor (IPA).
     \item Testar se induzir os 5 traços do Big Five simultaneamente no
     mesmo agente, em comparação a induzir apenas 1 traço por vez, afeta a
     qualidade da indução de personalidade ou a força da associação com o
-    escore do IPA.
+    escore do IPA;
+    \item Avaliar a robustez e a generalização das associações encontradas,
+    repetindo a análise principal com outras temperaturas de geração, com
+    um novo sorteio de perfis de personalidade e com outros modelos de
+    linguagem.
 \end{enumerate}
 
 \section{Etapas do trabalho: seleção de modelo, piloto e análise principal}
@@ -185,24 +206,35 @@ agente tem apenas 1 traço induzido por vez, motivado pela pergunta de se
 a indução simultânea de personalidade dilui o sinal de cada traço
 individual. Os resultados do Experimento A confirmam e fortalecem o
 achado de Abertura à Experiência observado no piloto, e revelam efeitos
-adicionais (Extroversão, Consciência e Neuroticismo) tratados como
-exploratórios por não terem sido confirmados de forma independente no
-Experimento B (Capítulo \ref{cap:discussao}).
+adicionais de Extroversão, Consciência e Neuroticismo.
+
+Por fim, uma \textbf{análise de robustez e generalização} repete o
+Experimento A variando, uma de cada vez, a temperatura de geração do
+modelo, o sorteio dos perfis de personalidade e o próprio modelo de
+linguagem (três modelos abertos adicionais com N=300 e dois modelos
+maiores, acessados por API, em caráter exploratório). Essa análise
+mostra que os efeitos de Abertura à Experiência e de Extroversão se
+mantêm em todas as condições testadas, ao passo que os de Consciência e
+Neuroticismo mudam de significância e até de sinal conforme a condição,
+e por isso são tratados neste trabalho como \textbf{resultados
+instáveis} (Capítulos \ref{cap:resultados} e \ref{cap:discussao}).
 
 \section{Estrutura do trabalho}
 
 Além desta introdução, este trabalho está organizado em mais cinco
 capítulos. O Capítulo \ref{cap:referencial} apresenta o referencial
 teórico, cobrindo o conceito de personalidade e o modelo Big Five, o
-conceito de perfil de investidor em finanças comportamentais, e uma
+conceito de perfil de investidor em finanças comportamentais, uma
 revisão detalhada dos dois artigos-base que fundamentam as hipóteses deste
-trabalho. O Capítulo \ref{cap:metodologia} descreve o desenho experimental,
+trabalho e os estudos recentes sobre personalidade induzida e risco em
+LLMs. O Capítulo \ref{cap:metodologia} descreve o desenho experimental,
 os instrumentos utilizados, o pipeline de geração dos agentes, o processo
 de seleção do modelo de linguagem e os métodos de análise estatística. O
 Capítulo \ref{cap:resultados} apresenta os resultados obtidos: checagem
-de manipulação, distribuição do perfil de investidor e associações entre
-personalidade induzida e escore do IPA. O Capítulo \ref{cap:discussao}
+de manipulação, distribuição do perfil de investidor, associações entre
+personalidade induzida e escore do IPA e a análise de robustez e
+generalização. O Capítulo \ref{cap:discussao}
 interpreta esses resultados à luz da literatura de referência e discute as
-limitações do estudo. Por fim, o Capítulo \ref{cap:conclusao} retoma a
-pergunta de pesquisa e os objetivos específicos, sintetiza as contribuições
+limitações do estudo. Por fim, o Capítulo \ref{cap:conclusao} responde às
+três questões de pesquisa, retoma os objetivos específicos, sintetiza as contribuições
 do trabalho e aponta direções para pesquisas futuras.

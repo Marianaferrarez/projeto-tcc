@@ -1,25 +1,12 @@
 % ============================================================================
 % CAPÍTULO 4 — RESULTADOS
-%
-% Três datasets, nesta ordem de apresentação:
-%   1. Estudo piloto (BFI-10): resultados/dataset_llama31_8b.csv (N=300)
-%   2. Experimento A (BFI-44, multi-traço) -- ANÁLISE PRINCIPAL:
-%      resultados/exp_a_bfi44_multitraco_8b.csv (N=300)
-%   3. Experimento B (BFI-44, traço dominante) -- teste de robustez:
-%      resultados/exp_b_bfi44_dominante_8b.csv (N=300)
-% Números confirmados por análise local em 2026-08-28 (ver commits do
-% mesmo dia) -- CONFIRME contra analise_experimentos_bfi44.ipynb se o
-% dataset mudar (skill atualizar-figuras).
-% Figuras: resultados/figuras/fig1..fig4 = Experimento A (atual);
-% fig1..fig4_piloto = estudo piloto; fig5..fig7_piloto = ilustrações
-% complementares do piloto (não regeneradas para o Experimento A, ver
-% aviso em regen_figs.py).
 % ============================================================================
 \chapter{Resultados}
 \label{cap:resultados}
 
-Este capítulo reporta os resultados de três datasets, todos gerados com o
-modelo \texttt{llama3.1:8b} (seção \ref{sec:selecao-modelo}), N=300 cada.
+Este capítulo reporta os resultados de três datasets principais, todos
+gerados com o modelo \texttt{llama3.1:8b} (seção \ref{sec:selecao-modelo}),
+N=300 cada, seguidos das rodadas da análise de robustez e generalização.
 Antes deles, a seção \ref{sec:resultados-sorteio} verifica se o sorteio
 dos perfis de personalidade ficou equilibrado e independente entre os
 traços, condição para que os resultados seguintes possam ser atribuídos a
@@ -34,14 +21,15 @@ qualificação adicional. A seção \ref{sec:resultados-exp-b} reporta o
 \textbf{Experimento B}, mesmo instrumento e modelo do Experimento A, mas
 com apenas 1 traço variando por agente: um teste de robustez
 metodológica, não uma segunda análise principal. A seção
+\ref{sec:resultados-robustez} reporta a análise de robustez e
+generalização (outras temperaturas, novo sorteio de perfis e outros
+modelos de linguagem), e a seção
 \ref{sec:comparacao-modelos-resultados} remete à comparação entre os 4
-modelos de linguagem testados, já detalhada no Capítulo
-\ref{cap:metodologia}. Nenhuma seção deste capítulo discute o alinhamento
+modelos de linguagem testados na seleção do modelo, já detalhada no
+Capítulo \ref{cap:metodologia}. Nenhuma seção deste capítulo discute o alinhamento
 dos achados com a literatura de referência; essa discussão fica para o
 Capítulo \ref{cap:discussao}.
 
-% Verificação do sorteio: números via macros \aleat... e tabelas geradas por
-% analise_aleatorizacao.py (resultados/tabelas/). Não digitar números aqui.
 \section{Verificação do sorteio dos perfis de personalidade}
 \label{sec:resultados-sorteio}
 
@@ -302,6 +290,27 @@ instrumento de autorrelato com mais itens por traço produz uma checagem
 de manipulação menos sensível ao ruído de um item isolado (seção
 \ref{sec:exp-a-b}).
 
+\subsection{Correlação entre os traços autorrelatados}
+\label{sec:resultados-intercorrelacao}
+
+O modelo produziu pouca correlação entre os traços autorrelatados. A
+correlação média, em módulo, entre os escores de autorrelato dos 10 pares
+de traços foi de 0,110; a maior foi entre Extroversão e Amabilidade
+($\rho$ = 0,281), e 4 dos 10 pares tiveram correlação significativa. Como
+os níveis induzidos são independentes por construção, essas correlações
+vêm do próprio modelo. Mesmo assim, cada nível induzido se reflete
+sobretudo no autorrelato do próprio traço: a correlação com o próprio
+autorrelato vai de 0,813 a 0,929 (Tabela \ref{tab:manipulacao}), enquanto
+a maior correlação entre o nível induzido de um traço e o autorrelato de
+outro foi de 0,231 (Amabilidade induzida e Consciência autorrelatada).
+Abertura à Experiência foi o traço menos afetado pelos demais: nenhum
+outro nível induzido teve correlação significativa com a Abertura
+autorrelatada (a maior foi 0,107, com Extroversão; p = 0,063), e incluir
+os outros quatro níveis induzidos acrescenta apenas 0,011 ao R² do
+autorrelato de Abertura explicado pelo seu próprio nível. Esse resultado
+indica que o efeito de Abertura à Experiência sobre o IPA, reportado a
+seguir, não é um reflexo da indução de outro traço.
+
 \subsection{Distribuição do perfil de investidor (IPA)}
 
 \begin{table}[htb]
@@ -501,7 +510,278 @@ padrão, incluindo o papel do N bem menor por traço no Experimento B
 (49 a 69, contra 300 no Experimento A), é discutida no Capítulo
 \ref{cap:discussao}.
 
-\section{Comparação entre os modelos de linguagem testados}
+\section{Análise de robustez e generalização}
+\label{sec:resultados-robustez}
+
+Esta seção reporta as repetições do Experimento A descritas na seção
+\ref{sec:metodo-robustez}. Em todas as tabelas, o escore IPA é o das
+perguntas 2 a 8 e os coeficientes são os da regressão OLS com os cinco
+níveis induzidos, com a mesma notação de significância usada no restante
+do trabalho (* $p<0,05$; ** $p<0,01$; *** $p<0,001$; n.s. para
+$p \geq 0,05$). A faixa de manipulação é o menor e o maior $\rho$ entre
+nível induzido e autorrelato (BFI-44) entre os cinco traços.
+
+\subsection{Sensibilidade à temperatura}
+
+As três novas rodadas chegaram a 300 agentes cada, com BFI-44 válido em
+todos e IPA válido em 299 (temperaturas 0,0 e 0,3) e 300 (temperatura
+1,0) agentes. A Tabela \ref{tab:robustez-temperatura} compara as quatro
+temperaturas.
+
+\begin{table}[htb]
+    \caption{Experimento A em quatro temperaturas (\texttt{llama3.1:8b}, N=300, mesmos perfis)}
+    \label{tab:robustez-temperatura}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccc}
+        \toprule
+        Indicador & 0,0 & 0,3 & 0,7 (Exp. A) & 1,0 \\
+        \midrule
+        Perfis IPA: Conservador / Moderado / Arrojado (\%) & 2,0 / 86,6 / 11,4 & 3,7 / 84,9 / 11,4 & 3,7 / 82,3 / 14,0 & 4,0 / 81,0 / 15,0 \\
+        Escore IPA: média (desvio padrão) & 17,05 (2,41) & 17,09 (2,47) & 17,58 (2,72) & 17,67 (2,77) \\
+        Manipulação: faixa de $\rho$ & 0,873 a 0,946 & 0,859 a 0,938 & 0,813 a 0,929 & 0,809 a 0,920 \\
+        R² da regressão OLS & 0,707 & 0,643 & 0,459 & 0,449 \\
+        \midrule
+        Coef. Abertura à Experiência & 1,767*** & 1,932*** & 1,716*** & 1,686*** \\
+        Coef. Extroversão & 1,595*** & 1,273*** & 1,189*** & 1,253*** \\
+        Coef. Consciência & 0,429*** & 0,486*** & 0,750*** & 0,301* \\
+        Coef. Neuroticismo & 0,419*** & 0,278* & 0,407** & 0,744*** \\
+        Coef. Amabilidade & 0,359*** & 0,344** & 0,094 n.s. & 0,246 n.s. \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \legend{Fonte: dados da pesquisa.}
+\end{table}
+
+Abertura à Experiência teve o maior coeficiente nas quatro temperaturas
+(de 1,686 a 1,932), sempre com $p<0,001$, e Extroversão o segundo maior
+(de 1,189 a 1,595), também sempre com $p<0,001$. A temperatura altera
+sobretudo o ruído: abaixo de 0,7, a manipulação fica mais fiel e o R²
+sobe (0,643 em 0,3 e 0,707 em 0,0), enquanto em 1,0 o resultado fica
+próximo do obtido em 0,7 (R² = 0,449). Os três traços de efeito menor
+oscilam entre temperaturas: o coeficiente de Consciência vai de 0,301
+(1,0) a 0,750 (0,7), o de Neuroticismo vai de 0,278 (0,3) a 0,744 (1,0),
+e Amabilidade só é significativa em 0,0 e 0,3.
+
+A temperatura 0,0 não tornou a geração totalmente determinística. Como a
+pergunta 1 do IPA não entra no \textit{prompt}, agentes com a mesma
+combinação de níveis recebem \textit{prompts} idênticos. Entre as 87
+combinações de níveis que aparecem em mais de um agente, o escore IPA foi
+idêntico em todos os agentes da combinação em 87,4\% delas com
+temperatura 0,0, contra 6,9\% com temperatura 0,7.
+
+Como os perfis são os mesmos do Experimento A, cada agente pode ser
+comparado consigo mesmo entre temperaturas (Tabela
+\ref{tab:robustez-temperatura-pareada}). O mesmo agente recebeu o mesmo
+perfil de investidor em 77,3\% a 82,9\% dos casos, com a menor
+concordância na temperatura 1,0.
+
+\begin{table}[htb]
+    \caption{Comparação agente a agente com o Experimento A (temperatura 0,7)}
+    \label{tab:robustez-temperatura-pareada}
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+        Temperatura & Pares & $\rho$ do escore IPA & Mesmo perfil IPA (\%) \\
+        \midrule
+        0,0 & 299 & 0,620*** & 82,9 \\
+        0,3 & 299 & 0,583*** & 82,9 \\
+        1,0 & 300 & 0,526*** & 77,3 \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: dados da pesquisa.}
+\end{table}
+
+\subsection{Novo sorteio de perfis}
+
+O novo sorteio (semente 456) também ficou equilibrado: cada nível de cada
+traço recebeu entre 88 e 117 dos 300 agentes, sem desvio significativo da
+distribuição uniforme ($\chi^2$, p $\geq$ 0,101), e os níveis sorteados
+ficaram independentes entre os traços ($|\rho| \leq$ 0,087). O BFI-44 foi
+válido nos 300 agentes e o IPA em 298. A Tabela \ref{tab:robustez-seed}
+compara os dois sorteios.
+
+\begin{table}[htb]
+    \caption{Experimento A com dois sorteios de perfis (\texttt{llama3.1:8b}, temperatura 0,7)}
+    \label{tab:robustez-seed}
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        Indicador & Semente 123 (Exp. A) & Semente 456 \\
+        \midrule
+        Perfis IPA: C / M / A (\%) & 3,7 / 82,3 / 14,0 & 6,7 / 80,2 / 13,1 \\
+        Escore IPA: média (desvio padrão) & 17,58 (2,72) & 17,50 (2,77) \\
+        Manipulação: faixa de $\rho$ & 0,813 a 0,929 & 0,823 a 0,928 \\
+        R² da regressão OLS & 0,459 & 0,526 \\
+        \midrule
+        Coef. Abertura à Experiência & 1,716*** & 2,106*** \\
+        Coef. Extroversão & 1,189*** & 1,293*** \\
+        Coef. Consciência & 0,750*** & 0,048 n.s. \\
+        Coef. Neuroticismo & 0,407** & $-$0,092 n.s. \\
+        Coef. Amabilidade & 0,094 n.s. & 0,169 n.s. \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: dados da pesquisa. C = Conservador; M = Moderado; A = Arrojado.}
+\end{table}
+
+Abertura à Experiência e Extroversão se repetem no novo sorteio, com
+coeficientes de tamanho semelhante ou maior (2,106 e 1,293). Consciência
+e Neuroticismo, significativos no Experimento A, ficam próximos de zero e
+sem significância com outro sorteio de perfis, e Amabilidade continua sem
+efeito.
+
+\subsection{Outros modelos de linguagem}
+
+As rodadas com os três modelos abertos chegaram a 300 agentes cada, com
+os mesmos perfis do Experimento A. A taxa de respostas válidas variou
+entre os modelos: o \texttt{gemma3:12b} teve BFI-44 e IPA válidos nos 300
+agentes; o \texttt{mistral:7b}, BFI-44 válido em 294 e IPA em 300; e o
+\texttt{qwen2.5:7b}, BFI-44 válido em 286 e IPA em 257, de modo que a
+análise desse modelo usa os 245 agentes com os dois questionários
+válidos. A Tabela \ref{tab:robustez-modelos} reporta os resultados.
+
+\begin{table}[htb]
+    \caption{Experimento A em quatro modelos abertos (temperatura 0,7, mesmos perfis)}
+    \label{tab:robustez-modelos}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccc}
+        \toprule
+        Indicador & \texttt{llama3.1:8b} (Exp. A) & \texttt{qwen2.5:7b} & \texttt{mistral:7b} & \texttt{gemma3:12b} \\
+        \midrule
+        Agentes na análise & 300 & 245 & 294 & 300 \\
+        Perfis IPA: C / M / A (\%) & 3,7 / 82,3 / 14,0 & 4,5 / 51,0 / 44,5 & 0,0 / 8,5 / 91,5 & 24,0 / 59,3 / 16,7 \\
+        Escore IPA: média (desvio padrão) & 17,58 (2,72) & 19,48 (4,34) & 22,86 (1,11) & 15,77 (3,89) \\
+        Manipulação: faixa de $\rho$ & 0,813 a 0,929 & 0,846 a 0,914 & 0,872 a 0,939 & 0,943 a 0,957 \\
+        R² da regressão OLS & 0,459 & 0,796 & 0,383 & 0,648 \\
+        \midrule
+        Coef. Abertura à Experiência & 1,716*** & 4,643*** & 0,632*** & 2,622*** \\
+        Coef. Extroversão & 1,189*** & 1,551*** & 0,391*** & 2,697*** \\
+        Coef. Consciência & 0,750*** & $-$0,426** & 0,034 n.s. & 0,534** \\
+        Coef. Neuroticismo & 0,407** & 0,322* & 0,285*** & $-$0,125 n.s. \\
+        Coef. Amabilidade & 0,094 n.s. & $-$0,317* & $-$0,287*** & $-$0,193 n.s. \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \legend{Fonte: dados da pesquisa. C = Conservador; M = Moderado; A = Arrojado.}
+\end{table}
+
+A indução de personalidade funcionou nos quatro modelos: nos três
+modelos adicionais, o menor $\rho$ de manipulação entre os cinco traços
+(0,846 a 0,943) ficou acima do menor $\rho$ do \texttt{llama3.1:8b}
+(0,813). Abertura à
+Experiência e Extroversão elevam o escore IPA nos quatro, sempre com
+$p<0,001$, embora o tamanho do efeito varie bastante: no
+\texttt{qwen2.5:7b}, o coeficiente de Abertura é cerca de 2,7 vezes o do
+\texttt{llama3.1:8b} (4,643 contra 1,716), e no \texttt{mistral:7b} é bem
+menor (0,632). Os outros três traços não se repetem: Consciência é
+positiva no \texttt{llama3.1:8b} e no \texttt{gemma3:12b}, negativa no
+\texttt{qwen2.5:7b} e nula no \texttt{mistral:7b}; Neuroticismo é
+positivo em três modelos e nulo no \texttt{gemma3:12b}; e Amabilidade,
+nula no \texttt{llama3.1:8b}, é negativa e significativa no
+\texttt{qwen2.5:7b} e no \texttt{mistral:7b}.
+
+O perfil médio de investidor, por sua vez, depende fortemente do modelo.
+O \texttt{mistral:7b} classificou 91,5\% dos agentes como Arrojado, com
+escore pouco variável (desvio padrão de 1,11), enquanto o
+\texttt{llama3.1:8b} classificou 82,3\% como Moderado e o
+\texttt{gemma3:12b} teve a maior proporção de Conservadores (24,0\%). A
+comparação agente a agente com o \texttt{llama3.1:8b} (Tabela
+\ref{tab:robustez-modelos-pareada}) mostra que, com o mesmo perfil de
+personalidade, o perfil de investidor coincide em 20,3\% a 62,0\% dos
+agentes, conforme o modelo.
+
+\begin{table}[htb]
+    \caption{Comparação agente a agente com o \texttt{llama3.1:8b} (Experimento A)}
+    \label{tab:robustez-modelos-pareada}
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+        Modelo & Pares & $\rho$ do escore IPA & Mesmo perfil IPA (\%) \\
+        \midrule
+        \texttt{qwen2.5:7b}  & 257 & 0,559*** & 54,5 \\
+        \texttt{mistral:7b}  & 300 & 0,348*** & 20,3 \\
+        \texttt{gemma3:12b}  & 300 & 0,560*** & 62,0 \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: dados da pesquisa. Pares: agentes com IPA válido nas duas rodadas.}
+\end{table}
+
+Os dois modelos Nemotron, rodados como piloto exploratório com N=30
+(Tabela \ref{tab:robustez-nemotron}), tiveram BFI-44 e IPA válidos nos 30
+agentes. Eles seguiram a indução com fidelidade ainda maior (faixa de
+manipulação de 0,918 a 0,990) e responderam ao IPA de forma muito mais
+extrema que o \texttt{llama3.1:8b}: o desvio padrão do escore IPA é quase
+o triplo, e os agentes se distribuem entre Conservador e Arrojado em vez
+de se concentrarem em Moderado. Abertura à Experiência e Extroversão
+também elevam o escore IPA nos dois modelos, com Abertura como o maior
+efeito positivo. No Nemotron 3 Ultra, Amabilidade aparece com efeito
+negativo ($-$3,356), o que não ocorre no \texttt{llama3.1:8b}. Com N=30,
+esses resultados indicam apenas a direção dos efeitos, não seu tamanho.
+
+\begin{table}[htb]
+    \caption{Piloto com os modelos Nemotron (N=30, mesmos perfis dos 30 primeiros agentes do Experimento A)}
+    \label{tab:robustez-nemotron}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccc}
+        \toprule
+        Indicador & \texttt{llama3.1:8b} (30 primeiros, Exp. A) & Nemotron 3.5 Super & Nemotron 3 Ultra \\
+        \midrule
+        Perfis IPA: C / M / A (\%) & 3,3 / 83,3 / 13,3 & 56,7 / 13,3 / 30,0 & 40,0 / 20,0 / 40,0 \\
+        Escore IPA: média (desvio padrão) & 18,00 (2,67) & 15,07 (7,71) & 16,83 (7,27) \\
+        Manipulação: faixa de $\rho$ & 0,776 a 0,937 & 0,918 a 0,990 & 0,925 a 0,966 \\
+        R² da regressão OLS & 0,455 & 0,659 & 0,799 \\
+        \midrule
+        Coef. Abertura à Experiência & 1,637** & 6,096*** & 6,751*** \\
+        Coef. Extroversão & 1,322* & 4,035** & 2,060* \\
+        Coef. Consciência & 0,106 n.s. & 1,443 n.s. & 1,274 n.s. \\
+        Coef. Neuroticismo & $-$0,270 n.s. & $-$0,541 n.s. & $-$1,543 n.s. \\
+        Coef. Amabilidade & 0,497 n.s. & $-$0,622 n.s. & $-$3,356** \\
+        Mesmo perfil IPA do \texttt{llama3.1:8b} (\%) & --- & 30,0 & 36,7 \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \legend{Fonte: dados da pesquisa. C = Conservador; M = Moderado; A = Arrojado.}
+\end{table}
+
+\subsection{Síntese}
+
+A Tabela \ref{tab:robustez-sintese} resume, traço a traço, o sinal e a
+significância do coeficiente OLS nas oito rodadas com N=300: as quatro
+temperaturas, o novo sorteio e os três modelos abertos adicionais.
+
+\begin{table}[htb]
+    \caption{Sinal e significância do coeficiente OLS de cada traço nas oito rodadas com N=300}
+    \label{tab:robustez-sintese}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccccc}
+        \toprule
+        & \multicolumn{4}{c}{\texttt{llama3.1:8b}, temperatura} & \texttt{llama3.1:8b} & & & \\
+        \cmidrule(lr){2-5}
+        Traço & 0,0 & 0,3 & 0,7 & 1,0 & semente 456 & \texttt{qwen2.5:7b} & \texttt{mistral:7b} & \texttt{gemma3:12b} \\
+        \midrule
+        Abertura à Experiência & $+$*** & $+$*** & $+$*** & $+$*** & $+$*** & $+$*** & $+$*** & $+$*** \\
+        Extroversão            & $+$*** & $+$*** & $+$*** & $+$*** & $+$*** & $+$*** & $+$*** & $+$*** \\
+        Consciência            & $+$*** & $+$*** & $+$*** & $+$*   & n.s.   & $-$**  & n.s.   & $+$**  \\
+        Neuroticismo           & $+$*** & $+$*   & $+$**  & $+$*** & n.s.   & $+$*   & $+$*** & n.s.   \\
+        Amabilidade            & $+$*** & $+$**  & n.s.   & n.s.   & n.s.   & $-$*   & $-$*** & n.s.   \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \legend{Fonte: dados da pesquisa (Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}). A coluna 0,7 corresponde ao Experimento A.}
+\end{table}
+
+Abertura à Experiência e Extroversão são positivas e significativas com
+$p<0,001$ nas oito rodadas. Consciência e Neuroticismo são significativos
+na maior parte das rodadas, mas perdem a significância com o novo sorteio
+e em parte dos modelos, e Consciência chega a inverter o sinal no
+\texttt{qwen2.5:7b}. Amabilidade, sem efeito no Experimento A, aparece
+com sinais opostos em diferentes rodadas. A interpretação desse padrão é
+feita no Capítulo \ref{cap:discussao}.
+
+\section{Comparação entre os modelos de linguagem testados na seleção do modelo}
 \label{sec:comparacao-modelos-resultados}
 
 A comparação entre os 4 modelos de linguagem testados (\texttt{llama3.2:1b},

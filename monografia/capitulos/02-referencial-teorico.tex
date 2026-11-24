@@ -1,9 +1,5 @@
 % ============================================================================
 % CAPÍTULO 2 — REFERENCIAL TEÓRICO
-%
-% Fonte principal já levantada: referencias/resumo_artigos_base.md
-% (seções 1.1, 1.2 e 1.3) — use como base, não copie literalmente: reescreva
-% com citações ABNT e desenvolva o argumento.
 % ============================================================================
 \chapter{Referencial Teórico}
 \label{cap:referencial}
@@ -56,16 +52,6 @@ independentes entre si \cite{johnsrivastava1999}:
     convencional e pragmático.
 \end{itemize}
 
-% Verificação concluída em 2026-09-10 (ver referencias.bib para as notas
-% de conferência de cada entrada): \cite{goldberg1990}, \cite{costamccrae1992}
-% e \cite{johnsrivastava1999} foram conferidas direto contra a fonte
-% primária (PDFs originais/referências cruzadas) e os dados batem com o
-% que cada frase afirma. A citação de CVM na seção "Finanças
-% comportamentais e perfil de investidor" (e na Introdução) foi corrigida
-% de \cite{cvm539_2013} para \cite{cvm30_2021}: a Instrução CVM 539/2013
-% estava REVOGADA desde 2021 pela Resolução CVM 30/2021, que é a norma
-% vigente sobre o mesmo dever de verificação de adequação (suitability).
-
 Diversos instrumentos psicométricos foram desenvolvidos para medir esses
 cinco traços, com diferentes números de itens e propósitos. O estudo
 piloto deste trabalho utilizou o \textbf{BFI-10} \cite{rammstedtjohn2007},
@@ -73,9 +59,10 @@ uma versão reduzida de 10 itens (2 por traço) do \textit{Big Five
 Inventory}, na tradução para o português utilizada por De Bortoli et al.
 \cite{debortoli2019} (detalhes em \ref{cap:metodologia}). A análise
 principal deste trabalho utiliza o \textbf{BFI-44}
-\cite{johndonahuekentle1991}, versão completa de 44 itens, na tradução e
-validação para o português brasileiro de \citeonline{andrade2008}
-(detalhes em \ref{sec:exp-a-b}). Outros instrumentos citados na
+\cite{johndonahuekentle1991}, versão completa de 44 itens, em uma versão em
+português que segue a ordem e o conteúdo dos itens do instrumento
+original; a validação psicométrica do BFI-44 para o Brasil foi feita por
+\citeonline{andrade2008} (detalhes em \ref{sec:exp-a-b}). Outros instrumentos citados na
 literatura revisada neste capítulo incluem o SAPA-20
 \cite{condonrevelle2015}, utilizado por Jiang, Peng e Yan
 \cite{jiangpengyan2024}.
@@ -280,7 +267,7 @@ o modelo respondia a perguntas de opinião com variação quase nula entre
 execuções, convergindo repetidamente para uma mesma resposta
 aparentemente "correta", padrão que chamam de \textit{diminished
 diversity of thought} (diversidade de pensamento diminuída).
-\citeonline{petrov2024}, especificamente sobre instrumentos de
+Petrov, Serapio-García e Rentfrow \cite{petrov2024}, especificamente sobre instrumentos de
 personalidade, testaram GPT-3.5 e GPT-4 respondendo a questionários
 padronizados de traços de personalidade, incluindo o Big Five, sob
 diferentes personas: descrições genéricas de pessoa produziram respostas
@@ -308,3 +295,60 @@ vieses de resposta na mesma direção do que essa literatura relata (viés
 de centralidade, maior dificuldade com itens de pontuação invertida em
 modelos menores), discutidos em detalhe nas seções
 \ref{sec:limitacoes-pipeline} e no Capítulo \ref{cap:discussao}.
+
+\subsection{Personalidade induzida e risco em LLMs}
+\label{sec:ref-llm-risco}
+
+Dois estudos recentes aproximam essa linha de pesquisa do tema deste
+trabalho, ao investigar especificamente a relação entre personalidade
+induzida em LLMs e comportamento de risco financeiro.
+
+\citeonline{borman2024} construíram personas de LLM a partir do modelo
+Big Five, atribuindo a cada um dos cinco traços um nível Baixo, Médio ou
+Alto e gerando as 243 combinações possíveis desses níveis. As personas
+foram testadas com ChatGPT 3.5 e ChatGPT 4.0 (os autores reportam os
+resultados do segundo), e a personalidade induzida foi validada por meio
+de um teste de personalidade do modelo dos cinco fatores, uma checagem
+de manipulação análoga à deste trabalho. As personas responderam a dois
+instrumentos: um questionário comportamental curto, com perguntas
+extraídas de estudos anteriores com humanos, e uma tarefa simulada de
+investimento, em que cada persona escolhia uma entre cinco empresas
+fictícias com retorno esperado e risco de perda conhecidos, podendo
+pesquisar sobre elas antes de decidir. A relação entre traços e
+comportamentos foi estimada por regressão OLS nos dois casos. No apetite
+ao risco, o questionário reproduziu a direção esperada pela literatura
+humana em três traços (Abertura à Experiência, Extroversão e
+Neuroticismo), mas não em Consciência e Amabilidade; já a tarefa
+simulada reproduziu a direção esperada nos cinco traços. De forma mais
+geral, os autores concluem que as personas representaram o
+comportamento humano melhor na tarefa simulada do que no questionário.
+
+\citeonline{hartley2025} estudaram a relação entre personalidade e
+propensão ao risco em diversos LLMs comerciais (entre eles GPT-4o,
+GPT-4o mini, GPT-4 Turbo, Claude 3 Sonnet, Claude 3 Haiku, Gemini 1.5 Pro
+e Gemini 1.5 Flash), usando a Teoria da Perspectiva Cumulativa: o risco
+é medido pelos parâmetros que melhor explicam as escolhas do modelo entre
+um valor certo e uma loteria. Diferentemente de
+\citeonline{borman2024} e deste trabalho, a indução é feita um traço por
+vez, com os demais mantidos constantes, por meio de adjetivos bipolares
+em uma escala de intensidade de 1 a 9. Os autores relatam três resultados
+relevantes para este trabalho. Primeiro, no GPT-4o, Abertura à
+Experiência foi o único traço significativamente correlacionado com os
+parâmetros de sensibilidade ao risco, em linha com a literatura humana
+citada por eles. Segundo, a relação entre personalidade e risco não foi
+uniforme entre modelos: as variantes menores (GPT-4o mini e Claude 3
+Haiku) não reproduziram o padrão das variantes maiores, e alguns modelos
+apresentaram relações na direção oposta à humana. Terceiro, sem
+intervenção de personalidade, a maioria dos modelos se comportou de
+forma aproximadamente neutra ao risco.
+
+Os dois estudos se diferenciam deste trabalho em pontos centrais: usam
+modelos proprietários de grande porte, e não modelos abertos executados
+localmente, e medem o risco por uma tarefa de escolha (empresas
+fictícias ou loterias), e não por um questionário de
+\textit{suitability} como o IPA. Ainda assim, oferecem dois paralelos
+diretos que são retomados no Capítulo \ref{cap:discussao}: o desenho de
+indução de \citeonline{borman2024} (os cinco traços simultâneos em três
+níveis) é essencialmente o mesmo do Experimento A, e o papel de Abertura
+à Experiência como traço mais associado ao risco aparece também em
+\citeonline{hartley2025}.
