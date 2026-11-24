@@ -3,6 +3,8 @@
 Trabalho de Conclusão de Curso (Bacharelado em Ciência da Computação, DCC/UFRRJ, 2026)
 de **Mariana Ferreira Ferrarez Ribeiro**, orientado pelo Prof. Leandro Guimarães Marques Alvim.
 
+Repositório público: https://github.com/Marianaferrarez/tcc-bigfive-perfil-investidor
+
 O trabalho investiga se traços de personalidade do modelo Big Five, induzidos por
 instrução (*prompt*) em agentes baseados em modelos de linguagem de grande escala (LLMs),
 predizem o perfil de investidor desses agentes, medido por um questionário de
