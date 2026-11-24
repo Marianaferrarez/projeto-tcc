@@ -1,6 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib
+import matplotlib.ticker
 matplotlib.use('Agg')
 from scipy import stats
 import statsmodels.api as sm
@@ -62,31 +63,43 @@ print('fig1 ok')
 
 
 # ── Fig 2: Boxplots (escore IPA por nível induzido, um painel por traço) ────
-# NOTA: este bloco não existia no regen_figs.py apesar de fig2_boxplots.png
-# já existir no repo -- reconstruído em 2026-08-28 a partir do estilo dos
-# demais gráficos deste script (ver commit "Migrar figuras principais...").
-fig_b, axes_b = plt.subplots(1, 5, figsize=(15, 4.0), sharey=True)
-for ax, trait, short in zip(axes_b, DIMS, [ROTULO[d].replace('à Experiência', '\nà Experiência') for d in DIMS]):
-    dados = [df[df[f'nivel_{trait}'] == n]['ipa_score_sem_q1'].values for n in NIVEL_ORDEM]
-    bp = ax.boxplot(dados, tick_labels=NIVEL_ORDEM, patch_artist=True, widths=0.55,
-                     medianprops=dict(color='#1F3864', linewidth=2),
-                     flierprops=dict(marker='o', markersize=3, alpha=0.5))
-    for patch in bp['boxes']:
-        patch.set_facecolor('#AED6F1')
-        patch.set_alpha(0.85)
-    r, p = stats.spearmanr(df[f'nivel_{trait}_num'], df['ipa_score_sem_q1'])
-    sig = '***' if p < 0.001 else ('**' if p < 0.01 else ('*' if p < 0.05 else 'n.s.'))
-    ax.set_title(f'{short}\nρ={r:+.3f} {sig}', fontsize=10, fontweight='bold',
-                 color='#1F3864' if p < 0.05 else '#888888')
-    ax.tick_params(axis='x', labelsize=9)
-    ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
-    if ax is axes_b[0]:
-        ax.set_ylabel('Escore IPA (Q2–Q8)', fontsize=10)
-fig_b.suptitle('Distribuição do escore IPA por nível induzido — llama3.1:8b (N=%d)' % len(df),
-               fontsize=12, fontweight='bold', color='#1F3864', y=1.02)
-plt.tight_layout(pad=0.5)
-plt.savefig(f'{OUTDIR}/fig2_boxplots.png', dpi=150, bbox_inches='tight', pad_inches=0.15)
-plt.close()
+# Grade 2x3 (o sexto espaço fica vazio) em vez de uma faixa 1x5, para que
+# os painéis fiquem legíveis na largura da página da monografia.
+# Gera a versão do Experimento A (fig2_boxplots.png) e a do estudo piloto
+# (fig2_boxplots_piloto.png, a partir de dataset_llama31_8b.csv).
+def gerar_boxplots(dados_df, saida):
+    fig_b, axes_b = plt.subplots(2, 3, figsize=(11, 8.2), sharey=True)
+    for ax, trait in zip(axes_b.flat, DIMS):
+        dados = [dados_df[dados_df[f'nivel_{trait}'] == n]['ipa_score_sem_q1'].values for n in NIVEL_ORDEM]
+        bp = ax.boxplot(dados, tick_labels=NIVEL_ORDEM, patch_artist=True, widths=0.55,
+                        medianprops=dict(color='#1F3864', linewidth=2),
+                        flierprops=dict(marker='o', markersize=4, alpha=0.5))
+        for patch in bp['boxes']:
+            patch.set_facecolor('#AED6F1')
+            patch.set_alpha(0.85)
+        r, p = stats.spearmanr(dados_df[f'nivel_{trait}_num'], dados_df['ipa_score_sem_q1'])
+        sig = '***' if p < 0.001 else ('**' if p < 0.01 else ('*' if p < 0.05 else 'n.s.'))
+        ax.set_title(f'{ROTULO[trait]}\nρ={r:+.3f} {sig}', fontsize=13, fontweight='bold',
+                     color='#1F3864' if p < 0.05 else '#888888')
+        ax.tick_params(axis='both', labelsize=12)
+        ax.yaxis.set_tick_params(labelleft=True)
+        ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(2))
+        ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
+    for ax in axes_b[:, 0]:
+        ax.set_ylabel('Escore IPA (Q2–Q8)', fontsize=12)
+    axes_b[1, 2].axis('off')
+    fig_b.suptitle('Distribuição do escore IPA por nível induzido — llama3.1:8b (N=%d)' % len(dados_df),
+                   fontsize=14, fontweight='bold', color='#1F3864', y=1.01)
+    plt.tight_layout(pad=0.8, h_pad=2.0)
+    plt.savefig(f'{OUTDIR}/{saida}', dpi=150, bbox_inches='tight', pad_inches=0.15)
+    plt.close()
+
+
+gerar_boxplots(df, 'fig2_boxplots.png')
+df_piloto = pd.read_csv('resultados/piloto/dataset_llama31_8b.csv')
+df_piloto = df_piloto[df_piloto['ipa_perfil'].isin(PERFIL_ORDEM)].copy()
+df_piloto['ipa_score_sem_q1'] = df_piloto['ipa_score'] - df_piloto['ipa_q1_atribuida'].map({'a':4,'b':3,'c':2,'d':1})
+gerar_boxplots(df_piloto, 'fig2_boxplots_piloto.png')
 print('fig2 ok')
 
 

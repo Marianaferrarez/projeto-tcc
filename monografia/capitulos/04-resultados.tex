@@ -59,7 +59,7 @@ primeiros e os últimos 150 agentes não diferem em nenhum traço (p entre
     \caption{Número de agentes por nível induzido em cada traço (Experimento A)}
     \label{fig:aleat-niveis}
     \centering
-    \includegraphics[width=0.85\textwidth]{../resultados/figuras/fig10_aleatorizacao_niveis.png}
+    \includegraphics[width=\textwidth]{../resultados/figuras/fig10_aleatorizacao_niveis.png}
     \legend{Fonte: dados da pesquisa. Linha tracejada: contagem esperada em um sorteio uniforme.}
 \end{figure}
 
@@ -205,7 +205,7 @@ correlação entre nível induzido e escore do IPA, por traço.
     \caption{Estudo piloto: distribuição do escore IPA por nível induzido (\textit{boxplots})}
     \label{fig:boxplots-piloto}
     \centering
-    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig2_boxplots_piloto.png}
+    \includegraphics[width=\textwidth]{../resultados/figuras/fig2_boxplots_piloto.png}
     \legend{Fonte: dados da pesquisa.}
 \end{figure}
 
@@ -368,7 +368,7 @@ escore do IPA, por traço.
     \caption{Distribuição do escore IPA por nível induzido (\textit{boxplots})}
     \label{fig:boxplots}
     \centering
-    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig2_boxplots.png}
+    \includegraphics[width=\textwidth]{../resultados/figuras/fig2_boxplots.png}
     \legend{Fonte: dados da pesquisa.}
 \end{figure}
 
@@ -525,8 +525,8 @@ Esta seção reporta as repetições do Experimento A descritas na seção
 \ref{sec:metodo-robustez}. Em todas as tabelas, o escore IPA é o das
 perguntas 2 a 8 e os coeficientes são os da regressão OLS com os cinco
 níveis induzidos, com a mesma notação de significância usada no restante
-do trabalho (* $p<0,05$; ** $p<0,01$; *** $p<0,001$; n.s. para
-$p \geq 0,05$). A faixa de manipulação é o menor e o maior $\rho$ entre
+do trabalho (* $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s. para
+$p \geq 0{,}05$). A faixa de manipulação é o menor e o maior $\rho$ entre
 nível induzido e autorrelato (BFI-44) entre os cinco traços.
 
 \subsection{Sensibilidade à temperatura}
@@ -562,8 +562,8 @@ temperaturas.
 \end{table}
 
 Abertura à Experiência teve o maior coeficiente nas quatro temperaturas
-(de 1,686 a 1,932), sempre com $p<0,001$, e Extroversão o segundo maior
-(de 1,189 a 1,595), também sempre com $p<0,001$. A temperatura altera
+(de 1,686 a 1,932), sempre com $p<0{,}001$, e Extroversão o segundo maior
+(de 1,189 a 1,595), também sempre com $p<0{,}001$. A temperatura altera
 sobretudo o ruído: abaixo de 0,7, a manipulação fica mais fiel e o R²
 sobe (0,643 em 0,3 e 0,707 em 0,0), enquanto em 1,0 o resultado fica
 próximo do obtido em 0,7 (R² = 0,449). Os três traços de efeito menor
@@ -679,7 +679,7 @@ modelos adicionais, o menor $\rho$ de manipulação entre os cinco traços
 (0,846 a 0,943) ficou acima do menor $\rho$ do \texttt{llama3.1:8b}
 (0,813). Abertura à
 Experiência e Extroversão elevam o escore IPA nos quatro, sempre com
-$p<0,001$, embora o tamanho do efeito varie bastante: no
+$p<0{,}001$, embora o tamanho do efeito varie bastante: no
 \texttt{qwen2.5:7b}, o coeficiente de Abertura é cerca de 2,7 vezes o do
 \texttt{llama3.1:8b} (4,643 contra 1,716), e no \texttt{mistral:7b} é bem
 menor (0,632). Os outros três traços não se repetem: Consciência é
@@ -778,7 +778,7 @@ temperaturas, o novo sorteio e os três modelos abertos adicionais.
         \bottomrule
     \end{tabular}%
     }
-    \legend{Fonte: dados da pesquisa (Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}). A coluna 0,7 corresponde ao Experimento A.}
+    \legend{Fonte: dados da pesquisa (Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}). A coluna 0,7 corresponde ao Experimento A. Os sinais $+$ e $-$ indicam se o coeficiente OLS é positivo ou negativo; * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
 \end{table}
 
 \begin{figure}[htb]
@@ -786,11 +786,11 @@ temperaturas, o novo sorteio e os três modelos abertos adicionais.
     \label{fig:robustez-coeficientes}
     \centering
     \includegraphics[width=\textwidth]{../resultados/figuras/fig11_robustez_coeficientes.png}
-    \legend{Fonte: dados da pesquisa (Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}). As cinco primeiras linhas usam o \texttt{llama3.1:8b}; a linha tracejada separa as rodadas com outros modelos. Círculos preenchidos: $p<0,05$.}
+    \legend{Fonte: dados da pesquisa (Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}). As cinco primeiras linhas usam o \texttt{llama3.1:8b}; a linha tracejada separa as rodadas com outros modelos. Círculos preenchidos: $p<0{,}05$.}
 \end{figure}
 
 Abertura à Experiência e Extroversão são positivas e significativas com
-$p<0,001$ nas oito rodadas (Figura \ref{fig:robustez-coeficientes}). Consciência e Neuroticismo são significativos
+$p<0{,}001$ nas oito rodadas (Figura \ref{fig:robustez-coeficientes}). Consciência e Neuroticismo são significativos
 na maior parte das rodadas, mas perdem a significância com o novo sorteio
 e em parte dos modelos, e Consciência chega a inverter o sinal no
 \texttt{qwen2.5:7b}. Amabilidade, sem efeito no Experimento A, aparece

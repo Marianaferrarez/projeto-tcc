@@ -49,7 +49,8 @@ embora não uma prova. As três amostras diferem em praticamente tudo que
 poderia gerar um resultado espúrio: sujeitos (estudantes brasileiros;
 investidores reais americanos, majoritariamente homens brancos com mais
 de 60 anos e patrimônio elevado; agentes de linguagem artificial),
-variável dependente (perfil obtido por simulação de investimento real;
+variável dependente (perfil obtido em uma simulação de investimento com
+dados históricos reais;
 alocação declarada de carteira; escore de um questionário de perfil de
 investidor respondido pelo próprio agente) e método estatístico
 (regressão logística ordenada; OLS; correlação de Spearman e OLS). Um
@@ -69,9 +70,11 @@ capítulo.
 (traço não significativo naquele estudo) e está apenas parcialmente
 alinhada com \citeonline{jiangpengyan2024}, que encontram Extroversão
 associada a expectativas mais otimistas sobre o mercado, mas sem efeito
-significativo sobre a alocação real em ações; ou seja, o mecanismo que
-Jiang et al. relatam para Extroversão é indireto e não se traduz em
-comportamento, enquanto neste trabalho o efeito sobre o escore do IPA é
+significativo sobre a alocação em ações nas amostras americana e
+australiana (e com efeito negativo sobre a participação no mercado de
+ações na amostra alemã); ou seja, o otimismo que
+Jiang et al. relatam para Extroversão não se traduz em maior alocação
+em ações, enquanto neste trabalho o efeito sobre o escore do IPA é
 direto e significativo (coeficiente 1,19, p $<$ 0,001, Tabela
 \ref{tab:ols}). Duas observações, feitas antes da análise de robustez,
 relativizavam esse achado. Primeiro, na seleção do modelo, o efeito não
@@ -86,7 +89,7 @@ o que sugere que a perda de significância pode refletir apenas o N bem
 menor por traço no desenho isolado, não a ausência do efeito (discutido
 em detalhe na seção \ref{sec:discussao-exp-b}). A análise de robustez e
 generalização resolve essa dúvida a favor do efeito: com N=300 em cada
-rodada, Extroversão foi positiva e significativa ($p<0,001$) nas quatro
+rodada, Extroversão foi positiva e significativa ($p<0{,}001$) nas quatro
 temperaturas, com outro sorteio de perfis e nos três modelos abertos
 adicionais (Tabela \ref{tab:robustez-sintese}), além de aparecer na mesma
 direção nos dois modelos Nemotron. Isso responde às duas observações: o
@@ -105,10 +108,10 @@ não é uma ausência de efeito (que seria consistente com
 \citeonline{debortoli2019}, onde os dois também não são significativos),
 e sim um efeito \textbf{na direção oposta} à relatada por
 \citeonline{jiangpengyan2024}, que encontram Consciência e Neuroticismo
-significativos e \textbf{negativos} sobre a alocação em ações, de forma
-robusta nas três amostras do artigo (Estados Unidos, Austrália e
-Alemanha; ver Capítulo \ref{cap:referencial}, seção ``Síntese e hipóteses
-de referência''). Ou seja, este trabalho diverge de \emph{ambos} os
+significativos e \textbf{negativos} sobre a alocação em ações
+(Neuroticismo nas três amostras do artigo, Estados Unidos, Austrália e
+Alemanha; Consciência nas amostras americana e alemã; ver Capítulo
+\ref{cap:referencial}, seção ``Síntese e hipóteses de referência''). Ou seja, este trabalho diverge de \emph{ambos} os
 artigos-base para esses dois traços: de De Bortoli et al. por encontrar
 efeito onde eles não encontraram, e de Jiang et al. por encontrar o sinal
 oposto ao deles. Não há, neste trabalho, dados que permitam decidir entre
@@ -223,7 +226,7 @@ A análise de robustez e generalização (seção \ref{sec:resultados-robustez})
 separa com clareza dois grupos de resultados. O primeiro é formado por
 Abertura à Experiência e Extroversão, que elevam o escore do IPA em todas
 as oito rodadas com N=300 (quatro temperaturas, dois sorteios de perfis e
-quatro modelos abertos), sempre com $p<0,001$, e também nos dois modelos
+quatro modelos abertos), sempre com $p<0{,}001$, e também nos dois modelos
 Nemotron. Como essas rodadas variam, um de cada vez, o ruído da geração,
 os perfis sorteados e o modelo, é pouco provável que esses dois efeitos
 sejam produto de uma configuração específica do Experimento A. O segundo
@@ -288,7 +291,8 @@ de questionário, e motiva uma das recomendações de trabalho futuro
 
 O estudo de \citeonline{hartley2025} converge com este trabalho em dois
 pontos, apesar das diferenças de desenho (um traço induzido por vez,
-modelos proprietários e risco medido por escolhas entre loterias). O
+modelos proprietários e risco medido pelo equivalente certo de
+loterias). O
 primeiro é o papel central de Abertura à Experiência: no GPT-4o, foi o
 único traço com correlação significativa com os parâmetros de
 sensibilidade ao risco, assim como é, neste trabalho, o traço de maior e
@@ -298,8 +302,10 @@ manteve nas variantes menores dos modelos e chegou a se inverter em
 alguns deles, o que tem paralelo na variação entre modelos encontrada
 aqui, tanto na seleção do modelo (seção \ref{sec:selecao-modelo}) quanto
 na análise de generalização. Diferentemente de Hartley et al., porém,
-este trabalho encontrou Extroversão com efeito estável em todos os
-modelos testados, o que pode refletir a diferença de instrumento
+em que Extroversão não teve correlação significativa com os parâmetros
+de risco no GPT-4o (o único modelo em que os autores testaram os demais
+traços), este trabalho encontrou Extroversão com efeito estável em todos
+os modelos testados, o que pode refletir a diferença de instrumento
 (questionário de \textit{suitability} contra loterias) ou de forma de
 indução (cinco traços simultâneos contra um traço por vez).
 
