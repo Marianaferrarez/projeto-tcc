@@ -73,15 +73,12 @@ significativo sobre a alocação real em ações; ou seja, o mecanismo que
 Jiang et al. relatam para Extroversão é indireto e não se traduz em
 comportamento, enquanto neste trabalho o efeito sobre o escore do IPA é
 direto e significativo (coeficiente 1,19, p $<$ 0,001, Tabela
-\ref{tab:ols}). Duas observações relativizam esse achado. Primeiro, o
-efeito só emergiu no modelo \texttt{llama3.1:8b}: no
-\texttt{llama3.2:3b}, com manipulação de Extroversão mais fraca
-($\rho$=0,185), Extroversão não é significativa (Tabela
-\ref{tab:comparacao-modelos}), o que é consistente tanto com a
-possibilidade de um achado real mascarado por manipulação ruim no modelo
-menor, quanto com a possibilidade de um efeito espúrio que só aparece
-quando o modelo tem manipulação forte o bastante para gerar variância
-suficiente na variável dependente. Segundo, e mais diretamente, o
+\ref{tab:ols}). Duas observações, feitas antes da análise de robustez,
+relativizavam esse achado. Primeiro, na seleção do modelo, o efeito não
+apareceu no \texttt{llama3.2:3b}, em que a manipulação de Extroversão foi
+fraca ($\rho$=0,185; Tabela \ref{tab:comparacao-modelos}), o que era
+compatível tanto com um achado real mascarado por manipulação ruim quanto
+com um efeito restrito ao \texttt{llama3.1:8b}. Segundo, o
 Experimento B (traço isolado, seção \ref{sec:exp-a-b}) não confirma este
 achado com significância estatística ($\rho$=0,242, p=0,070, N=57, Tabela
 \ref{tab:ipa-exp-b}), embora a magnitude seja parecida à do Experimento A (0,340),
@@ -92,7 +89,9 @@ generalização resolve essa dúvida a favor do efeito: com N=300 em cada
 rodada, Extroversão foi positiva e significativa ($p<0,001$) nas quatro
 temperaturas, com outro sorteio de perfis e nos três modelos abertos
 adicionais (Tabela \ref{tab:robustez-sintese}), além de aparecer na mesma
-direção nos dois modelos Nemotron. Por isso, Extroversão é tratada neste
+direção nos dois modelos Nemotron. Isso responde às duas observações: o
+efeito não é restrito ao \texttt{llama3.1:8b}, e sua ausência no
+Experimento B é atribuível ao N menor. Por isso, Extroversão é tratada neste
 trabalho como um efeito \textbf{robusto}, ao lado de Abertura à
 Experiência, ainda que sem o respaldo dos dois artigos-base que Abertura
 tem.
@@ -274,9 +273,9 @@ estudo, o questionário reproduziu a direção esperada pela literatura
 humana para o apetite ao risco em Abertura à Experiência, Extroversão e
 Neuroticismo, mas não em Consciência e Amabilidade. Neste trabalho,
 Abertura e Extroversão aparecem na direção esperada e de forma estável,
-convergindo com os autores; Consciência e Amabilidade não apresentam
-efeito consistente, o que também converge com a dificuldade relatada por
-eles para esses dois traços no questionário. A divergência está em
+convergindo com os autores; Consciência é instável e Amabilidade não
+apresenta efeito consistente, o que também converge com a dificuldade
+relatada por eles para esses dois traços no questionário. A divergência está em
 Neuroticismo, que \citeonline{borman2024} reproduziram na direção
 esperada e que, neste trabalho, é instável e, quando significativo,
 positivo. Os autores relatam ainda que as personas representaram melhor
@@ -330,7 +329,7 @@ pergunta de pesquisa em si.
 
 \section{Vieses de resposta dos agentes}
 
-Os quatro modelos testados apresentam vieses de resposta ao IPA que
+Os quatro modelos testados na seleção do modelo apresentam vieses de resposta ao IPA que
 independem da personalidade induzida. O mais consistente é o
 \textbf{viés de centralidade}: os modelos da família Llama concentram
 respostas no perfil Moderado, em proporção que diminui à medida que o
