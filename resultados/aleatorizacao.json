@@ -1,7 +1,7 @@
 {
   "exp_a": {
     "nome": "Experimento A (principal)",
-    "arquivo": "exp_a_bfi44_multitraco_8b.csv",
+    "arquivo": "principal/exp_a_bfi44_multitraco_8b.csv",
     "n": 300,
     "frequencias": {
       "Extroversão": {
@@ -262,7 +262,7 @@
   },
   "piloto": {
     "nome": "Piloto BFI-10",
-    "arquivo": "dataset_llama31_8b.csv",
+    "arquivo": "piloto/dataset_llama31_8b.csv",
     "n": 300,
     "frequencias": {
       "Extroversão": {
@@ -523,7 +523,7 @@
   },
   "exp_b": {
     "nome": "Experimento B (traço dominante)",
-    "arquivo": "exp_b_bfi44_dominante_8b.csv",
+    "arquivo": "principal/exp_b_bfi44_dominante_8b.csv",
     "n": 300,
     "dominante": {
       "contagens": [

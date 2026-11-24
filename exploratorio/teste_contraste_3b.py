@@ -1,5 +1,5 @@
 """
-Teste de validação: será que o llama3.2:1b realmente muda as respostas
+Teste de validação: será que o llama3.2:3b realmente muda as respostas
 do BFI-10 de acordo com a personalidade induzida no system prompt?
 
 Compara um agente "tudo Alto" com um agente "tudo Baixo" nos 5 traços.
@@ -17,12 +17,12 @@ import requests
 sys.stdout.reconfigure(encoding="utf-8")
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "llama3.2:1b"
+MODEL = "llama3.2:3b"
 
 with open("questionarios/bfi10.json", encoding="utf-8") as f:
     bfi10 = json.load(f)
 
-with open("perfis_personalidade.json", encoding="utf-8") as f:
+with open("questionarios/perfis_personalidade.json", encoding="utf-8") as f:
     perfis = json.load(f)["dimensoes"]
 
 
@@ -66,7 +66,7 @@ def chamar_ollama(system_prompt, prompt):
             "system": system_prompt,
             "prompt": prompt,
             "stream": False,
-            "options": {"temperature": 0.1},
+            "options": {"temperature": 0.7},
         },
     )
     dur = time.time() - inicio

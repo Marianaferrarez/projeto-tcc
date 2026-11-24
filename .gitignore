@@ -21,7 +21,14 @@ monografia/*.toc
 monografia/*.pdf
 monografia/capitulos/*.aux
 monografia/pretextual/*.aux
-monografia/postextual/*.aux
 
-# Chave de API (OpenRouter) -- nunca versionar
+# Chave de API (OpenRouter): nunca versionar
 .env
+
+# Arquivos de trabalho local (anotações e configuração do assistente)
+CLAUDE.md
+.claude/
+referencias/*.md
+
+# Downloads temporários
+*.zip

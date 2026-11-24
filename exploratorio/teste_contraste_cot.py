@@ -19,7 +19,7 @@ MODEL = "llama3.2:1b"
 with open("questionarios/ipa.json", encoding="utf-8") as f:
     ipa = json.load(f)
 
-with open("perfis_personalidade.json", encoding="utf-8") as f:
+with open("questionarios/perfis_personalidade.json", encoding="utf-8") as f:
     perfis = json.load(f)["dimensoes"]
 
 

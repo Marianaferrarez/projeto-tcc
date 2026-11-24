@@ -15,15 +15,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy import stats
 
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+# Caminhos relativos à raiz do repositório (este script fica em src/analise/)
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 OUTDIR = 'resultados/figuras'
 
 DIMS = ['Extroversão', 'Afabilidade', 'Consciência', 'Neuroticismo', 'Abertura à Experiência']
 nomes_curtos = ['Extroversão', 'Amabilidade', 'Consciência', 'Neuroticismo', 'Abertura\nà Experiência']
 
-df_a = pd.read_csv('resultados/exp_a_bfi44_multitraco_8b.csv')
+df_a = pd.read_csv('resultados/principal/exp_a_bfi44_multitraco_8b.csv')
 df_a = df_a[df_a['ipa_perfil'].isin(['Conservador', 'Moderado', 'Arrojado'])].copy()
-df_b = pd.read_csv('resultados/exp_b_bfi44_dominante_8b.csv')
+df_b = pd.read_csv('resultados/principal/exp_b_bfi44_dominante_8b.csv')
 df_b = df_b[df_b['ipa_perfil'].isin(['Conservador', 'Moderado', 'Arrojado'])].copy()
 for df in (df_a, df_b):
     q1 = df['ipa_q1_atribuida'].map({'a': 4, 'b': 3, 'c': 2, 'd': 1})

@@ -6,11 +6,9 @@ from scipy import stats
 import statsmodels.api as sm
 import os
 
-# Cópia deste script para dentro do repo projeto-tcc (a versão original,
-# com caminho absoluto, permanece em ../regen_figs.py). Aqui o diretório de
-# trabalho é resolvido de forma relativa ao próprio arquivo, para funcionar
-# independente de onde o repo estiver clonado.
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+# O diretório de trabalho é a raiz do repositório (este script fica em
+# src/analise/), para funcionar independente de onde o repo estiver clonado.
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 NIVEL_ORDEM = ['Baixo', 'Médio', 'Alto']
 PERFIL_ORDEM = ['Conservador', 'Moderado', 'Arrojado']
@@ -21,7 +19,7 @@ CORES = {'Conservador': '#E74C3C', 'Moderado': '#F5B041', 'Arrojado': '#27AE60'}
 # preservadas como fig*_piloto.png antes de rodar este script pela primeira
 # vez com o dataset novo (2026-08-28). Se precisar regenerar as figuras do
 # piloto, troque a linha abaixo temporariamente.
-df = pd.read_csv('resultados/exp_a_bfi44_multitraco_8b.csv')
+df = pd.read_csv('resultados/principal/exp_a_bfi44_multitraco_8b.csv')
 df = df[df['ipa_perfil'].isin(PERFIL_ORDEM)].copy()
 df['ipa_score_sem_q1'] = df['ipa_score'] - df['ipa_q1_atribuida'].map({'a':4,'b':3,'c':2,'d':1})
 

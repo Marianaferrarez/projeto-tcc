@@ -6,11 +6,11 @@ como checagem de manipulação) e o questionário IPA (perfil de investidor),
 e salva tudo em um CSV para análise estatística posterior.
 
 Uso:
-    python gerar_agentes.py --n 20 --output resultados/piloto.csv
-    python gerar_agentes.py --n 300 --output resultados/x.csv --seed 123 --temperatura 0.0
+    python src/geracao/gerar_agentes.py --n 20 --output resultados/piloto.csv
+    python src/geracao/gerar_agentes.py --n 300 --output resultados/x.csv --seed 123 --temperatura 0.0
 
     # modelos do OpenRouter (precisa de OPENROUTER_API_KEY no ambiente ou em .env)
-    python gerar_agentes.py --n 30 --output resultados/modelos/gemma4.csv --seed 123 \\
+    python src/geracao/gerar_agentes.py --n 30 --output resultados/modelos/gemma4.csv --seed 123 \\
         --backend openrouter --modelo google/gemma-4-31b-it:free --intervalo 8
 
 Retomar: rodar o mesmo comando de novo (mesmo --output, --seed e --modo). O
@@ -66,7 +66,8 @@ DIM_BFI_PARA_PERFIL = {
     "Abertura à Experiência": "Abertura à Experiência",
 }
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Raiz do repositório (este script fica em src/<pasta>/)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 with open(os.path.join(BASE_DIR, "questionarios", "bfi44.json"), encoding="utf-8") as f:
     BFI44 = json.load(f)
@@ -74,7 +75,7 @@ with open(os.path.join(BASE_DIR, "questionarios", "bfi44.json"), encoding="utf-8
 with open(os.path.join(BASE_DIR, "questionarios", "ipa.json"), encoding="utf-8") as f:
     IPA = json.load(f)
 
-with open(os.path.join(BASE_DIR, "perfis_personalidade.json"), encoding="utf-8") as f:
+with open(os.path.join(BASE_DIR, "questionarios", "perfis_personalidade.json"), encoding="utf-8") as f:
     PERFIS = json.load(f)["dimensoes"]
 
 DIMENSOES = list(PERFIS.keys())

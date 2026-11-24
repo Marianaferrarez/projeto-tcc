@@ -19,7 +19,7 @@ MODEL = "llama3.2:1b"
 with open("questionarios/bfi10.json", encoding="utf-8") as f:
     bfi10 = json.load(f)
 
-with open("perfis_personalidade.json", encoding="utf-8") as f:
+with open("questionarios/perfis_personalidade.json", encoding="utf-8") as f:
     perfis = json.load(f)["dimensoes"]
 
 

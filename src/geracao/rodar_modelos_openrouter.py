@@ -20,7 +20,8 @@ import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Raiz do repositório (este script fica em src/<pasta>/)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Gemma por último: o provedor dele vive congestionado e as esperas gastam a cota diária.
 MODELOS = {
@@ -61,7 +62,7 @@ def main():
             saida = os.path.join("resultados", "modelos", f"{apelido}.csv")
             faltam = args.n - ja_gerados(os.path.join(BASE_DIR, saida))
             print(f"\n===== {modelo}: faltam {faltam}")
-            cmd = [sys.executable, "gerar_agentes.py", "--n", str(faltam), "--output", saida,
+            cmd = [sys.executable, os.path.join(BASE_DIR, "src", "geracao", "gerar_agentes.py"), "--n", str(faltam), "--output", saida,
                    "--modo", "multi", "--seed", "123", "--backend", "openrouter", "--modelo", modelo,
                    "--temperatura", str(args.temperatura), "--intervalo", str(args.intervalo), "--resumo-cada", "5"]
             r = subprocess.run(cmd, cwd=BASE_DIR)

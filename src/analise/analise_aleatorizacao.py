@@ -45,7 +45,8 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Raiz do repositório (este script fica em src/<pasta>/)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES = os.path.join(BASE_DIR, "resultados")
 TAB_DIR = os.path.join(RES, "tabelas")
 FIG_DIR = os.path.join(RES, "figuras")
@@ -59,9 +60,9 @@ SEED = 123
 N_SIM = 10_000
 
 DATASETS = {
-    "exp_a": ("Experimento A (principal)", "exp_a_bfi44_multitraco_8b.csv", "multi"),
-    "piloto": ("Piloto BFI-10", "dataset_llama31_8b.csv", "multi"),
-    "exp_b": ("Experimento B (traço dominante)", "exp_b_bfi44_dominante_8b.csv", "dominante"),
+    "exp_a": ("Experimento A (principal)", "principal/exp_a_bfi44_multitraco_8b.csv", "multi"),
+    "piloto": ("Piloto BFI-10", "piloto/dataset_llama31_8b.csv", "multi"),
+    "exp_b": ("Experimento B (traço dominante)", "principal/exp_b_bfi44_dominante_8b.csv", "dominante"),
 }
 
 

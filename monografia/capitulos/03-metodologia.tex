@@ -41,7 +41,7 @@ em sua geração de texto, a personalidade descrita no \textit{prompt}
 
 Para cada um dos cinco traços do Big Five foram escritas três descrições
 curtas (Baixo, Médio, Alto), baseadas no conteúdo dos itens do BFI-10
-(arquivo \texttt{projeto-tcc/perfis\_personalidade.json}). Essas
+(arquivo \texttt{questionarios/perfis\_personalidade.json}). Essas
 descrições são inseridas no \textit{system prompt} de cada agente para
 induzir a personalidade (seção \ref{sec:prompts}). O Quadro
 \ref{quadro:perfis-nivel} reproduz as 15 descrições.
@@ -445,7 +445,7 @@ principal.
 \section{Pipeline de geração dos agentes}
 \label{sec:pipeline}
 
-Script principal: \texttt{projeto-tcc/gerar\_agentes.py}. Para cada agente,
+Script principal: \texttt{src/geracao/gerar\_agentes.py}. Para cada agente,
 o pipeline executa:
 
 \begin{enumerate}

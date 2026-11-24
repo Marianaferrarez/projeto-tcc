@@ -27,10 +27,11 @@ from scipy import stats
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Raiz do repositório (este script fica em src/<pasta>/)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES = os.path.join(BASE_DIR, "resultados")
 D = ["Extroversão", "Afabilidade", "Consciência", "Neuroticismo", "Abertura à Experiência"]
-DATASETS = {"exp_a": "exp_a_bfi44_multitraco_8b.csv", "piloto": "dataset_llama31_8b.csv"}
+DATASETS = {"exp_a": "principal/exp_a_bfi44_multitraco_8b.csv", "piloto": "piloto/dataset_llama31_8b.csv"}
 
 
 def pares():

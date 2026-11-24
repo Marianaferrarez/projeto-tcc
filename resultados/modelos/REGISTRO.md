@@ -5,7 +5,7 @@ Experimento A. Piloto de N=30 por modelo, `--seed 123` (mesmos perfis dos 30
 primeiros agentes do Experimento A), temperatura 0,7, BFI-44 + IPA,
 raciocínio interno (*reasoning*) desligado, 8 s de pausa entre chamadas.
 
-Comando: `python rodar_modelos_openrouter.py --n 30 --intervalo 8`
+Comando (a partir da raiz do repositório): `python src/geracao/rodar_modelos_openrouter.py --n 30 --intervalo 8`
 (retoma de onde parou; os logs detalhados de cada modelo ficam em `<modelo>.log`).
 
 | Apelido | Modelo no OpenRouter |
@@ -68,7 +68,8 @@ Add 10 credits to unlock 1000 free model requests per day").
   Conservador 8, Moderado 4; manipulação ρ de +0,92 a +0,95.
 - Limite diário atingido às 09:38. Faltam: nemotron3_ultra 9/30, gemma4_31b 30/30.
 - **Automação:** criada a tarefa "TCC - pilotos OpenRouter" no Agendador de
-  Tarefas do Windows. Ela roda `rodar_diario_openrouter.ps1` todo dia às
+  Tarefas do Windows. Ela roda `rodar_diario_openrouter.ps1` (script local da
+  automação, removido do repositório após o encerramento da coleta) todo dia às
   10:00 a partir de 04/11 (ou assim que o computador for ligado, se estiver
   desligado nesse horário). Cada execução usa a cota gratuita do dia e é
   registrada em `agendamento.log`. A tarefa se remove sozinha quando os 3

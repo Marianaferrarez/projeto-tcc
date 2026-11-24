@@ -12,7 +12,8 @@ import os
 import pandas as pd
 from scipy import stats
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Raiz do repositório (este script fica em src/<pasta>/)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CSV = os.path.join(BASE_DIR, "resultados", "robustez", "exp_a_seed456_bfi44_8b.csv")
 SAIDA = os.path.join(BASE_DIR, "resultados", "robustez", "verificacao_sorteio_seed456.json")
 TRACOS = ["Extroversão", "Afabilidade", "Consciência", "Neuroticismo", "Abertura à Experiência"]

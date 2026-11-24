@@ -34,13 +34,14 @@ from scipy import stats
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Raiz do repositório (este script fica em src/<pasta>/)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES = os.path.join(BASE_DIR, "resultados")
 DIMENSOES = ["Extroversão", "Afabilidade", "Consciência", "Neuroticismo", "Abertura à Experiência"]
 NOME = {"Afabilidade": "Amabilidade"}
 PERFIS = ["Conservador", "Moderado", "Arrojado"]
 
-EXP_A = os.path.join(RES, "exp_a_bfi44_multitraco_8b.csv")
+EXP_A = os.path.join(RES, "principal", "exp_a_bfi44_multitraco_8b.csv")
 TEMPERATURAS = {
     "0,0": os.path.join(RES, "temperatura", "exp_a_t00_bfi44_8b.csv"),
     "0,3": os.path.join(RES, "temperatura", "exp_a_t03_bfi44_8b.csv"),
