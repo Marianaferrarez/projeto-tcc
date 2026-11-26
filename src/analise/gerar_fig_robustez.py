@@ -64,8 +64,6 @@ def main():
     marcador_ns = plt.Line2D([], [], marker="o", linestyle="", markersize=8, color="white",
                              markeredgecolor=COR_NS, markeredgewidth=1.6, label="não significativo")
     fig.legend(handles=[marcador_sig, marcador_ns], loc="upper right", ncol=2, fontsize=9, frameon=False)
-    fig.suptitle("Coeficientes OLS por traço nas oito rodadas com N=300", fontsize=12,
-                 fontweight="bold", color="#1F3864", x=0.02, ha="left")
     plt.tight_layout(rect=(0, 0, 1, 0.95))
     plt.savefig(SAIDA, dpi=150, bbox_inches="tight", pad_inches=0.15)
     plt.close()
