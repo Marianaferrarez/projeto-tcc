@@ -5,6 +5,8 @@ de **Mariana Ferreira Ferrarez Ribeiro**, orientado pelo Prof. Leandro Guimarãe
 
 Repositório público: https://github.com/Marianaferrarez/projeto-tcc
 
+**Monografia em PDF:** [baixar a versão mais recente](https://github.com/Marianaferrarez/projeto-tcc/releases/latest/download/monografia.pdf) (todas as versões em [Releases](https://github.com/Marianaferrarez/projeto-tcc/releases))
+
 O trabalho investiga se traços de personalidade do modelo Big Five, induzidos por
 instrução (*prompt*) em agentes baseados em modelos de linguagem de grande escala (LLMs),
 predizem o perfil de investidor desses agentes, medido por um questionário de
