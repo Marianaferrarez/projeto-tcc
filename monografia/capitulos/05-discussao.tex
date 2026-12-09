@@ -4,15 +4,28 @@
 \chapter{Discussão}
 \label{cap:discussao}
 
-\section{Alinhamento com a literatura de referência}
+Este capítulo interpreta os resultados do Capítulo \ref{cap:resultados}.
+A seção \ref{sec:discussao-alinhamento} compara os efeitos de cada traço
+com os dos dois artigos-base. As seções \ref{sec:discussao-exp-b} e
+\ref{sec:discussao-robustez} discutem o que o Experimento B e a análise de
+robustez indicam sobre esses efeitos, com destaque para a variação entre
+modelos de linguagem. A seção \ref{sec:discussao-llm} compara os
+resultados com os dois estudos que induzem personalidade em LLMs. As
+seções \ref{sec:discussao-checagem} e \ref{sec:vieses} tratam do alcance
+da checagem de manipulação e dos vieses de resposta dos modelos, e a
+seção \ref{sec:limitacoes} reúne as limitações do estudo. Todas as
+interpretações valem para os modelos abertos de pequena escala testados
+e para as condições descritas no Capítulo \ref{cap:metodologia}.
+
+\section{Comparação com os artigos-base}
 \label{sec:discussao-alinhamento}
 
 A Tabela \ref{tab:alinhamento-literatura} resume, traço a traço, os
 achados dos dois artigos-base, os do Experimento A e a classificação de
 cada traço na análise de robustez e generalização.
 
-\begin{table}[htb]
-    \caption{Comparação dos achados com os artigos-base (Experimento A)}
+\begin{table}[!htb]
+    \caption{Efeito de cada traço sobre o risco nos dois artigos-base, efeito sobre o escore do IPA no Experimento A e estabilidade desse efeito na análise de robustez e generalização}
     \label{tab:alinhamento-literatura}
     \centering
     \small
@@ -21,438 +34,365 @@ cada traço na análise de robustez e generalização.
         \toprule
         Traço & De Bortoli et al. (2019) & Jiang, Peng e Yan (2024) & Este estudo (Exp. A) & Análise de robustez \\
         \midrule
-        Abertura à Experiência & Sig. positivo & Sig. positivo & Sig. positivo & Robusto \\
+        Abertura à Experiência & Sig. positivo & Sig. positivo & Sig. positivo & Estável \\
         \addlinespace
-        Extroversão            & Não sig.      & Menor aversão ao risco declarada; sem efeito na alocação (EUA e Austrália); negativo na participação (Alemanha) & Sig. positivo & Robusto \\
+        Extroversão            & Não sig.      & Menor aversão ao risco declarada; sem efeito na alocação (EUA e Austrália); negativo na participação (Alemanha) & Sig. positivo & Estável \\
         \addlinespace
-        Consciência            & Não sig.      & Sig. negativo & Sig. positivo & Instável \\
+        Consciência            & Não sig.      & Sig. negativo, exceto na Austrália & Sig. positivo & Instável \\
         \addlinespace
         Neuroticismo           & Não sig.      & Sig. negativo & Sig. positivo & Instável \\
         \addlinespace
         Amabilidade            & Não sig.      & Maior aversão ao risco declarada; sem efeito na alocação & Não sig. & Sem efeito consistente \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: elaborado pela autora a partir de \citeonline{debortoli2019}, \citeonline{jiangpengyan2024} e das Tabelas \ref{tab:ols} e \ref{tab:robustez-sintese} (Capítulo \ref{cap:resultados}). Em \citeonline{jiangpengyan2024}, ``sig.'' refere-se ao efeito sobre a alocação em ações.}
+    \legend{Fonte: elaborado pela autora a partir de \citeonline{debortoli2019}, \citeonline{jiangpengyan2024} e das Tabelas \ref{tab:ols} e \ref{tab:robustez-sintese}. Em \citeonline{jiangpengyan2024}, sig. refere-se ao efeito sobre a alocação em ações nos Estados Unidos e na Austrália e sobre a participação no mercado de ações na Alemanha. Estável: positivo e significativo nas oito rodadas com 300 agentes.}
 \end{table}
 
-O efeito positivo e significativo de Abertura à Experiência sobre o
-escore do IPA (Tabelas \ref{tab:spearman-ipa} e \ref{tab:ols}) é o
-resultado deste trabalho com maior respaldo externo: Abertura à
-Experiência é o único traço com efeito significativo que converge com os
-dois artigos-base. Em \citeonline{debortoli2019}, Abertura à Experiência
-foi o único traço estatisticamente significativo para prever o perfil de
-risco real de estudantes em uma simulação de investimento; em
-\citeonline{jiangpengyan2024}, o mesmo traço está entre os dois com maior
-poder explicativo sobre o comportamento de investidores reais e se
-associa ao investimento em ações nas três amostras do estudo (Estados
-Unidos, Austrália e Alemanha; nesta última, pela participação no mercado
-de ações). Para esses autores, ao contrário do Neuroticismo, cujo canal
-provável é o das crenças pessimistas sobre o cenário econômico, o efeito
-de Abertura à Experiência passa principalmente pela preferência por
-risco, e não pelo retorno médio esperado do mercado (seção
-\ref{sec:jiang}).
+O efeito positivo de Abertura à Experiência sobre o escore do IPA é o
+resultado deste trabalho com maior respaldo externo, pois é o único
+efeito significativo que converge com os dois artigos-base. Em
+\citeonline{debortoli2019}, Abertura à Experiência foi o único traço
+significativo para prever o perfil de risco de estudantes em uma
+simulação de investimento. Em \citeonline{jiangpengyan2024}, o mesmo
+traço está entre os dois de maior poder explicativo sobre o
+comportamento de investidores reais e se associa ao investimento em ações
+nas amostras dos Estados Unidos, da Austrália e da Alemanha, por meio
+principalmente da preferência por risco, e não do retorno esperado do
+mercado (seção \ref{sec:jiang}).
 
-Esse padrão (o mesmo traço na mesma direção em três contextos
-metodologicamente distintos) é uma evidência relevante de robustez,
-embora não uma prova. As três amostras diferem em praticamente tudo o que
-poderia gerar um resultado espúrio: sujeitos (estudantes brasileiros;
-investidores reais americanos, majoritariamente homens brancos com mais
-de 60 anos e patrimônio elevado; agentes de linguagem artificial),
-variável dependente (perfil obtido em uma simulação de investimento com
-dados históricos reais; alocação declarada de carteira; escore de um
-questionário de perfil de investidor respondido pelo próprio agente) e
-método estatístico (regressão logística ordenada; OLS; correlação de
-Spearman e OLS). Um efeito que se sustenta apesar dessa variação tem
-menor probabilidade de ser um artefato de amostra, de instrumento ou de
-escolha estatística específica de um dos três estudos. Ao mesmo tempo,
-essa convergência não deve ser lida como evidência de que o agente de IA
-``possui'' uma disposição psicológica real ao risco equivalente à
-humana; ela mostra, de forma mais modesta, que o \textit{pipeline} de
-indução e mensuração deste trabalho é capaz de reproduzir, ao menos para
-este traço, uma relação documentada nos dois artigos-base. Isso funciona
-também como uma validação indireta do desenho experimental adotado, sem
-prejuízo das limitações de validade externa discutidas adiante neste
-capítulo.
+O mesmo traço aparece na mesma direção em três estudos que diferem em
+diversos fatores: os sujeitos, que são estudantes brasileiros,
+investidores americanos e agentes de linguagem; a variável dependente,
+que é o perfil obtido em uma simulação, a alocação declarada de carteira
+e o escore de um questionário respondido pelo agente; e o método
+estatístico. Essa convergência sugere que o efeito não é apenas um
+artefato da amostra, do instrumento ou da análise de um dos estudos,
+embora não o prove. Ela também não indica que o agente tenha uma
+disposição psicológica ao risco equivalente à humana. O que ela indica,
+de forma mais modesta, é que o procedimento de indução e medida deste
+trabalho reproduziu, nos modelos testados e para este traço, a direção de
+uma relação documentada em seres humanos.
 
-\textbf{Extroversão} não foi confirmada por \citeonline{debortoli2019}
-(traço não significativo naquele estudo) e está apenas parcialmente
-alinhada com \citeonline{jiangpengyan2024}, que encontram Extroversão
-associada a expectativas mais otimistas sobre o mercado e a menor
-aversão ao risco declarada, mas sem efeito significativo sobre a
-alocação em ações nas amostras americana e australiana (e com efeito
-negativo sobre a participação no mercado de ações na amostra alemã).
-Assim, a direção do efeito encontrado neste trabalho, em que o IPA é ele
-próprio um questionário de risco declarado, é compatível com a menor
-aversão ao risco declarada relatada por esses autores, embora lá ela não
-se traduza em maior investimento em ações. Neste trabalho, o efeito
-sobre o escore do IPA é significativo (coeficiente de 1,189;
-$p<0{,}001$; Tabela \ref{tab:ols}). Duas observações, feitas antes da
-análise de robustez, relativizavam esse achado. Primeiro, na seleção do
-modelo, o efeito não apareceu no \texttt{llama3.2:3b}, em que a
-manipulação de Extroversão foi fraca ($\rho=0{,}185$; seção
-\ref{sec:selecao-modelo}), o que era
-compatível tanto com um achado real mascarado por manipulação ruim quanto
-com um efeito restrito ao \texttt{llama3.1:8b}. Segundo, o Experimento B
-(traço isolado) não confirmou o achado com significância estatística,
-possivelmente pelo N menor por traço (seção \ref{sec:discussao-exp-b}).
-A análise de robustez e generalização resolve essa dúvida a favor do
-efeito: nas rodadas com 300 agentes, Extroversão foi positiva e
-significativa ($p<0{,}001$) nas quatro temperaturas, com outro sorteio de
-perfis e nos três modelos abertos adicionais (Tabela
-\ref{tab:robustez-sintese}), além de aparecer na mesma direção nos dois
-modelos Nemotron. Isso responde às duas observações: o efeito não é
-restrito ao \texttt{llama3.1:8b}, e sua perda de significância no
-Experimento B é compatível com o N menor. Por isso, Extroversão é tratada
-neste trabalho como um efeito robusto, ao lado de Abertura à Experiência,
-ainda que com respaldo apenas parcial na literatura de referência.
+O efeito de Extroversão não aparece em \citeonline{debortoli2019}, em que
+o traço não foi significativo, e tem respaldo apenas parcial em
+\citeonline{jiangpengyan2024}. Para esses autores, Extroversão se associa
+a expectativas mais otimistas e a menor aversão ao risco declarada, mas
+não ao investimento em ações nas amostras americana e australiana, e na
+amostra alemã se associa a uma participação menor no mercado de ações.
+Como o IPA é um questionário de risco declarado, o efeito positivo
+encontrado aqui é compatível com a menor aversão declarada relatada por
+esses autores, embora lá ela não se traduza em mais ações na carteira.
+Antes da análise de robustez, duas observações relativizavam esse
+efeito: ele não apareceu no \texttt{llama3.2:3b}, em que a manipulação de
+Extroversão foi fraca (seção \ref{sec:selecao-modelo}), e perdeu
+significância no Experimento B. A análise de robustez indica que o efeito
+se repete: Extroversão foi positiva e significativa em todas as rodadas
+com 300 agentes e na mesma direção nos dois modelos Nemotron (Tabela
+\ref{tab:robustez-sintese}). Por isso, é tratada aqui como um efeito
+estável nos modelos testados, ao lado de Abertura à Experiência, ainda que
+com respaldo apenas parcial na literatura.
 
-\textbf{Consciência e Neuroticismo}, que não eram significativos no
-estudo piloto (BFI-10), foram significativos e positivos no Experimento
-A (coeficientes de 0,750 e 0,407, respectivamente; Tabela \ref{tab:ols}),
-mas, como se discute adiante, esses efeitos se mostraram instáveis na
-análise de robustez. Tomado isoladamente, o resultado do Experimento A
-divergiria de \emph{ambos} os artigos-base: de \citeonline{debortoli2019},
-em que os dois traços não são significativos, por indicar efeito onde
-eles não encontraram; e de \citeonline{jiangpengyan2024}, que encontram
-Consciência e Neuroticismo significativos e negativos sobre a
-alocação em ações (Neuroticismo nas três amostras do artigo: Estados
-Unidos, Austrália e Alemanha; Consciência nas amostras americana e
-alemã; seção \ref{sec:jiang}), por indicar o sinal
-oposto. Caso esse efeito se mostrasse estável, duas explicações seriam
-possíveis, sem que os dados deste trabalho permitam decidir entre elas:
-(i) o mecanismo humano que \citeonline{jiangpengyan2024} descrevem para
-Neuroticismo (leitura mais pessimista do cenário econômico, que reduz a
-alocação em ações) pode não se manifestar da mesma forma em um agente de
-LLM, cujas ``crenças'' sobre o mercado não são geradas pelos mesmos
-processos cognitivos descritos na literatura de finanças
-comportamentais; ou (ii) as descrições de personalidade usadas no
-\textit{prompt} para Consciência e Neuroticismo (Quadro
-\ref{quadro:perfis-nivel}) podem estar sendo interpretadas pelo modelo de
-um modo que favorece respostas mais decididas ou arrojadas no IPA: por
-exemplo, se o modelo associa ``alta Consciência'' (organização,
-disciplina, orientação a objetivos) a uma postura mais assertiva de
-investimento, em vez de à cautela esperada pela literatura humana.
+Consciência e Neuroticismo, sem efeito no piloto, tiveram coeficientes
+positivos e significativos no Experimento A, de 0,750 e 0,407. Tomado
+isoladamente, esse resultado divergiria dos dois artigos-base: de
+\citeonline{debortoli2019}, em que os dois traços não são significativos,
+e de \citeonline{jiangpengyan2024}, em que os dois têm efeito negativo
+sobre o investimento em ações, Neuroticismo nas três amostras e
+Consciência em duas, medido pela alocação nos Estados Unidos e na
+Austrália e pela participação no mercado na Alemanha. Se o efeito fosse estável, haveria duas explicações possíveis,
+entre as quais os dados não permitem decidir. Uma é que o mecanismo
+humano descrito por \citeonline{jiangpengyan2024} para Neuroticismo, uma
+leitura mais pessimista do mercado que reduz a alocação em ações, pode
+não ocorrer em um agente de LLM, cujas crenças sobre o mercado não vêm
+dos mesmos processos cognitivos. A outra é que o modelo pode associar as
+descrições de Consciência e de Neuroticismo do Quadro
+\ref{quadro:perfis-nivel} a respostas mais decididas, por exemplo
+relacionando organização e disciplina a uma postura de investimento mais
+assertiva, e não à cautela esperada pela literatura.
 
-Os demais resultados, porém, indicam que esses efeitos não são
-estáveis. No Experimento B (seção \ref{sec:discussao-exp-b}), isolados,
-nenhum dos dois traços mantém significância estatística, e Neuroticismo
-passa a ter sinal negativo ($\rho=-0{,}116$; Tabela
-\ref{tab:ipa-exp-b}). A análise de robustez e generalização confirma essa
-fragilidade com amostras de mesmo tamanho que a do Experimento A: com
-outro sorteio de perfis, os dois coeficientes ficam próximos de zero e
-sem significância (0,048 e $-$0,092; Tabela \ref{tab:robustez-seed});
-entre temperaturas, variam consideravelmente em magnitude, ainda que
-continuem significativos; e entre modelos, Consciência chega a inverter
-o sinal (negativa no \texttt{qwen2.5:7b}) e cada um dos dois perde a
-significância em pelo menos um modelo (Tabela \ref{tab:robustez-sintese}).
-Por isso, Consciência e Neuroticismo são considerados neste trabalho
-resultados instáveis: os efeitos aparecem no Experimento A, mas
-dependem do sorteio e do modelo, e não devem ser interpretados como uma
-relação geral entre esses traços e o perfil de investidor simulado. Essa
-conclusão também relativiza a divergência com
-\citeonline{jiangpengyan2024}: sem um efeito estável, o sinal oposto ao
-da literatura humana não pode ser tratado como um achado substantivo
-sobre os agentes.
+Os demais resultados, porém, indicam que esses efeitos não são estáveis.
+No Experimento B, nenhum dos dois traços manteve significância, e
+Neuroticismo passou a ter correlação negativa. Na análise de robustez,
+com amostras de 300 agentes, os dois coeficientes ficaram próximos de
+zero e sem significância com outro sorteio de perfis (0,048 e $-$0,092;
+Tabela \ref{tab:robustez-seed}), variaram consideravelmente entre
+temperaturas e, entre modelos, cada um perdeu a significância em pelo
+menos um, com Consciência negativa no \texttt{qwen2.5:7b}. Por isso,
+Consciência e Neuroticismo são tratados como efeitos instáveis: aparecem
+no Experimento A, mas dependem do sorteio e do modelo, e não devem ser
+lidos como uma relação geral entre esses traços e o perfil de investidor
+simulado. Sem um efeito estável, o sinal oposto ao da literatura humana
+também não pode ser tratado como um achado sobre os agentes.
 
-\textbf{Amabilidade} não apresentou efeito significativo em nenhum dos
-três conjuntos de dados deste trabalho (piloto, Experimento A ou
-Experimento B), o que é consistente com \citeonline{debortoli2019}, em
-que o traço também não é significativo, e com a ausência de efeito
-sobre a alocação em ações em \citeonline{jiangpengyan2024}. A única
-divergência é com a associação entre Amabilidade e maior aversão ao
-risco declarada que \citeonline{jiangpengyan2024} encontram nas perguntas
-hipotéticas da pesquisa, que não aparece no IPA dos agentes. Na análise de
-robustez, Amabilidade aparece significativa em algumas rodadas, mas com
-sinais opostos (positiva nas temperaturas 0,0 e 0,3, negativa no
-\texttt{qwen2.5:7b} e no \texttt{mistral:7b}; Tabela
-\ref{tab:robustez-sintese}), o que reforça a leitura de que não há um
-efeito consistente desse traço sobre o escore do IPA.
+Amabilidade não teve efeito significativo no piloto, no Experimento A nem
+no Experimento B, o que é consistente com \citeonline{debortoli2019} e com
+a ausência de efeito sobre a alocação em ações relatada por
+\citeonline{jiangpengyan2024}. A divergência fica com a maior aversão ao
+risco declarada que esses autores encontram para o traço, que não aparece
+no IPA dos agentes. Na análise de robustez, Amabilidade foi significativa
+em algumas rodadas, mas com sinais opostos, positiva nas temperaturas 0,0
+e 0,3 e negativa no \texttt{qwen2.5:7b} e no \texttt{mistral:7b}, o que
+reforça a leitura de que o traço não tem efeito consistente sobre o
+escore do IPA.
 
-\section{Indução simultânea vs. isolada: o Experimento B}
+\section{Indução simultânea e isolada: o Experimento B}
 \label{sec:discussao-exp-b}
 
-O Experimento B investiga se induzir os cinco traços simultaneamente no
-mesmo \textit{prompt} (desenho do Experimento A, que corresponde à forma
-como a personalidade é medida em humanos, que sempre apresentam os cinco
-traços em algum nível) dilui ou confunde o sinal de cada traço, em
-comparação com a manipulação de um traço por vez.
-O Experimento B testa essa possibilidade diretamente, mantendo modelo e
-instrumento fixos e variando apenas o desenho de indução (seção
-\ref{sec:exp-a-b}).
+O Experimento B testou se induzir os cinco traços no mesmo
+\textit{prompt}, desenho do Experimento A e mais próximo da forma como a
+personalidade é medida em pessoas, dilui o sinal de cada traço em
+comparação com a indução de um traço por vez. A resposta tem duas partes.
 
-A resposta, com os dados deste trabalho, tem duas partes. Na
-checagem de manipulação, ou seja, na capacidade do modelo de
-incorporar corretamente o nível de personalidade pedido, os dois
-desenhos produzem resultados praticamente idênticos (Tabela
-\ref{tab:manipulacao-exp-b}, Figura \ref{fig:exp-ab-manipulacao}): a
-correlação entre nível induzido e autorrelato vai de 0,813 a 0,929 com os
-cinco traços variando juntos e de 0,837 a 0,930 com apenas um variando
-isoladamente, sem diferença sistemática a favor de nenhum dos dois
-desenhos. Isso é evidência contrária à hipótese de que a indução
-simultânea prejudica a capacidade do modelo de incorporar cada traço: se
-houvesse esse tipo de interferência, seria razoável esperar uma checagem
-de manipulação mais fraca no Experimento A (cinco traços competindo por
-``atenção'' no mesmo \textit{prompt}) do que no B (um traço isolado), o
-que não se observa.
+Na checagem de manipulação, os dois desenhos produziram valores
+praticamente idênticos (Tabela \ref{tab:exp-b}), de 0,813 a 0,929 com os
+cinco traços variando e de 0,837 a 0,930 com um único traço variando, sem
+vantagem sistemática para nenhum deles. Se houvesse interferência entre
+os traços no mesmo \textit{prompt}, seria razoável esperar uma
+manipulação mais fraca no Experimento A, o que não se observou. Essa
+semelhança é compatível com a ausência de interferência, mas não prova
+que os traços atuem de forma independente: o experimento compara dois
+desenhos, sem medir diretamente interações entre traços, e a regressão
+usada supõe efeitos aditivos (seção \ref{sec:analise-estatistica}).
 
-Já na ligação com o escore do IPA (Tabela \ref{tab:ipa-exp-b},
-Figura \ref{fig:exp-ab-ipa}), o resultado é mais heterogêneo por traço.
-Abertura à Experiência não só se mantém significativa isolada como fica
-mais forte ($\rho=0{,}792$ contra 0,530 no Experimento A), ou seja, se
-sustenta também sob o desenho alternativo. Os
-outros quatro traços, no entanto, perdem significância estatística
-quando isolados, incluindo os três que haviam sido significativos no
-Experimento A (Extroversão, Consciência e Neuroticismo), dos quais apenas
-Extroversão se mostrou robusta na análise de robustez (seção
-\ref{sec:discussao-robustez}). Uma interferência entre traços é pouco
-provável, dada a checagem de manipulação equivalente nos dois desenhos;
-pesa, em vez disso, o poder estatístico: o Experimento B tem,
-para cada traço individual, entre 49 e 69 agentes (só os agentes em que
-aquele traço foi sorteado como dominante), contra 300 no Experimento A.
-Para Extroversão, a magnitude do efeito é semelhante nos dois desenhos
-($\rho=0{,}340$ no A e $0{,}242$ no B, com $p=0{,}070$ e N=57), e a
-análise de robustez confirma essa leitura. Para Consciência e
-Neuroticismo, a perda de significância é mais consistente com a
-instabilidade desses efeitos, que se manifesta mesmo com 300 agentes.
-Neuroticismo é a exceção mais notável, invertendo o sinal entre os dois
-desenhos (positivo no A, negativo no B; Tabela \ref{tab:ipa-exp-b}); com
-N=69, essa inversão é compatível com a instabilidade de uma amostra
-pequena, mas também reforça que esse é um dos dois traços com evidência
-menos consistente neste trabalho.
+Na associação com o escore do IPA, o resultado varia por traço. Abertura
+à Experiência se manteve significativa no Experimento B e com correlação
+maior, de 0,792 contra 0,530, ou seja, se sustentou também no desenho
+alternativo. Os outros quatro traços perderam significância, incluindo
+os três que eram significativos no Experimento A. Como a manipulação foi
+equivalente nos dois desenhos, a explicação mais provável é o poder
+estatístico: no Experimento B, cada traço variou em apenas 49 a 69
+agentes, contra 300 no Experimento A. Em Extroversão, a magnitude da
+correlação é semelhante nos dois desenhos, de 0,340 no A e 0,242 no B,
+com $p=0{,}070$ em 57 agentes, e a análise de robustez sustenta essa
+leitura. Em Consciência e Neuroticismo, a perda de significância é mais
+compatível com a instabilidade desses efeitos, que aparece mesmo com 300
+agentes.
 
-Assim, o Experimento B responde à pergunta original de forma
-específica: induzir os cinco traços simultaneamente não parece
-prejudicar a qualidade da indução em si, mas o desenho isolado, tal como
-foi implementado aqui (N pequeno por traço), não tem poder estatístico
-suficiente para confirmar ou refutar com segurança os achados
-secundários do Experimento A. Essa verificação veio da análise
-de robustez e generalização, discutida na próxima seção, que manteve 300
-agentes em cada rodada: Extroversão se confirmou, e Consciência e
-Neuroticismo não.
+O Experimento B indica, portanto, que a indução simultânea não prejudica
+a manipulação, mas não tem poder estatístico para confirmar ou descartar
+os efeitos menores do Experimento A. Esse papel coube à análise de
+robustez, que manteve 300 agentes em cada rodada.
 
-\section{Robustez e generalização dos resultados}
+\section{Robustez e variação entre modelos}
 \label{sec:discussao-robustez}
 
-A análise de robustez e generalização (seção \ref{sec:resultados-robustez})
-separa com clareza dois grupos de resultados. O primeiro é formado por
-Abertura à Experiência e Extroversão, que elevam o escore do IPA em todas
-as oito rodadas com 300 agentes (as quatro temperaturas, incluindo a do
-Experimento A; um segundo sorteio de perfis; e três modelos abertos
-adicionais), sempre com $p<0{,}001$, e aparecem na mesma direção nos dois
-modelos Nemotron.
-Como essas rodadas variam, um de cada vez, o ruído da geração, os perfis
-sorteados e o modelo, é pouco provável que esses dois efeitos sejam
-produto de uma configuração específica do Experimento A. O segundo grupo
-é formado pelos três traços de efeito menor (Consciência, Neuroticismo e
-Amabilidade), cujos coeficientes mudam de significância e de sinal entre
-rodadas. A temperatura, em particular, afeta mais o ruído do que a
-direção dos efeitos: reduzi-la aumenta a fidelidade da manipulação e o
-$R^2$, sem alterar o sinal e a significância de Abertura à Experiência e
-de Extroversão. Amabilidade, porém, torna-se significativa nas
-temperaturas mais baixas (0,0 e 0,3), o que mostra que uma única
-configuração de geração pode indicar efeitos que não se sustentam nas
-demais.
+A análise de robustez e generalização separa dois grupos de resultados.
+O primeiro é formado por Abertura à Experiência e Extroversão, que
+elevaram o escore do IPA em todas as oito rodadas com 300 agentes, sempre
+com $p<0{,}001$, e apareceram na mesma direção nos dois modelos Nemotron.
+Como essas rodadas mudam, uma de cada vez, a aleatoriedade da geração, os
+perfis sorteados e o modelo, é pouco provável que esses dois efeitos se
+devam a uma configuração específica do Experimento A. O segundo grupo é
+formado por Consciência, Neuroticismo e Amabilidade, cujos coeficientes
+mudam de significância e de sinal entre rodadas. A temperatura afeta mais
+o ruído do que a direção dos efeitos: reduzi-la aumenta a fidelidade da
+manipulação e o $R^2$, sem alterar Abertura à Experiência e Extroversão.
+Amabilidade, porém, torna-se significativa nas temperaturas mais baixas,
+o que indica que, neste estudo, uma única configuração de geração
+poderia sugerir efeitos que não se sustentam nas demais.
 
-A generalização entre modelos, porém, vale para a \textit{direção} dos
-dois efeitos estáveis, não para o \textit{nível} de risco declarado pelos
-agentes. Com os mesmos perfis de personalidade, a distribuição dos perfis
-de investidor vai de majoritariamente Moderado (\texttt{llama3.1:8b}) a
-quase todo Arrojado (\texttt{mistral:7b}), e o perfil atribuído a um
-mesmo agente coincide com o obtido no \texttt{llama3.1:8b} em apenas
-20,3\% a 62,0\% dos casos, conforme o modelo (Tabela
-\ref{tab:robustez-modelos-pareada}). O tamanho dos efeitos também varia:
-o coeficiente de Abertura à Experiência vai de 0,632
-(\texttt{mistral:7b}) a 4,643 (\texttt{qwen2.5:7b}). Na prática, isso
-significa que uma simulação desse tipo pode indicar \textit{quais} traços
-tornam um agente mais ou menos tolerante ao risco, mas o perfil de
-investidor absoluto que ela atribui a uma personalidade é, em grande
-parte, uma característica do modelo usado. Esse ponto é relevante para
-qualquer uso de agentes de IA como substitutos de respondentes humanos em
-avaliações de \textit{suitability}.
+O resultado mais claro da comparação entre modelos é que a generalização
+vale para a direção dos dois efeitos estáveis, e não para o nível de risco
+declarado pelos agentes. Com os mesmos perfis de personalidade, a
+distribuição dos perfis de investidor vai de majoritariamente Moderado,
+no \texttt{llama3.1:8b}, a quase toda Arrojado, no \texttt{mistral:7b}, e
+o perfil atribuído a um mesmo agente coincide com o do
+\texttt{llama3.1:8b} em apenas 20,3\% a 62,0\% dos casos (Tabela
+\ref{tab:robustez-modelos}). O tamanho dos efeitos também varia: o
+coeficiente de Abertura à Experiência vai de 0,632, no \texttt{mistral:7b},
+a 4,643, no \texttt{qwen2.5:7b}. Na prática, isso significa que uma
+simulação desse tipo pode indicar quais traços tornam um agente mais ou
+menos tolerante ao risco, mas o perfil de investidor que ela atribui a
+uma personalidade depende, em grande parte, do modelo usado. Essa
+variação entre modelos é, possivelmente, o resultado deste trabalho de
+maior consequência prática, pois sugere que quem usar agentes de IA
+como substitutos de respondentes humanos, em avaliações de
+\textit{suitability} ou em outras pesquisas com questionários, não deveria
+tratar o nível absoluto das respostas como independente do modelo
+escolhido.
 
 \section{Comparação com estudos de personalidade induzida em LLMs}
 \label{sec:discussao-llm}
 
 Entre os estudos revisados na seção \ref{sec:ref-llm-risco}, o de
-\citeonline{borman2024} tem interseção direta com este trabalho. O
-desenho de indução é essencialmente o mesmo do Experimento A: os cinco
-traços do Big Five induzidos simultaneamente por instrução, cada um em
-três níveis (Baixo, Médio e Alto), com a personalidade verificada por um
-teste do próprio modelo dos cinco fatores antes da análise. A diferença
-está no modo de compor a amostra (os autores usaram uma persona para cada
-uma das 243 combinações possíveis; este trabalho sorteou os níveis de 300
-agentes) e no modelo: os autores usaram o ChatGPT 4.0, proprietário;
-este trabalho, modelos abertos de 7 a 12 bilhões de parâmetros, tanto na
-análise principal quanto nas rodadas de generalização com 300 agentes, e,
-em caráter exploratório, dois modelos Nemotron maiores. Os dois estudos
-também usam regressão OLS para estimar a relação entre os traços e o
-comportamento. Essa proximidade torna a comparação mais direta do que com
-os artigos-base, que trabalham com sujeitos humanos.
+\citeonline{borman2024} tem o desenho de indução mais próximo deste
+trabalho: os cinco traços induzidos ao mesmo tempo, cada um em três
+níveis, com a personalidade verificada por um teste do próprio modelo
+dos cinco fatores e a relação com o comportamento estimada por regressão
+OLS. As diferenças estão no modo de compor a amostra, uma persona para
+cada uma das 243 combinações possíveis naquele estudo e 300 agentes
+sorteados neste, e no modelo, o ChatGPT 4.0 naquele estudo e modelos
+abertos de pequena escala neste.
 
-A comparação mais informativa é com o questionário comportamental de
-\citeonline{borman2024}, já que o IPA também é um questionário. Naquele
-estudo, o questionário reproduziu a direção esperada pela literatura
-humana para o apetite ao risco em Abertura à Experiência, Extroversão e
-Neuroticismo, mas não em Consciência e Amabilidade. Neste trabalho,
-Abertura à Experiência e Extroversão aparecem na direção esperada e de
-forma estável, convergindo com os autores; Consciência é instável e
-Amabilidade não apresenta efeito consistente, o que também converge com
-a dificuldade relatada por eles para esses dois traços no questionário.
-A divergência está em Neuroticismo, que \citeonline{borman2024}
-reproduziram na direção esperada e que, neste trabalho, é instável e,
-quando significativo, positivo. Os autores relatam ainda que as personas
-representaram melhor o comportamento humano em uma tarefa simulada de
-investimento do que no questionário, inclusive acertando a direção dos
-cinco traços no apetite ao risco. Esse resultado sugere que parte da
-instabilidade observada neste trabalho nos traços de efeito menor pode
-estar ligada ao formato de questionário, e motiva uma das recomendações
-de trabalho futuro (Capítulo \ref{cap:conclusao}).
+A comparação mais informativa é com o questionário comportamental
+daqueles autores, já que o IPA também é um questionário. Naquele estudo,
+o questionário reproduziu a direção esperada pela literatura humana para
+o apetite ao risco em Abertura à Experiência, Extroversão e Neuroticismo,
+mas não em Consciência e Amabilidade. Aqui, Abertura à Experiência e
+Extroversão também aparecem na direção esperada e de forma estável, e
+Consciência e Amabilidade também não têm efeito consistente. A
+divergência está em Neuroticismo, reproduzido por \citeonline{borman2024}
+na direção esperada e instável neste trabalho. Os autores relatam ainda
+que as personas representaram melhor o comportamento humano na tarefa
+simulada de investimento do que no questionário, acertando a direção dos
+cinco traços. Esse resultado sugere que parte da instabilidade dos
+traços de efeito menor observada aqui pode estar ligada ao formato de
+questionário, o que motiva um dos trabalhos futuros propostos no
+Capítulo \ref{cap:conclusao}.
 
 O estudo de \citeonline{hartley2025} converge com este trabalho em dois
-pontos, apesar das diferenças de desenho (um traço induzido por vez,
-modelos proprietários e risco medido pelo equivalente certo de
-loterias). O primeiro é o papel central de Abertura à Experiência: no
-GPT-4o, foi o único traço com correlação significativa com os parâmetros
-de sensibilidade ao risco, assim como é, neste trabalho, o traço de maior
-efeito sobre o IPA em sete das oito rodadas com 300 agentes, sempre com
-significância (assim como Extroversão). O segundo é a dependência do modelo:
-os autores observaram que a relação entre personalidade e risco não se
-manteve nas variantes menores dos modelos e chegou a se inverter em
-alguns deles, o que tem paralelo na variação entre modelos encontrada
-aqui, tanto na seleção do modelo (seção \ref{sec:selecao-modelo}) quanto
-na análise de generalização. Diferentemente de \citeonline{hartley2025},
-porém, em que Extroversão não teve correlação significativa com os
-parâmetros de risco no GPT-4o (o único modelo para o qual os autores
-relatam a comparação entre os cinco traços), este trabalho encontrou Extroversão com efeito estável
-em todos os modelos da análise de generalização, o que pode refletir a
-diferença de instrumento (questionário de \textit{suitability} contra
-loterias) ou de forma de indução (cinco traços simultâneos contra um
-traço por vez).
+pontos, apesar de induzir um traço por vez, usar modelos proprietários e
+medir o risco por loterias. O primeiro é o papel de Abertura à
+Experiência: no GPT-4o, foi o único traço significativamente correlacionado
+com os parâmetros de risco, assim como é, aqui, o traço de maior efeito sobre o
+IPA em sete das oito rodadas com 300 agentes. O segundo é a dependência
+do modelo: os autores observaram que a relação entre personalidade e
+risco não se manteve nas variantes menores dos modelos e chegou a se
+inverter em alguns deles, o que tem paralelo na variação entre modelos
+encontrada aqui. A diferença está em Extroversão, que não se
+correlacionou com o risco no GPT-4o, único modelo em que os autores
+comparam os cinco traços, e teve efeito estável em todos os modelos
+deste trabalho. Essa diferença pode refletir o instrumento, um
+questionário de \textit{suitability} em vez de loterias, ou a forma de
+indução, com os cinco traços juntos em vez de um por vez.
 
-\section{O papel da checagem de manipulação}
+\section{O alcance da checagem de manipulação}
+\label{sec:discussao-checagem}
 
-Além da comparação entre desenhos de indução, a comparação entre os
-quatro modelos de linguagem testados na seleção do modelo (Tabela
-\ref{tab:comparacao-modelos}, seção \ref{sec:selecao-modelo}) é, em si,
-um resultado deste trabalho: mostra que a qualidade da indução de
-personalidade não é uniforme entre modelos, e que essa qualidade, não
-apenas o tamanho do modelo isoladamente, é pré-requisito para
-interpretar qualquer efeito sobre o IPA. O caso mais claro é Abertura à
-Experiência. No \texttt{llama3.2:1b}, o traço não foi incorporado
-($\rho=-0{,}014$, n.s., na checagem de manipulação) nem se associou ao
-escore do IPA ($\rho=0{,}089$, n.s.). No \texttt{llama3.2:3b}, também não
-foi incorporado ($\rho=0{,}077$, n.s.), mas, mesmo assim, apareceu
-associado ao escore do IPA ($\rho=0{,}191$, $p<0{,}001$). Como a indução
-desse traço não foi verificada nesse modelo, essa associação não pode
-ser atribuída à personalidade induzida: ela pode refletir qualquer outro
-aspecto do \textit{prompt} ou do comportamento do modelo. Sem a checagem
-de manipulação, esse resultado poderia ser lido, incorretamente, como
-confirmação da hipótese de pesquisa. Apenas no \texttt{llama3.1:8b}, em
-que Abertura à Experiência foi fortemente incorporada ($\rho=0{,}739$ no
-piloto com BFI-10; $0{,}913$ no Experimento A com BFI-44), o efeito sobre
-o IPA pode ser interpretado como efeito do traço induzido. A checagem de
-manipulação protege, portanto, contra os dois erros: tomar a ausência de
-efeito em um modelo que não incorporou o traço como evidência contra a
-hipótese, e tomar uma associação em um modelo que não incorporou o traço
-como evidência a favor dela.
+A comparação entre os quatro modelos da seleção do modelo (Tabela
+\ref{tab:comparacao-modelos}) mostra por que a checagem de manipulação é
+necessária. No \texttt{llama3.2:1b}, Abertura à Experiência não se
+refletiu no autorrelato ($\rho=-0{,}014$, n.s.) nem se associou ao escore
+do IPA ($\rho=0{,}089$, n.s.). No \texttt{llama3.2:3b}, também não se
+refletiu no autorrelato ($\rho=0{,}077$, n.s.), mas se associou ao escore
+do IPA ($\rho=0{,}191$, $p<0{,}001$). Como a indução desse traço não foi
+verificada nesse modelo, a associação não pode ser atribuída à
+personalidade induzida e pode refletir qualquer outro aspecto do
+\textit{prompt} ou do modelo. Sem a checagem, esse resultado poderia ser
+lido como confirmação da hipótese. Apenas no \texttt{llama3.1:8b}, em que
+o traço se refletiu fortemente no autorrelato, o efeito sobre o IPA pode
+ser interpretado como efeito do traço induzido. A checagem protege,
+assim, contra dois erros: tomar a ausência de efeito em um modelo que não
+incorporou o traço como evidência contra a hipótese, e tomar uma
+associação em um modelo que não incorporou o traço como evidência a
+favor dela.
+
+A checagem tem, porém, um alcance limitado. Ela mostra que o agente
+reproduz, ao responder a um questionário de personalidade, a
+personalidade descrita no \textit{prompt}, mas o questionário e a
+descrição tratam do mesmo traço e, em parte, usam as mesmas palavras.
+Há, portanto, uma circularidade: um modelo que apenas repetisse o
+\textit{prompt} também passaria na checagem. A análise sem os itens que
+repetem palavras das descrições (Tabela \ref{tab:manipulacao}) indica que
+a checagem não depende só da repetição literal, já que as correlações
+continuam fortes, mas não elimina a circularidade de conteúdo. Por isso,
+a checagem é tratada aqui como uma condição necessária para interpretar
+os efeitos sobre o IPA, e não como prova de que o agente tem a
+personalidade induzida. Uma medida independente do texto do
+\textit{prompt}, como o comportamento do agente em uma tarefa, é
+proposta como trabalho futuro.
 
 \section{Vieses de resposta dos agentes}
 \label{sec:vieses}
 
-Os quatro modelos testados na seleção do modelo apresentam vieses de
-resposta ao IPA que independem da personalidade induzida. O mais
-consistente é o \textbf{viés de centralidade}: os modelos da família
-Llama concentram respostas no perfil Moderado, em proporção que diminui à
-medida que o modelo cresce (aproximadamente 96\% no \texttt{llama3.2:1b},
-90\% no \texttt{llama3.2:3b} e 78\% no \texttt{llama3.1:8b}; seleção
-do modelo, BFI-10). No Experimento A (BFI-44), o mesmo modelo
-(\texttt{llama3.1:8b}) concentrou 82,3\% dos agentes no perfil Moderado
-(Tabela \ref{tab:distribuicao-ipa}), proporção semelhante à da seleção do modelo, o
-que sugere que o viés de centralidade é uma característica do modelo, não
-do instrumento de checagem de manipulação usado. O \texttt{gemma3:4b}
-apresenta um viés distinto, de \textbf{conservadorismo}: no teste
-reduzido com esse modelo (N=30), 60\% dos agentes foram classificados
-como Conservador e nenhum como Arrojado, mesmo com personalidades
-induzidas variadas. A análise de generalização mostrou que cada modelo
-tem um viés próprio, e não apenas os modelos menores: com os mesmos
-perfis de personalidade, o \texttt{mistral:7b} concentrou 91,5\% dos
-agentes no perfil Arrojado, o \texttt{gemma3:12b} teve a maior proporção
-de Conservadores (24,0\%), e os dois modelos Nemotron responderam de
-forma polarizada entre Conservador e Arrojado (Tabelas
-\ref{tab:robustez-modelos} e \ref{tab:robustez-nemotron}).
+Os modelos apresentaram vieses de resposta ao IPA que não dependem da
+personalidade induzida. O mais frequente na família Llama é a
+concentração no perfil Moderado, que diminui com o tamanho do modelo:
+cerca de 96\% no \texttt{llama3.2:1b}, 90\% no \texttt{llama3.2:3b} e
+78\% no \texttt{llama3.1:8b}, na seleção do modelo. No Experimento A, o
+mesmo \texttt{llama3.1:8b} concentrou 82,3\% dos agentes no perfil
+Moderado, proporção semelhante. O \texttt{gemma3:4b} mostrou um viés
+diferente, de conservadorismo: no teste com 30 agentes, 60\% foram
+classificados como Conservador e nenhum como Arrojado. A análise de
+generalização indicou que cada modelo tem um viés próprio, não apenas os
+menores: o \texttt{mistral:7b} concentrou 91,5\% dos agentes no perfil
+Arrojado, o \texttt{gemma3:12b} teve a maior proporção de Conservadores,
+24,0\%, e os dois modelos Nemotron se dividiram entre Conservador e
+Arrojado (Tabelas \ref{tab:robustez-modelos} e
+\ref{tab:robustez-nemotron}).
 
-Esses vieses são relevantes por dois motivos. Primeiro, como limitação de
-validade: um modelo com viés forte de concentração em uma categoria
-comprime a variância do escore do IPA, o que reduz o poder estatístico
-disponível para detectar qualquer efeito real da personalidade sobre esse
-escore; na seleção do modelo, com a família Llama, isso prejudicou duplamente os
-modelos menores (manipulação mais fraca e menor variância na variável
-dependente). Segundo, como achado metodológico por si só: a atenuação
-desse viés com o aumento do modelo na seleção do modelo sugere que não é só a
-capacidade de incorporar personalidade que melhora com modelos maiores,
-mas também a disposição do modelo a dar respostas mais extremas ou
-decididas em geral. A análise de generalização, porém, indica que o viés
-depende mais do modelo do que de seu tamanho, um comportamento de LLMs
-como sujeitos simulados que merece atenção em trabalhos futuros que usem
-questionários de múltipla escolha com agentes de IA.
+Um segundo viés é a repetição do exemplo do \textit{prompt} do IPA
+(seção \ref{sec:resultados-ipa-a}). No \texttt{llama3.1:8b}, 67,0\% dos
+agentes do Experimento A escolheram nas perguntas 2 e 3 exatamente as
+alternativas do exemplo, e no \texttt{qwen2.5:7b}, todos. Esse viés reduz
+o IPA, na prática, às perguntas 4 a 8 nesses modelos, e varia entre
+modelos, o que contribui para as diferenças de perfil entre eles. Ele não
+explica, porém, a concentração em Moderado do \texttt{llama3.1:8b}, que
+já existia no piloto, sem esse exemplo, nem os efeitos de personalidade,
+que aparecem com a mesma força nas perguntas 4 a 8.
+
+Esses vieses importam por dois motivos. Primeiro, um modelo que concentra
+as respostas em uma categoria ou em uma alternativa reduz a variação do
+escore do IPA e, com ela, o poder estatístico para detectar efeitos da
+personalidade; na seleção do modelo, isso prejudicou duas vezes os
+modelos menores da família Llama, com manipulação mais fraca e menos
+variação na variável dependente. Segundo, a diminuição da concentração
+em Moderado com o tamanho do modelo, dentro da família Llama, sugere que
+modelos maiores não só expressam melhor a personalidade, mas também dão
+respostas mais variadas. A análise de generalização, porém, indica que o
+viés dependeu mais do modelo do que do tamanho nos modelos testados,
+ponto a considerar em pesquisas que apliquem questionários de múltipla
+escolha a agentes de IA.
 
 \section{Limitações do estudo}
 \label{sec:limitacoes}
 
+As limitações deste trabalho dizem respeito ao alcance das conclusões, ao
+desenho da indução, aos instrumentos e aos modelos testados.
+
 \begin{itemize}
-    \item \textbf{O instrumento de autorrelato da análise principal não
-    corresponde exatamente ao de nenhum dos dois artigos-base}. O BFI-10,
-    usado no estudo piloto e na comparação entre modelos, é o mesmo
-    instrumento (e a mesma tradução) usado por
-    \citeonline{debortoli2019}; o BFI-44, usado na análise principal
-    (Experimentos A e B), em uma versão em português que não é idêntica
-    à adaptação validada para o Brasil por \citeonline{andrade2008}, não
-    corresponde exatamente nem ao BFI-10 de \citeonline{debortoli2019}
-    nem ao SAPA-20 de \citeonline{jiangpengyan2024}. Essa é uma
-    limitação real de comparabilidade introduzida pela troca de
-    instrumento (seção \ref{sec:bfi44}), mitigada, mas não eliminada,
-    pelo fato de os itens do BFI-44 medirem os mesmos cinco traços do
-    mesmo modelo teórico (Big Five), com escala de resposta idêntica à do
-    BFI-10;
-    \item \textbf{Vieses de resposta do modelo}, sobretudo a
-    concentração de respostas no perfil Moderado, discutidos na seção
-    anterior, comprimem a variância da variável dependente e reduzem o
-    poder estatístico disponível para detectar efeitos reais da
-    personalidade;
-    \item \textbf{Os cortes de classificação do perfil IPA
-    (Conservador/\allowbreak Moderado/\allowbreak Arrojado) são uma
-    operacionalização própria deste trabalho}, não publicada no artigo
-    original de referência para o questionário (seção
-    \ref{sec:ipa-pontuacao}); outra escolha de corte poderia produzir uma
-    distribuição de perfis diferente, embora não afete as correlações de
-    Spearman nem os coeficientes da OLS, calculados sobre o escore
-    contínuo;
-    \item \textbf{Validade externa}: os sujeitos deste trabalho são
-    agentes de linguagem artificial, não investidores reais; portanto, os
-    achados dizem respeito a como modelos de linguagem específicos
-    respondem quando instruídos a simular uma personalidade, não
-    necessariamente a como pessoas reais com essas personalidades se
+    \item \textbf{Alcance das conclusões}: os sujeitos são agentes de
+    linguagem, e não investidores; os achados descrevem como modelos de
+    linguagem específicos respondem quando instruídos a simular uma
+    personalidade, e não como pessoas com essa personalidade se
     comportariam;
-    \item \textbf{Abrangência dos modelos testados}: a análise de
-    generalização cobriu quatro modelos abertos de 7 a 12 bilhões de
-    parâmetros com 300 agentes e dois modelos maiores (Nemotron) apenas
-    em teste exploratório (N=30), estes acessados por uma cota gratuita
-    de API. Modelos proprietários de grande porte (como os das famílias
-    GPT, Claude e Gemini) não foram testados, e um modelo previsto para
-    essa etapa (Gemma 4 31B) não pôde ser incluído por indisponibilidade
-    do provedor gratuito; os resultados podem não se estender a esses
-    modelos;
-    \item \textbf{Questionário em vez de tarefa comportamental}: o perfil
-    de investidor foi medido por um questionário de autorrelato (IPA), e
-    não pelo comportamento do agente em uma tarefa de investimento. Em
-    \citeonline{borman2024}, personas de LLM representaram melhor o
-    comportamento humano em uma tarefa simulada do que em um
-    questionário, o que sugere que o formato do instrumento pode ter
-    contribuído para a instabilidade dos efeitos menores;
-    \item \textbf{N pequeno por traço no Experimento B} (49 a 69 agentes,
-    contra 300 no Experimento A): como discutido na seção
-    \ref{sec:discussao-exp-b}, isso limita a capacidade desse experimento
-    de confirmar ou refutar com segurança os efeitos secundários do
-    Experimento A, papel que coube à análise de robustez e
-    generalização.
+    \item \textbf{Modelos testados}: as análises com amostra completa
+    usaram modelos abertos de pequena escala, de 1 a 12 bilhões de
+    parâmetros; modelos maiores aparecem apenas no teste exploratório com
+    30 agentes, e modelos proprietários como os das famílias GPT, Claude
+    e Gemini não foram testados, de modo que os resultados podem não se
+    estender a eles;
+    \item \textbf{Circularidade da checagem de manipulação}: as descrições
+    de indução foram redigidas a partir dos itens do BFI-10 e repetem
+    palavras de itens dos questionários de autorrelato; a checagem
+    continua forte sem esses itens, mas mede, ainda assim, o mesmo traço
+    descrito ao modelo (seção \ref{sec:discussao-checagem});
+    \item \textbf{Redação e ordem das descrições}: os traços aparecem
+    sempre na mesma ordem no \textit{prompt}, com Extroversão em primeiro
+    lugar e Abertura à Experiência em último, justamente os dois traços
+    de efeito estável, e cada nível tem uma única redação, como ``gosta de
+    experimentar coisas novas'' em Abertura à Experiência alta; nem a
+    ordem nem a redação foram variadas, e não é possível separar o efeito
+    do traço do efeito dessas escolhas;
+    \item \textbf{Ausência de grupo de controle}: não foram gerados agentes
+    sem personalidade induzida, que mostrariam o perfil de investidor de
+    cada modelo sem nenhuma instrução de personalidade e permitiriam
+    avaliar o efeito da indução em relação a essa linha de base;
+    \item \textbf{Exemplo no \textit{prompt} do IPA}: o exemplo de formato
+    levou muitos agentes a repetir as alternativas das perguntas 2 e 3,
+    reduzindo a variação dessas perguntas (seção \ref{sec:vieses});
+    \item \textbf{Chamadas independentes}: o agente responde ao IPA em uma
+    chamada que não vê o questionário de personalidade; o trabalho não
+    testou se responder primeiro ao autorrelato, na mesma conversa,
+    mudaria as respostas ao IPA;
+    \item \textbf{Modelo aditivo}: a regressão não inclui interações entre
+    traços, e a semelhança entre os Experimentos A e B não demonstra que
+    elas não existam;
+    \item \textbf{Instrumentos}: o BFI-44 da análise principal não
+    corresponde ao BFI-10 de \citeonline{debortoli2019} nem ao SAPA-20 de
+    \citeonline{jiangpengyan2024}, e sua versão em português não é
+    idêntica à validada por \citeonline{andrade2008}; os pontos e as
+    faixas do IPA são uma definição deste trabalho, o que pode mudar a
+    distribuição dos perfis, mas não as correlações e os coeficientes,
+    calculados sobre o escore contínuo; e todos os questionários e
+    \textit{prompts} estavam em português, sem teste em outra língua;
+    \item \textbf{Questionário em vez de tarefa}: o perfil de investidor
+    foi medido por um questionário de autorrelato, e não pelo
+    comportamento do agente em uma tarefa de investimento, formato em que
+    as personas de \citeonline{borman2024} representaram melhor o
+    comportamento humano;
+    \item \textbf{Amostra do Experimento B}: com 49 a 69 agentes por
+    traço, o Experimento B não tem poder estatístico para confirmar ou
+    descartar os efeitos menores do Experimento A, papel que coube à
+    análise de robustez.
 \end{itemize}

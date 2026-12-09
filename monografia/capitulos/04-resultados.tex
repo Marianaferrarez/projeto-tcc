@@ -4,540 +4,363 @@
 \chapter{Resultados}
 \label{cap:resultados}
 
-Este capítulo reporta os resultados de três conjuntos de dados (estudo
-piloto, Experimento A e Experimento B), todos gerados com o modelo
-\texttt{llama3.1:8b} (seção \ref{sec:selecao-modelo}), com 300 agentes
-cada, seguidos das rodadas da análise de robustez e generalização.
-Antes deles, a seção \ref{sec:resultados-sorteio} verifica se o sorteio
-dos perfis de personalidade ficou equilibrado e independente entre os
-traços, condição para que os resultados seguintes possam ser atribuídos a
-cada traço. A seção \ref{sec:resultados-piloto} reporta o \textbf{estudo piloto}
-(instrumento BFI-10), etapa inicial que motivou a escolha do modelo e
-produziu o primeiro indício do achado central deste trabalho. A seção
-\ref{sec:resultados-exp-a} reporta o \textbf{Experimento A}, instrumento
-BFI-44, desenho de indução simultânea dos cinco traços. Esta é a
-\textbf{análise principal} do trabalho; salvo indicação em contrário,
-``os resultados'' referem-se a ela. A seção \ref{sec:resultados-exp-b}
-reporta o \textbf{Experimento B}, mesmo instrumento e modelo do
-Experimento A, mas com apenas um traço variando por agente: uma
-verificação do desenho de indução, não uma segunda análise principal. A
-seção \ref{sec:resultados-robustez} reporta a análise de robustez e
-generalização (outras temperaturas, novo sorteio de perfis e outros
-modelos de linguagem). A comparação entre os quatro modelos de linguagem
-testados na seleção do modelo, feita com o BFI-10, está no Capítulo
-\ref{cap:metodologia} (seção \ref{sec:selecao-modelo}). Nenhuma seção deste capítulo discute o alinhamento
-dos achados com a literatura de referência; essa discussão fica para o
-Capítulo \ref{cap:discussao}.
+Este capítulo apresenta os resultados na ordem em que os experimentos
+foram conduzidos, e cada seção termina com a conclusão que dela se tira e
+com o que motivou o passo seguinte. A seção \ref{sec:resultados-sorteio}
+verifica o sorteio dos perfis de personalidade, condição para atribuir
+cada resultado ao traço correspondente. A seção
+\ref{sec:resultados-piloto} apresenta o estudo piloto, com o BFI-10. A
+seção \ref{sec:resultados-exp-a} apresenta o Experimento A, que é a
+análise principal do trabalho; salvo indicação em contrário, os números
+citados nos capítulos seguintes vêm dele. A seção
+\ref{sec:resultados-exp-b} apresenta o Experimento B, que verifica o
+desenho de indução, e a seção \ref{sec:resultados-robustez} apresenta a
+análise de robustez e generalização. Todos os experimentos, exceto as
+rodadas com outros modelos, usam o \texttt{llama3.1:8b}, escolhido na
+seção \ref{sec:selecao-modelo}. A comparação dos resultados com a
+literatura fica para o Capítulo \ref{cap:discussao}.
 
 \section{Verificação do sorteio dos perfis de personalidade}
 \label{sec:resultados-sorteio}
 
-Como os níveis de personalidade de cada agente foram definidos por sorteio
-(seção \ref{sec:desenho-fatorial}), foi verificado se esse sorteio ficou
-equilibrado entre os níveis e independente entre os traços. Um sorteio
-concentrado em alguns níveis, ou com traços correlacionados entre si,
-poderia fazer o efeito de um traço ser atribuído a outro. O estudo piloto e
-o Experimento A usaram exatamente o mesmo sorteio (semente 123), de
-modo que as verificações a seguir valem para os dois.
+Como os níveis de personalidade foram sorteados (seção
+\ref{sec:desenho-fatorial}), foi verificado se o sorteio ficou equilibrado
+entre os níveis e independente entre os traços. Um sorteio concentrado em
+alguns níveis, ou com traços correlacionados entre si, poderia fazer o
+efeito de um traço ser atribuído a outro. O estudo piloto e o Experimento
+A usaram o mesmo sorteio, com a semente 123.
 
-\subsection{Equilíbrio entre os níveis}
-
-Em cada um dos cinco traços, cada nível recebeu entre \aleatContagemMin{} e
+Em cada traço, cada nível recebeu entre \aleatContagemMin{} e
 \aleatContagemMax{} dos \aleatN{} agentes, sem desvio significativo da
-distribuição uniforme em nenhum traço (p $\geq$ \aleatPFreqMin; Tabela
-\ref{tab:aleat-frequencias} e Figura \ref{fig:aleat-niveis}). A soma dos 5
-níveis por agente teve média \aleatSomaMedia{} e desvio padrão
-\aleatSomaDP, próximos dos valores esperados para um sorteio uniforme (10
-e 1,83). A distribuição também se manteve estável ao longo da geração: os
-primeiros e os últimos 150 agentes não diferem em nenhum traço (p entre
-\aleatPMetadesMin{} e \aleatPMetadesMax).
+distribuição uniforme (p $\geq$ \aleatPFreqMin; Tabela
+\ref{tab:aleat-frequencias}). Nenhum par de traços teve associação
+significativa entre os níveis sorteados ($|\rho| \leq$ \aleatRhoMax; p
+$\geq$ \aleatPRhoMin), e o fator de inflação da variância da regressão
+ficou entre \aleatVIFMin{} e \aleatVIFMax, o valor mínimo possível, o que
+confirma na prática que os traços são independentes. Para saber se o
+sorteio obtido é típico do acaso, foram simulados \aleatNSim{} sorteios
+com o mesmo desenho: o número de combinações de níveis que receberam ao
+menos um agente, \aleatCombUnicas{} das 243 possíveis, ficou próximo da
+média simulada, \aleatCombEsperado, de modo que as combinações sem
+nenhum agente são esperadas em um sorteio de 300 agentes e não indicam
+falha. No Experimento B, o traço que varia foi distribuído de forma
+equilibrada entre os agentes ($\chi^2$ = \aleatDominanteChi, p =
+\aleatDominanteP); o único desvio, nos níveis de Neuroticismo (p =
+\aleatNeuroBP), deixa de ser significativo após a correção de Bonferroni
+para os cinco testes. A pergunta 1 do IPA, também sorteada, não se
+afastou da distribuição uniforme ($\chi^2$ = \aleatQUmChi, p =
+\aleatQUmP).
 
 \input{../resultados/tabelas/aleatorizacao_frequencias}
 
-\begin{figure}[htb]
-    \caption{Número de agentes por nível induzido em cada traço (Experimento A)}
-    \label{fig:aleat-niveis}
-    \centering
-    \includegraphics[width=\textwidth]{../resultados/figuras/fig10_aleatorizacao_niveis.png}
-    \legend{Fonte: dados da pesquisa. Linha tracejada: contagem esperada em um sorteio uniforme.}
-\end{figure}
-
-\subsection{Independência entre os traços}
-
-Nenhum par de traços apresentou associação significativa entre os níveis
-sorteados ($|\rho| \leq$ \aleatRhoMax, p $\geq$ \aleatPRhoMin; V de Cramér
-$\leq$ \aleatCramerMax; Tabela \ref{tab:aleat-independencia}). Na regressão
-OLS com os cinco traços, o fator de inflação da variância ficou entre
-\aleatVIFMin{} e \aleatVIFMax, ou seja, sem multicolinearidade entre os
-preditores.
-
-\input{../resultados/tabelas/aleatorizacao_independencia}
-
-\subsection{Comparação com sorteios simulados}
-
-Para avaliar se o sorteio obtido é típico do acaso, foram simulados
-\aleatNSim{} sorteios com o mesmo desenho. Em todos os indicadores da
-Tabela \ref{tab:aleat-montecarlo}, o sorteio obtido ficou dentro da faixa
-produzida pelas simulações. O número de combinações distintas de níveis
-(\aleatCombUnicas{} das 243 possíveis) é próximo da média simulada
-(\aleatCombEsperado); combinações sem nenhum agente são, portanto, uma
-propriedade esperada do desenho por sorteio, e não uma falha dele.
-
-\input{../resultados/tabelas/aleatorizacao_montecarlo}
-
-\subsection{Impacto sobre os resultados}
-
-Se o sorteio tivesse produzido traços correlacionados, o coeficiente de um
-traço mudaria ao incluir os demais no modelo. A Tabela
-\ref{tab:aleat-impacto} mostra que isso não ocorre: os coeficientes da
-regressão simples e da OLS com os cinco traços são muito próximos (Abertura à
-Experiência: \aleatAberturaCoefSimples{} e \aleatAberturaCoefMulti), e os
-traços significativos são os mesmos nos dois modelos.
-
-\input{../resultados/tabelas/aleatorizacao_impacto}
-
-\subsection{Experimento B e pergunta 1 do IPA}
-
-No Experimento B, o traço dominante foi distribuído de forma equilibrada
-entre os agentes ($\chi^2$ = \aleatDominanteChi, p = \aleatDominanteP;
-Tabela \ref{tab:aleat-exp-b}). O único desequilíbrio está nos níveis de
-Neuroticismo quando dominante (p = \aleatNeuroBP), que deixa de ser
-significativo após a correção de Bonferroni para os cinco testes (limite
-de 0,01). Esse desequilíbrio pode reduzir ligeiramente o poder do teste
-de Neuroticismo isolado.
-
-\input{../resultados/tabelas/aleatorizacao_exp_b}
-
-A pergunta 1 do IPA (faixa etária), também sorteada, não se afastou da
-distribuição uniforme no Experimento A ($\chi^2$ = \aleatQUmChi, p =
-\aleatQUmP). Como as análises usam o escore IPA sem essa pergunta, ela não
-interfere nos resultados.
+O sorteio, portanto, não favoreceu nenhum nível nem associou traços entre
+si, e os efeitos estimados nas seções seguintes podem ser atribuídos a
+cada traço separadamente.
 
 \section{Estudo piloto (BFI-10)}
 \label{sec:resultados-piloto}
 
-A Tabela \ref{tab:manipulacao-piloto} e a Figura \ref{fig:manipulacao-piloto}
-apresentam a checagem de manipulação do estudo piloto: correlação de
-Spearman entre o nível de personalidade induzido (1/2/3) e o escore de
-autorrelato do agente no BFI-10, por traço.
+O estudo piloto testou o \textit{pipeline} completo com o \texttt{llama3.1:8b}:
+300 agentes com os cinco traços induzidos ao mesmo tempo, o BFI-10 como
+checagem de manipulação e o IPA respondido no formato de letras (seção
+\ref{sec:prompts}). A Tabela \ref{tab:manipulacao-piloto} mostra a
+checagem de manipulação. Os cinco traços se refletiram no autorrelato de
+forma significativa, com correlação forte em quatro deles e moderada em
+Extroversão, padrão compatível com a dificuldade com itens de pontuação
+reversa descrita na seção \ref{sec:limitacoes-pipeline}.
 
-\begin{table}[htb]
-    \caption{Estudo piloto: correlação entre nível induzido e autorrelato (BFI-10, N=300)}
+\begin{table}[!htb]
+    \caption{Estudo piloto: correlação de Spearman entre o nível induzido de cada traço e o escore do agente nesse traço no BFI-10 (\texttt{llama3.1:8b}, N=300)}
     \label{tab:manipulacao-piloto}
     \centering
     \begin{tabular}{lccc}
         \toprule
-        Traço & $\rho$ & p-valor & Avaliação \\
+        Traço & $\rho$ & p-valor & Força \\
         \midrule
         Neuroticismo            & 0,838 & $<$ 0,001 & Forte \\
-        Amabilidade              & 0,812 & $<$ 0,001 & Forte \\
+        Amabilidade             & 0,812 & $<$ 0,001 & Forte \\
         Abertura à Experiência  & 0,739 & $<$ 0,001 & Forte \\
         Consciência             & 0,507 & $<$ 0,001 & Forte \\
         Extroversão             & 0,410 & $<$ 0,001 & Moderada \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: dados da pesquisa. Avaliação: forte para $\rho \geq 0{,}50$; moderada para $0{,}30 \leq \rho < 0{,}50$.}
+    \legend{Fonte: elaborado pela autora. Força: forte para $\rho \geq 0{,}50$; moderada para $0{,}30 \leq \rho < 0{,}50$.}
 \end{table}
 
-\begin{figure}[htb]
-    \caption{Estudo piloto: checagem de manipulação por traço (BFI-10)}
-    \label{fig:manipulacao-piloto}
+O perfil de investidor se concentrou em Moderado: 15 agentes (5\%) foram
+classificados como Conservador, 235 (78\%) como Moderado e 50 (17\%) como
+Arrojado, com escore médio de 17,83 nas perguntas 2 a 8 e desvio padrão
+de 2,74. A Tabela \ref{tab:ipa-piloto} mostra a associação entre o nível
+induzido e esse escore. Apenas Abertura à Experiência e Extroversão
+tiveram associação significativa, pelos dois métodos. Na regressão, cada
+passo de nível em Abertura à Experiência acrescentou em média 1,117 ponto
+ao escore do IPA, e em Extroversão, 0,717 ponto. Os cinco níveis
+induzidos explicaram 16,9\% da variação do escore ($R^2=0{,}169$;
+$F(5, 294)=11{,}96$; $p<0{,}001$).
+
+\begin{table}[!htb]
+    \caption{Estudo piloto: associação entre o nível induzido de cada traço e o escore do IPA nas perguntas 2 a 8, por correlação de Spearman e por regressão OLS com os cinco traços (\texttt{llama3.1:8b}, BFI-10, N=300)}
+    \label{tab:ipa-piloto}
     \centering
-    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig4_manipulacao_piloto.png}
-    \legend{Fonte: dados da pesquisa.}
-\end{figure}
-
-Todos os cinco traços foram incorporados de forma estatisticamente
-significativa; Extroversão foi a mais fraca (ainda assim moderada),
-padrão compatível com o viés de discordância em itens de pontuação
-reversa descrito na seção \ref{sec:limitacoes-pipeline}.
-
-A Tabela \ref{tab:distribuicao-ipa-piloto} mostra a distribuição do
-perfil de investidor obtido, e a Tabela \ref{tab:spearman-ipa-piloto}
-(com as Figuras \ref{fig:spearman-piloto} e \ref{fig:boxplots-piloto}) a
-correlação entre nível induzido e escore do IPA, por traço.
-
-\begin{table}[htb]
-    \caption{Estudo piloto: distribuição do perfil IPA (BFI-10, N=300)}
-    \label{tab:distribuicao-ipa-piloto}
-    \centering
-    \begin{tabular}{lcc}
+    \begin{tabular}{lcccc}
         \toprule
-        Perfil & N & \% \\
+        & \multicolumn{2}{c}{Spearman} & \multicolumn{2}{c}{Regressão OLS} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+        Traço & $\rho$ & p-valor & Coeficiente & p-valor \\
         \midrule
-        Conservador & 15  & 5\%  \\
-        Moderado    & 235 & 78\% \\
-        Arrojado    & 50  & 17\% \\
+        Abertura à Experiência & 0,326 & $<$ 0,001 & 1,117 & $<$ 0,001 \\
+        Extroversão            & 0,221 & $<$ 0,001 & 0,717 & $<$ 0,001 \\
+        Amabilidade            & 0,083 & 0,152     & 0,261 & 0,145 \\
+        Neuroticismo           & 0,044 & 0,449     & 0,179 & 0,335 \\
+        Consciência            & 0,013 & 0,821     & 0,069 & 0,705 \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: dados da pesquisa. Escore IPA (Q2--Q8): média = 17,83; desvio padrão = 2,74.}
+    \legend{Fonte: elaborado pela autora. Coeficiente: variação média do escore do IPA, em pontos, a cada passo de nível do traço, com os demais traços constantes. Regressão: $R^2=0{,}169$; $F(5, 294)=11{,}96$; $p<0{,}001$.}
 \end{table}
 
-\begin{table}[htb]
-    \caption{Estudo piloto: correlação de Spearman entre nível induzido e escore IPA (BFI-10, N=300)}
-    \label{tab:spearman-ipa-piloto}
-    \centering
-    \begin{tabular}{lcc}
-        \toprule
-        Traço & $\rho$ & p-valor \\
-        \midrule
-        Abertura à Experiência & 0,326 & $<$ 0,001 \\
-        Extroversão            & 0,221 & $<$ 0,001 \\
-        Amabilidade             & 0,083 & 0,152 \\
-        Neuroticismo           & 0,044 & 0,449 \\
-        Consciência            & 0,013 & 0,821 \\
-        \bottomrule
-    \end{tabular}
-    \legend{Fonte: dados da pesquisa.}
-\end{table}
+O piloto mostrou que o \texttt{llama3.1:8b} expressa os cinco traços
+induzidos e deu os primeiros indícios de que Abertura à Experiência e
+Extroversão se associam ao escore do IPA. Mostrou também que dois itens
+por traço deixam a checagem de manipulação sensível a respostas ruidosas,
+sobretudo em Extroversão. Por isso, a análise principal manteve o modelo
+e o desenho de indução e trocou o BFI-10 pelo BFI-44.
 
-\begin{figure}[htb]
-    \caption{Estudo piloto: correlação de Spearman entre nível induzido e escore IPA}
-    \label{fig:spearman-piloto}
-    \centering
-    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig1_spearman_piloto.png}
-    \legend{Fonte: dados da pesquisa.}
-\end{figure}
-
-\begin{figure}[htb]
-    \caption{Estudo piloto: distribuição do escore IPA por nível induzido (\textit{boxplots})}
-    \label{fig:boxplots-piloto}
-    \centering
-    \includegraphics[width=\textwidth]{../resultados/figuras/fig2_boxplots_piloto.png}
-    \legend{Fonte: dados da pesquisa.}
-\end{figure}
-
-Na regressão OLS com os cinco traços simultâneos (Tabela
-\ref{tab:ols-piloto}, Figura \ref{fig:ols-piloto}), o modelo geral obteve
-$R^2=0{,}169$; $F(5, 294)=11{,}96$; $p<0{,}001$. Apenas Abertura à
-Experiência e Extroversão apresentaram coeficiente estatisticamente
-significativo.
-
-\begin{table}[htb]
-    \caption{Estudo piloto: regressão OLS, variável dependente: escore IPA (BFI-10, Q2--Q8)}
-    \label{tab:ols-piloto}
-    \centering
-    \begin{tabular}{lcc}
-        \toprule
-        Traço & Coeficiente & p-valor \\
-        \midrule
-        Abertura à Experiência & 1,117 & $<$ 0,001 \\
-        Extroversão            & 0,717 & $<$ 0,001 \\
-        Amabilidade             & 0,261 & 0,145 \\
-        Neuroticismo           & 0,179 & 0,335 \\
-        Consciência            & 0,069 & 0,705 \\
-        \bottomrule
-    \end{tabular}
-    \legend{Fonte: dados da pesquisa.}
-\end{table}
-
-\begin{figure}[htb]
-    \caption{Estudo piloto: coeficientes da regressão OLS por traço}
-    \label{fig:ols-piloto}
-    \centering
-    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig3_ols_piloto.png}
-    \legend{Fonte: dados da pesquisa.}
-\end{figure}
-
-Esses resultados motivaram tanto a escolha do \texttt{llama3.1:8b} como
-modelo principal (seção \ref{sec:selecao-modelo}) quanto a migração para
-o BFI-44 como instrumento de checagem de manipulação na análise
-principal, reportada a seguir.
-
-\section{Análise principal: Experimento A (BFI-44, multi-traço)}
+\section{Análise principal: Experimento A}
 \label{sec:resultados-exp-a}
+
+O Experimento A repete o desenho do piloto, com os cinco traços induzidos
+ao mesmo tempo em 300 agentes do \texttt{llama3.1:8b} e o mesmo sorteio
+de perfis, com duas mudanças: o BFI-44 no lugar do BFI-10 e o IPA
+respondido com o texto exato das alternativas, em vez de letras (seção
+\ref{sec:prompts}).
 
 \subsection{Checagem de manipulação}
 \label{sec:resultados-manipulacao}
 
-A Tabela \ref{tab:manipulacao} apresenta a correlação de Spearman entre o
-nível de personalidade induzido (1/2/3) e o escore de autorrelato do
-agente no BFI-44, por traço.
+Os cinco traços se refletiram fortemente no autorrelato, com $\rho$ entre
+0,813 e 0,929 (Tabela \ref{tab:manipulacao}), faixa mais alta e mais
+uniforme que a do piloto, de 0,410 a 0,838. Como algumas descrições de
+indução repetem palavras de itens do BFI-44 (seção \ref{sec:inducao}), a
+correlação foi recalculada sem esses itens, de dois a quatro por traço.
+Ela diminui, sobretudo em Neuroticismo, de 0,835 para 0,679, mas continua
+forte nos cinco traços. A checagem, portanto, não se explica apenas pela
+repetição literal das palavras do \textit{prompt}, embora continue sendo
+uma medida de autorrelato do mesmo traço que foi descrito ao modelo, o
+que é discutido na seção \ref{sec:discussao-checagem}.
 
-\begin{table}[htb]
-    \caption{Experimento A: correlação entre nível induzido e autorrelato de personalidade (N=300)}
+\begin{table}[!htb]
+    \caption{Experimento A: correlação de Spearman entre o nível induzido de cada traço e o escore do agente nesse traço no BFI-44, com todos os itens e sem os itens que repetem palavras das descrições de indução (\texttt{llama3.1:8b}, N=300)}
     \label{tab:manipulacao}
     \centering
-    \begin{tabular}{lccc}
+    \begin{tabular}{lcccc}
         \toprule
-        Traço & $\rho$ & p-valor & Avaliação \\
+        & \multicolumn{2}{c}{Todos os itens} & \multicolumn{2}{c}{Sem itens repetidos} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+        Traço & $\rho$ & Força & Itens excluídos & $\rho$ \\
         \midrule
-        Extroversão              & 0,929 & $<$ 0,001 & Forte \\
-        Abertura à Experiência   & 0,913 & $<$ 0,001 & Forte \\
-        Consciência              & 0,879 & $<$ 0,001 & Forte \\
-        Neuroticismo             & 0,835 & $<$ 0,001 & Forte \\
-        Amabilidade              & 0,813 & $<$ 0,001 & Forte \\
+        Extroversão              & 0,929 & Forte & 6, 36         & 0,920 \\
+        Abertura à Experiência   & 0,913 & Forte & 5, 20, 30, 41 & 0,890 \\
+        Consciência              & 0,879 & Forte & 18, 23, 28    & 0,857 \\
+        Neuroticismo             & 0,835 & Forte & 9, 24, 39     & 0,679 \\
+        Amabilidade              & 0,813 & Forte & 2, 22         & 0,783 \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: dados da pesquisa.}
+    \legend{Fonte: elaborado pela autora. Todas as correlações têm $p<0{,}001$. Itens excluídos: itens do BFI-44 (Quadro \ref{quadro:bfi44-itens}) que repetem palavras da descrição de indução do mesmo traço (Quadro \ref{quadro:perfis-nivel}).}
 \end{table}
 
-\begin{figure}[htb]
-    \caption{Experimento A: checagem de manipulação por traço}
-    \label{fig:manipulacao}
-    \centering
-    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig4_manipulacao.png}
-    \legend{Fonte: dados da pesquisa.}
-\end{figure}
-
-Todos os cinco traços foram incorporados de forma forte e
-estatisticamente significativa ($\rho$ de 0,813 a 0,929; Tabela
-\ref{tab:manipulacao} e Figura \ref{fig:manipulacao}), uma faixa mais
-alta e mais uniforme do que no estudo piloto com BFI-10 (0,410 a 0,838,
-Tabela \ref{tab:manipulacao-piloto}).
-
-\subsection{Correlação entre os traços autorrelatados}
 \label{sec:resultados-intercorrelacao}
+A indução também foi específica, isto é, o nível induzido de um traço
+pouco afetou o autorrelato dos outros. A correlação média, em módulo,
+entre os escores autorrelatados dos 10 pares de traços foi de 0,110; a
+maior foi entre Extroversão e Amabilidade ($\rho$ = 0,281), e 4 dos 10
+pares tiveram correlação significativa. Como os níveis induzidos são
+independentes por construção, essas correlações vêm do próprio modelo.
+A maior correlação entre o nível induzido de um traço e o autorrelato de
+outro foi de 0,231, entre Amabilidade induzida e Consciência
+autorrelatada, bem abaixo das correlações de cada traço com o próprio
+autorrelato. Abertura à Experiência foi o traço menos afetado pelos
+demais: nenhum outro nível induzido teve correlação significativa com
+ela, e incluir os outros quatro níveis induzidos acrescenta apenas 0,011
+ao $R^2$ do autorrelato de Abertura à Experiência explicado pelo seu próprio nível.
 
-O \texttt{llama3.1:8b} produziu pouca correlação entre os traços
-autorrelatados. A
-correlação média, em módulo, entre os escores de autorrelato dos 10 pares
-de traços foi de 0,110; a maior foi entre Extroversão e Amabilidade
-($\rho$ = 0,281), e 4 dos 10 pares tiveram correlação significativa. Como
-os níveis induzidos são independentes por construção, essas correlações
-vêm do próprio modelo. Mesmo assim, cada nível induzido se reflete
-sobretudo no autorrelato do próprio traço: a correlação com o próprio
-autorrelato vai de 0,813 a 0,929 (Tabela \ref{tab:manipulacao}), enquanto
-a maior correlação entre o nível induzido de um traço e o autorrelato de
-outro foi de 0,231 (Amabilidade induzida e Consciência autorrelatada).
-Abertura à Experiência foi o traço menos afetado pelos demais: nenhum
-outro nível induzido teve correlação significativa com a Abertura
-autorrelatada (a maior foi 0,107, com Extroversão; p = 0,063), e incluir
-os outros quatro níveis induzidos acrescenta apenas 0,011 ao $R^2$ do
-autorrelato de Abertura explicado pelo seu próprio nível. Esse resultado
-é compatível com um efeito de Abertura à Experiência sobre o IPA,
-reportado a seguir, que não decorre da indução de outro traço.
+\subsection{Distribuição do perfil de investidor}
+\label{sec:resultados-ipa-a}
 
-\subsection{Distribuição do perfil de investidor (IPA)}
+Assim como no piloto, o perfil de investidor se concentrou em Moderado:
+11 agentes (3,7\%) foram classificados como Conservador, 247 (82,3\%)
+como Moderado e 42 (14,0\%) como Arrojado, com escore médio de 17,58 nas
+perguntas 2 a 8 e desvio padrão de 2,72.
 
-A Tabela \ref{tab:distribuicao-ipa} mostra a distribuição do perfil de
-investidor obtido no Experimento A.
+Nas perguntas 2 e 3, as respostas repetiram o exemplo do \textit{prompt}
+(Quadro \ref{quadro:prompt-ipa}). Escolheram ``Entre 26\% e 50\%'' na
+pergunta 2 71,7\% dos agentes, e ``No máximo 5 anos'' na pergunta 3,
+86,0\%; 67,0\% escolheram as duas. No piloto, em que o IPA era respondido
+por letras com outro exemplo, só 3,3\% dos agentes escolheram essa mesma
+combinação. Essas duas perguntas, portanto, quase não variam entre os
+agentes do Experimento A e pouco informam sobre a personalidade
+induzida. A concentração em Moderado, porém, não se deve a essa
+repetição, já que era de 78\% no piloto, sem ela.
 
-\begin{table}[htb]
-    \caption{Experimento A: distribuição do perfil IPA (N=300)}
-    \label{tab:distribuicao-ipa}
-    \centering
-    \begin{tabular}{lcc}
-        \toprule
-        Perfil & N & \% \\
-        \midrule
-        Conservador & 11  & 3,7\%  \\
-        Moderado    & 247 & 82,3\% \\
-        Arrojado    & 42  & 14,0\% \\
-        \bottomrule
-    \end{tabular}
-    \legend{Fonte: dados da pesquisa. Escore IPA (Q2--Q8): média = 17,58; desvio padrão = 2,72.}
-\end{table}
+\subsection{Associação entre personalidade induzida e escore do IPA}
+\label{sec:resultados-associacao-a}
 
-\subsection{Correlação de Spearman: nível induzido \texorpdfstring{$\times$}{x} escore IPA}
+A Tabela \ref{tab:ols} mostra a associação entre o nível induzido de cada
+traço e o escore do IPA. Abertura à Experiência, Extroversão, Consciência
+e Neuroticismo tiveram associação positiva e significativa pelos dois
+métodos, e Amabilidade não teve associação distinguível de zero. Os dois
+métodos ordenam os traços da mesma forma, como esperado para traços
+sorteados de forma independente (seção \ref{sec:analise-estatistica}). Na
+regressão, cada passo de nível em Abertura à Experiência acrescenta em
+média 1,716 ponto ao escore do IPA, com os outros quatro traços
+constantes, o maior efeito entre os cinco; em Extroversão, Consciência e
+Neuroticismo, o acréscimo é de 1,189, 0,750 e 0,407 ponto. Como o escore
+das perguntas 2 a 8 vai de 7 a 28 pontos, um agente com Abertura à
+Experiência alta tem, em média, cerca de 3,4 pontos a mais que um agente
+com Abertura à Experiência baixa e os demais traços iguais.
 
-A Tabela \ref{tab:spearman-ipa} e as Figuras \ref{fig:spearman} e
-\ref{fig:boxplots} apresentam a correlação entre o nível induzido e o
-escore do IPA, por traço.
-
-\begin{table}[htb]
-    \caption{Experimento A: correlação de Spearman entre nível induzido e escore IPA (N=300)}
+\begin{table}[!htb]
+    \caption{Experimento A: associação entre o nível induzido de cada traço e o escore do IPA nas perguntas 2 a 8, por correlação de Spearman e por regressão OLS com os cinco traços (\texttt{llama3.1:8b}, N=300)}
+    \label{tab:ols}
     \label{tab:spearman-ipa}
     \centering
-    \begin{tabular}{lcc}
+    \begin{tabular}{lcccc}
         \toprule
-        Traço & $\rho$ & p-valor \\
+        & \multicolumn{2}{c}{Spearman} & \multicolumn{2}{c}{Regressão OLS} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+        Traço & $\rho$ & p-valor & Coeficiente & p-valor \\
         \midrule
-        Abertura à Experiência & 0,530 & $<$ 0,001 \\
-        Extroversão            & 0,340 & $<$ 0,001 \\
-        Consciência            & 0,206 & $<$ 0,001 \\
-        Neuroticismo           & 0,136 & 0,018 \\
-        Amabilidade             & 0,051 & 0,376 \\
+        Abertura à Experiência & 0,530 & $<$ 0,001 & 1,716 & $<$ 0,001 \\
+        Extroversão            & 0,340 & $<$ 0,001 & 1,189 & $<$ 0,001 \\
+        Consciência            & 0,206 & $<$ 0,001 & 0,750 & $<$ 0,001 \\
+        Neuroticismo           & 0,136 & 0,018     & 0,407 & 0,006 \\
+        Amabilidade            & 0,051 & 0,376     & 0,094 & 0,511 \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: dados da pesquisa.}
+    \legend{Fonte: elaborado pela autora. Coeficiente: variação média do escore do IPA, em pontos, a cada passo de nível do traço, com os demais traços constantes. Regressão: $R^2=0{,}459$; $F(5, 294)=49{,}85$; $p<0{,}001$.}
 \end{table}
 
-\begin{figure}[htb]
-    \caption{Experimento A: correlação de Spearman entre nível induzido e escore IPA}
-    \label{fig:spearman}
-    \centering
-    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig1_spearman.png}
-    \legend{Fonte: dados da pesquisa.}
-\end{figure}
+A Figura \ref{fig:boxplots} mostra a mesma relação na forma de
+distribuições. Em Abertura à Experiência e em Extroversão, a mediana do
+escore do IPA sobe a cada nível, de Baixo para Médio e de Médio para
+Alto, e as caixas se deslocam para cima. Em Consciência e Neuroticismo, a
+diferença aparece sobretudo entre Baixo e Médio, e em Amabilidade as três
+caixas praticamente se sobrepõem. A figura mostra também que, mesmo nos
+traços com efeito, as distribuições dos três níveis se sobrepõem bastante,
+ou seja, o nível induzido desloca a média do escore, mas não determina
+sozinho o perfil de cada agente.
 
-\begin{figure}[htb]
-    \caption{Experimento A: distribuição do escore IPA por nível induzido (\textit{boxplots})}
+\begin{figure}[!htb]
+    \caption{Experimento A: distribuição do escore do IPA nas perguntas 2 a 8 (eixo vertical) conforme o nível induzido de cada traço (eixo horizontal), com a correlação de Spearman de cada traço (\texttt{llama3.1:8b}, N=300)}
     \label{fig:boxplots}
     \centering
     \includegraphics[width=\textwidth]{../resultados/figuras/fig2_boxplots.png}
-    \legend{Fonte: dados da pesquisa.}
+    \legend{Fonte: elaborado pela autora. A linha dentro de cada caixa é a mediana; a caixa vai do primeiro ao terceiro quartil; as hastes vão até o valor mais extremo a 1,5 intervalo interquartil da caixa; círculos são valores além desse limite. * $p<0{,}05$; *** $p<0{,}001$; n.s.: não significativo.}
 \end{figure}
 
-\subsection{Regressão OLS com os cinco traços simultâneos}
+Os cinco níveis induzidos explicam 45,9\% da variação do escore do IPA
+entre os agentes ($R^2=0{,}459$), contra 16,9\% no piloto. Essa diferença
+não pode ser atribuída à troca do BFI-10 pelo BFI-44, porque o IPA é
+respondido em uma chamada separada, que não vê o questionário de
+personalidade. Entre os dois conjuntos de dados mudou também o formato de
+resposta do IPA, e as duas rodadas são gerações independentes. Parte da
+diferença vem das perguntas 2 e 3: no piloto, elas variavam entre os
+agentes sem relação com a personalidade e funcionavam como ruído, e sem
+elas o $R^2$ do piloto sobe de 0,169 para 0,221, enquanto o do
+Experimento A fica praticamente igual, 0,464. O restante da diferença
+está nas perguntas 4 a 8 e coincide com a troca das letras pelo texto das
+alternativas. Os dados não permitem separar o efeito do formato do de
+outras diferenças entre as duas rodadas, mas mostram que a comparação do
+$R^2$ entre o piloto e o Experimento A não mede o efeito do questionário
+de autorrelato.
 
-Os resultados da regressão estão na Tabela \ref{tab:ols} e na Figura
-\ref{fig:ols}. Modelo geral: $R^2=0{,}459$; $F(5, 294)=49{,}85$; $p<0{,}001$.
+No Experimento A, portanto, a personalidade induzida se refletiu no
+autorrelato dos cinco traços e quatro traços se associaram ao escore do
+IPA, com Abertura à Experiência e Extroversão à frente, como no piloto.
+Restava saber se esses quatro efeitos dependiam de induzir os cinco
+traços ao mesmo tempo, pergunta tratada pelo Experimento B.
 
-\begin{table}[htb]
-    \caption{Experimento A: regressão OLS, variável dependente: escore IPA (Q2--Q8)}
-    \label{tab:ols}
-    \centering
-    \begin{tabular}{lcc}
-        \toprule
-        Traço & Coeficiente & p-valor \\
-        \midrule
-        Abertura à Experiência & 1,716 & $<$ 0,001 \\
-        Extroversão            & 1,189 & $<$ 0,001 \\
-        Consciência            & 0,750 & $<$ 0,001 \\
-        Neuroticismo           & 0,407 & 0,006 \\
-        Amabilidade             & 0,094 & 0,511 \\
-        \bottomrule
-    \end{tabular}
-    \legend{Fonte: dados da pesquisa.}
-\end{table}
-
-\begin{figure}[htb]
-    \caption{Experimento A: coeficientes da regressão OLS por traço}
-    \label{fig:ols}
-    \centering
-    \includegraphics[width=0.8\textwidth]{../resultados/figuras/fig3_ols.png}
-    \legend{Fonte: dados da pesquisa.}
-\end{figure}
-
-Controlando o efeito dos outros quatro traços, cada passo de nível (de
-Baixo para Médio ou de Médio para Alto) em Abertura à Experiência
-corresponde, em média, a um acréscimo de 1,716 ponto no escore IPA, o
-maior coeficiente entre os cinco traços. Extroversão, Consciência e
-Neuroticismo têm coeficientes positivos e estatisticamente significativos
-(1,189, 0,750 e 0,407 ponto por passo de nível, respectivamente),
-enquanto Amabilidade não apresenta efeito distinguível de zero
-(coeficiente de 0,094; $p=0{,}511$). O modelo como um todo explica 45,9\% da variância do
-escore IPA, quase o triplo do $R^2$ obtido no estudo piloto com BFI-10
-(16,9\%, Tabela \ref{tab:ols-piloto}). Quatro dos cinco traços atingem
-significância estatística nesta análise, contra dois no estudo piloto; a
-seção seguinte (Experimento B) verifica até que ponto esses quatro
-efeitos dependem do desenho de indução simultânea.
-
-\section{Experimento B: traço dominante}
+\section{Experimento B: um traço induzido por vez}
 \label{sec:resultados-exp-b}
 
-O Experimento B foi conduzido para verificar se induzir os cinco traços
-do Big Five ao mesmo tempo no mesmo agente, como no Experimento A, dilui
-ou confunde o sinal de cada traço individual, em comparação com a
-indução de apenas um traço por vez. Para testar isso de forma
-controlada, o Experimento B usa o mesmo modelo e instrumento do
-Experimento A, mudando apenas o desenho de indução: cada agente tem
-apenas um dos cinco traços sorteado para variar (o ``traço dominante''),
-com os outros quatro fixos em ``Médio'' (a seção \ref{sec:exp-a-b}
-descreve o raciocínio metodológico completo; a interpretação dos números
-a seguir está no Capítulo \ref{cap:discussao}, seção
-\ref{sec:discussao-exp-b}). A Tabela \ref{tab:manipulacao-exp-b} reporta
-a checagem de manipulação, calculada apenas entre os agentes em que
-aquele traço era o dominante (por isso o N varia por linha, de 49 a 69),
-lado a lado com o valor correspondente do Experimento A.
+O Experimento B usa o mesmo modelo, o mesmo questionário e o mesmo IPA do
+Experimento A, mas induz um único traço por agente, com os outros quatro
+fixos em Médio (seção \ref{sec:exp-a-b}). Cada traço foi o sorteado para
+variar em 49 a 69 dos 300 agentes, e as correlações do Experimento B
+foram calculadas apenas nesses agentes. A Tabela \ref{tab:exp-b} compara
+os dois experimentos.
 
-\begin{table}[htb]
-    \caption{Checagem de manipulação: Experimento A (todos os traços variando) vs. Experimento B (só o traço dominante variando)}
+\begin{table}[!htb]
+    \caption{Correlação de Spearman do nível induzido de cada traço com o autorrelato no BFI-44 (checagem de manipulação) e com o escore do IPA, no Experimento A (cinco traços variando) e no Experimento B (um traço variando por agente)}
+    \label{tab:exp-b}
     \label{tab:manipulacao-exp-b}
-    \centering
-    \begin{tabular}{lcccc}
-        \toprule
-        Traço & $\rho$ Exp. A & $\rho$ Exp. B & N (Exp. B) & p-valor (Exp. B) \\
-        \midrule
-        Extroversão              & 0,929 & 0,930 & 57 & $<$ 0,001 \\
-        Abertura à Experiência   & 0,913 & 0,928 & 49 & $<$ 0,001 \\
-        Consciência              & 0,879 & 0,896 & 63 & $<$ 0,001 \\
-        Neuroticismo             & 0,835 & 0,840 & 69 & $<$ 0,001 \\
-        Amabilidade              & 0,813 & 0,837 & 62 & $<$ 0,001 \\
-        \bottomrule
-    \end{tabular}
-    \legend{Fonte: dados da pesquisa. Coluna ``Exp. B'' calculada apenas entre os agentes em que o traço da linha era o traço dominante sorteado.}
-\end{table}
-
-\begin{figure}[htb]
-    \caption{Checagem de manipulação: Experimento A vs. Experimento B, por traço}
-    \label{fig:exp-ab-manipulacao}
-    \centering
-    \includegraphics[width=0.85\textwidth]{../resultados/figuras/fig8_exp_ab_manipulacao.png}
-    \legend{Fonte: dados da pesquisa.}
-\end{figure}
-
-Na Figura \ref{fig:exp-ab-manipulacao}, os valores dos dois experimentos
-são praticamente iguais em todos os traços, entre 0,8 e 0,95.
-
-A Tabela \ref{tab:ipa-exp-b} reporta a correlação entre nível induzido e
-escore do IPA, na mesma estratificação, lado a lado com o Experimento A.
-
-\begin{table}[htb]
-    \caption{Correlação com o escore IPA: Experimento A (todos os traços) vs. Experimento B (traço dominante)}
     \label{tab:ipa-exp-b}
     \centering
-    \begin{tabular}{lcccc}
+    \small
+    \begin{tabular}{lccccccc}
         \toprule
-        Traço & $\rho$ Exp. A & $\rho$ Exp. B & N (Exp. B) & p-valor (Exp. B) \\
+        & & \multicolumn{2}{c}{Manipulação} & \multicolumn{3}{c}{Escore do IPA} \\
+        \cmidrule(lr){3-4}\cmidrule(lr){5-7}
+        Traço & N (Exp. B) & $\rho$ A & $\rho$ B & $\rho$ A & $\rho$ B & p-valor B \\
         \midrule
-        Abertura à Experiência   & 0,530  & 0,792  & 49 & $<$ 0,001 \\
-        Extroversão              & 0,340  & 0,242  & 57 & 0,070 \\
-        Consciência              & 0,206  & 0,153  & 63 & 0,232 \\
-        Neuroticismo             & 0,136  & $-$0,116 & 69 & 0,344 \\
-        Amabilidade              & 0,051  & $-$0,006 & 62 & 0,966 \\
+        Abertura à Experiência & 49 & 0,913 & 0,928 & 0,530 & 0,792    & $<$ 0,001 \\
+        Extroversão            & 57 & 0,929 & 0,930 & 0,340 & 0,242    & 0,070 \\
+        Consciência            & 63 & 0,879 & 0,896 & 0,206 & 0,153    & 0,232 \\
+        Neuroticismo           & 69 & 0,835 & 0,840 & 0,136 & $-$0,116 & 0,344 \\
+        Amabilidade            & 62 & 0,813 & 0,837 & 0,051 & $-$0,006 & 0,966 \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: dados da pesquisa. Coluna ``Exp. B'' calculada apenas entre os agentes em que o traço da linha era o traço dominante sorteado.}
+    \legend{Fonte: elaborado pela autora. Experimento A: N=300 em todas as colunas. Experimento B: apenas os agentes em que o traço da linha foi o sorteado para variar. Todas as correlações de manipulação têm $p<0{,}001$.}
 \end{table}
 
-\begin{figure}[htb]
-    \caption{Correlação com o escore IPA: Experimento A vs. Experimento B, por traço}
-    \label{fig:exp-ab-ipa}
-    \centering
-    \includegraphics[width=0.85\textwidth]{../resultados/figuras/fig9_exp_ab_ipa.png}
-    \legend{Fonte: dados da pesquisa.}
-\end{figure}
+Na checagem de manipulação, os dois desenhos dão praticamente os mesmos
+valores, com diferença de no máximo 0,024 em cada traço. Induzir os cinco
+traços juntos, portanto, não enfraqueceu a expressão de cada um. Na
+associação com o escore do IPA, Abertura à Experiência continua
+significativa e com correlação maior no Experimento B, 0,792 contra
+0,530. Os outros quatro traços não atingem significância no Experimento
+B, e Neuroticismo e Amabilidade passam a ter correlação negativa,
+próxima de zero.
 
-Ao contrário da Figura \ref{fig:exp-ab-manipulacao}, na Figura
-\ref{fig:exp-ab-ipa} os valores dos dois experimentos não são
-parecidos em todos os traços: em Abertura à Experiência, a correlação é
-maior no Experimento B; nos outros quatro traços, é menor no Experimento
-B, e em Neuroticismo e Amabilidade passa a ser negativa.
-
-A checagem de manipulação (Tabela \ref{tab:manipulacao-exp-b}) é
-comparável entre os dois desenhos em todos os cinco traços, sem indício
-de que a indução simultânea enfraqueça a manipulação. Já a correlação
-com o escore IPA (Tabela \ref{tab:ipa-exp-b}) mostra um padrão diferente
-por traço: Abertura à Experiência permanece significativa e com
-correlação mais alta no Experimento B ($\rho=0{,}792$ contra 0,530); os
-outros quatro traços não atingem significância estatística no
-Experimento B, com Neuroticismo e Amabilidade invertendo o sinal
-(positivo no Experimento A, negativo no B). A interpretação desse
-padrão, incluindo o papel do N bem menor por traço no Experimento B
-(49 a 69, contra 300 no Experimento A), é discutida no Capítulo
-\ref{cap:discussao}.
+O Experimento B indica que a indução simultânea não prejudica a
+manipulação, mas, com 49 a 69 agentes por traço, não tem poder
+estatístico para confirmar ou descartar os efeitos menores do Experimento
+A. Para isso, era preciso repetir o Experimento A com 300 agentes em
+outras condições, o que foi feito na análise de robustez e
+generalização.
 
 \section{Análise de robustez e generalização}
 \label{sec:resultados-robustez}
 
-Esta seção reporta as repetições do Experimento A descritas na seção
-\ref{sec:metodo-robustez}. Em todas as tabelas, o escore IPA é o das
-perguntas 2 a 8 e os coeficientes são os da regressão OLS com os cinco
-níveis induzidos, com a mesma notação de significância usada no restante
-do trabalho (* $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s. para
-$p \geq 0{,}05$). A faixa de manipulação é o menor e o maior $\rho$ entre
-nível induzido e autorrelato (BFI-44) entre os cinco traços.
+Esta seção apresenta as repetições do Experimento A descritas na seção
+\ref{sec:metodo-robustez}, que mudam, uma de cada vez, a temperatura de
+geração, o sorteio de perfis e o modelo de linguagem. Em todas as tabelas,
+o escore do IPA é o das perguntas 2 a 8, os coeficientes são os da
+regressão OLS com os cinco níveis induzidos e a faixa de manipulação é o
+menor e o maior $\rho$ entre nível induzido e autorrelato no BFI-44 entre
+os cinco traços.
 
 \subsection{Sensibilidade à temperatura}
+\label{sec:resultados-temperatura}
 
-As três novas rodadas foram concluídas com 300 agentes cada, com BFI-44 válido em
-todos e IPA válido em 299 (temperaturas 0,0 e 0,3) e 300 (temperatura
-1,0) agentes. A Tabela \ref{tab:robustez-temperatura} compara as quatro
-temperaturas.
+A temperatura controla o quanto a geração do modelo é aleatória: quanto
+mais baixa, mais o modelo tende a escolher sempre a resposta mais
+provável. As três novas rodadas foram concluídas com 300 agentes cada,
+com BFI-44 válido em todos e IPA válido em 299 agentes nas temperaturas
+0,0 e 0,3 e em 300 na temperatura 1,0. A Tabela
+\ref{tab:robustez-temperatura} compara as quatro temperaturas.
 
-\begin{table}[htb]
-    \caption{Experimento A em quatro temperaturas (\texttt{llama3.1:8b}, N=300, mesmos perfis)}
+\begin{table}[!htb]
+    \caption{Experimento A repetido em quatro temperaturas de geração, com os mesmos 300 perfis de personalidade: distribuição e escore do IPA, manipulação, ajuste e coeficientes da regressão OLS e concordância agente a agente com a temperatura 0,7 (\texttt{llama3.1:8b})}
     \label{tab:robustez-temperatura}
+    \label{tab:robustez-temperatura-pareada}
     \centering
     \footnotesize
     \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}cccc}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}cccc}
         \toprule
         Indicador & 0,0 & 0,3 & 0,7 (Exp. A) & 1,0 \\
         \midrule
-        Perfis IPA: Conservador / Moderado / Arrojado (\%) & 2,0 / 86,6 / 11,4 & 3,7 / 84,9 / 11,4 & 3,7 / 82,3 / 14,0 & 4,0 / 81,0 / 15,0 \\
+        Perfis IPA: C / M / A (\%) & 2,0 / 86,6 / 11,4 & 3,7 / 84,9 / 11,4 & 3,7 / 82,3 / 14,0 & 4,0 / 81,0 / 15,0 \\
         Escore IPA: média (desvio padrão) & 17,05 (2,41) & 17,09 (2,47) & 17,58 (2,72) & 17,67 (2,77) \\
         Manipulação: faixa de $\rho$ & 0,873 a 0,946 & 0,859 a 0,938 & 0,813 a 0,929 & 0,809 a 0,920 \\
         $R^2$ da regressão OLS & 0,707 & 0,643 & 0,459 & 0,449 \\
@@ -547,60 +370,53 @@ temperaturas.
         Coef. Consciência & 0,429*** & 0,486*** & 0,750*** & 0,301* \\
         Coef. Neuroticismo & 0,419*** & 0,278* & 0,407** & 0,744*** \\
         Coef. Amabilidade & 0,359*** & 0,344** & 0,094 n.s. & 0,246 n.s. \\
+        \midrule
+        Agentes pareados com o Exp. A & 299 & 299 & -- & 300 \\
+        $\rho$ do escore IPA com o Exp. A & 0,620*** & 0,583*** & -- & 0,526*** \\
+        Mesmo perfil IPA do Exp. A (\%) & 82,9 & 82,9 & -- & 77,3 \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: dados da pesquisa. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
+    \legend{Fonte: elaborado pela autora. C: Conservador; M: Moderado; A: Arrojado. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
 \end{table}
 
-Abertura à Experiência teve o maior coeficiente nas quatro temperaturas
-(de 1,686 a 1,932), sempre com $p<0{,}001$, e Extroversão o segundo maior
-(de 1,189 a 1,595), também sempre com $p<0{,}001$. Abaixo de 0,7, a
-manipulação fica mais fiel e o $R^2$ sobe (0,643 em 0,3 e 0,707 em 0,0), enquanto em 1,0 o resultado fica
-próximo do obtido em 0,7 ($R^2=0{,}449$). Os três traços de efeito menor
-oscilam entre temperaturas: o coeficiente de Consciência vai de 0,301
-(1,0) a 0,750 (0,7), o de Neuroticismo vai de 0,278 (0,3) a 0,744 (1,0),
-e Amabilidade só é significativa em 0,0 e 0,3.
+Abertura à Experiência teve o maior coeficiente nas quatro temperaturas,
+de 1,686 a 1,932, e Extroversão o segundo maior, de 1,189 a 1,595, ambos
+sempre com $p<0{,}001$. Abaixo de 0,7, a manipulação fica mais fiel e o
+$R^2$ sobe, para 0,643 em 0,3 e 0,707 em 0,0. Com menos aleatoriedade na
+geração, as respostas variam menos por acaso, e uma parte maior da
+variação que resta entre os agentes vem da personalidade induzida. Em 1,0,
+o resultado fica próximo do obtido em 0,7. Os três traços de efeito menor
+oscilam entre temperaturas: o coeficiente de Consciência vai de 0,301 a
+0,750, o de Neuroticismo vai de 0,278 a 0,744, e Amabilidade só é
+significativa em 0,0 e 0,3.
 
 A temperatura 0,0 não tornou a geração totalmente determinística. Como a
 pergunta 1 do IPA não entra no \textit{prompt}, agentes com a mesma
 combinação de níveis recebem \textit{prompts} idênticos. Entre as 87
-combinações de níveis que aparecem em mais de um agente, o escore IPA foi
+combinações que aparecem em mais de um agente, o escore do IPA foi
 idêntico em todos os agentes da combinação em 87,4\% delas com
-temperatura 0,0, contra 6,9\% com temperatura 0,7.
+temperatura 0,0, contra 6,9\% com temperatura 0,7. Comparando cada agente
+consigo mesmo, o perfil de investidor coincidiu com o do Experimento A
+em 77,3\% a 82,9\% dos casos, com a menor concordância na temperatura
+1,0. A repetição do exemplo do \textit{prompt} nas perguntas 2 e 3
+aumentou com a redução da temperatura: em 0,0, 86,0\% dos agentes
+escolheram as duas alternativas do exemplo.
 
-Como os perfis são os mesmos do Experimento A, cada agente pode ser
-comparado consigo mesmo entre temperaturas (Tabela
-\ref{tab:robustez-temperatura-pareada}). O mesmo agente recebeu o mesmo
-perfil de investidor em 77,3\% a 82,9\% dos casos, com a menor
-concordância na temperatura 1,0.
-
-\begin{table}[htb]
-    \caption{Comparação agente a agente com o Experimento A (temperatura 0,7)}
-    \label{tab:robustez-temperatura-pareada}
-    \centering
-    \begin{tabular}{lccc}
-        \toprule
-        Temperatura & Pares & $\rho$ do escore IPA & Mesmo perfil IPA (\%) \\
-        \midrule
-        0,0 & 299 & 0,620*** & 82,9 \\
-        0,3 & 299 & 0,583*** & 82,9 \\
-        1,0 & 300 & 0,526*** & 77,3 \\
-        \bottomrule
-    \end{tabular}
-    \legend{Fonte: dados da pesquisa. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
-\end{table}
+A temperatura, portanto, muda o quanto as respostas variam por acaso e,
+com isso, o $R^2$, mas não muda a direção nem a significância de Abertura
+à Experiência e Extroversão.
 
 \subsection{Novo sorteio de perfis}
 
-O novo sorteio (semente 456) também ficou equilibrado: cada nível de cada
-traço recebeu entre 88 e 117 dos 300 agentes, sem desvio significativo da
-distribuição uniforme ($\chi^2$, p $\geq$ 0,101), e os níveis sorteados
-ficaram independentes entre os traços ($|\rho| \leq$ 0,087). O BFI-44 foi
-válido nos 300 agentes e o IPA em 298. A Tabela \ref{tab:robustez-seed}
-compara os dois sorteios.
+O novo sorteio, com a semente 456, também ficou equilibrado: cada nível
+de cada traço recebeu entre 88 e 117 dos 300 agentes, sem desvio
+significativo da distribuição uniforme ($\chi^2$, p $\geq$ 0,101), e os
+níveis sorteados ficaram independentes entre os traços ($|\rho| \leq$
+0,087). O BFI-44 foi válido nos 300 agentes e o IPA em 298. A Tabela
+\ref{tab:robustez-seed} compara os dois sorteios.
 
-\begin{table}[htb]
-    \caption{Experimento A com dois sorteios de perfis (\texttt{llama3.1:8b}, temperatura 0,7)}
+\begin{table}[!htb]
+    \caption{Experimento A com dois sorteios de perfis de personalidade (sementes 123 e 456): distribuição e escore do IPA, manipulação e regressão OLS (\texttt{llama3.1:8b}, temperatura 0,7, N=300)}
     \label{tab:robustez-seed}
     \centering
     \begin{tabular}{lcc}
@@ -619,28 +435,30 @@ compara os dois sorteios.
         Coef. Amabilidade & 0,094 n.s. & 0,169 n.s. \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: dados da pesquisa. C = Conservador; M = Moderado; A = Arrojado. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
+    \legend{Fonte: elaborado pela autora. C: Conservador; M: Moderado; A: Arrojado. ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
 \end{table}
 
 Abertura à Experiência e Extroversão se repetem no novo sorteio, com
-coeficientes de tamanho semelhante ou maior (2,106 e 1,293). Consciência
-e Neuroticismo, significativos no Experimento A, ficam próximos de zero e
-sem significância com outro sorteio de perfis, e Amabilidade continua sem
-efeito.
+coeficientes semelhantes ou maiores, 2,106 e 1,293. Consciência e
+Neuroticismo, significativos no Experimento A, ficam próximos de zero e
+sem significância, e Amabilidade continua sem efeito. Os efeitos de
+Consciência e Neuroticismo, portanto, dependem dos perfis sorteados, ao
+contrário dos de Abertura à Experiência e Extroversão.
 
 \subsection{Outros modelos de linguagem}
 
-As rodadas com os três modelos abertos foram concluídas com 300 agentes cada, com
-os mesmos perfis do Experimento A. A taxa de respostas válidas variou
-entre os modelos: o \texttt{gemma3:12b} teve BFI-44 e IPA válidos nos 300
+As rodadas com os três modelos abertos foram concluídas com 300 agentes
+cada, com os mesmos perfis do Experimento A. A proporção de respostas
+válidas variou: o \texttt{gemma3:12b} teve BFI-44 e IPA válidos nos 300
 agentes; o \texttt{mistral:7b}, BFI-44 válido em 294 e IPA em 300; e o
 \texttt{qwen2.5:7b}, BFI-44 válido em 286 e IPA em 257, de modo que a
 análise desse modelo usa os 245 agentes com os dois questionários
 válidos. A Tabela \ref{tab:robustez-modelos} reporta os resultados.
 
-\begin{table}[htb]
-    \caption{Experimento A em quatro modelos abertos (temperatura 0,7, mesmos perfis)}
+\begin{table}[!htb]
+    \caption{Experimento A repetido em quatro modelos abertos, com os mesmos perfis de personalidade: distribuição e escore do IPA, manipulação, regressão OLS e concordância agente a agente com o \texttt{llama3.1:8b} (temperatura 0,7)}
     \label{tab:robustez-modelos}
+    \label{tab:robustez-modelos-pareada}
     \centering
     \footnotesize
     \setlength{\tabcolsep}{4pt}
@@ -659,66 +477,54 @@ válidos. A Tabela \ref{tab:robustez-modelos} reporta os resultados.
         Coef. Consciência & 0,750*** & $-$0,426** & 0,034 n.s. & 0,534** \\
         Coef. Neuroticismo & 0,407** & 0,322* & 0,285*** & $-$0,125 n.s. \\
         Coef. Amabilidade & 0,094 n.s. & $-$0,317* & $-$0,287*** & $-$0,193 n.s. \\
+        \midrule
+        Agentes pareados com o \texttt{llama3.1:8b} & -- & 257 & 300 & 300 \\
+        $\rho$ do escore IPA com o \texttt{llama3.1:8b} & -- & 0,559*** & 0,348*** & 0,560*** \\
+        Mesmo perfil IPA do \texttt{llama3.1:8b} (\%) & -- & 54,5 & 20,3 & 62,0 \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: dados da pesquisa. C = Conservador; M = Moderado; A = Arrojado. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
+    \legend{Fonte: elaborado pela autora. C: Conservador; M: Moderado; A: Arrojado. Agentes pareados: agentes com IPA válido nas duas rodadas. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
 \end{table}
 
 A indução de personalidade funcionou nos quatro modelos: nos três
-modelos adicionais, o menor $\rho$ de manipulação entre os cinco traços
-(0,846 a 0,943) ficou acima do menor $\rho$ do \texttt{llama3.1:8b}
-(0,813). Abertura à
-Experiência e Extroversão elevam o escore IPA nos quatro, sempre com
-$p<0{,}001$, embora o tamanho do efeito varie bastante: no
-\texttt{qwen2.5:7b}, o coeficiente de Abertura é cerca de 2,7 vezes o do
-\texttt{llama3.1:8b} (4,643 contra 1,716), e no \texttt{mistral:7b} é bem
-menor (0,632). Os outros três traços não se repetem: Consciência é
-positiva no \texttt{llama3.1:8b} e no \texttt{gemma3:12b}, negativa no
-\texttt{qwen2.5:7b} e nula no \texttt{mistral:7b}; Neuroticismo é
-positivo em três modelos e nulo no \texttt{gemma3:12b}; e Amabilidade,
-nula no \texttt{llama3.1:8b}, é negativa e significativa no
-\texttt{qwen2.5:7b} e no \texttt{mistral:7b}.
+adicionais, o menor $\rho$ de manipulação, de 0,846 a 0,943, ficou acima
+do menor $\rho$ do \texttt{llama3.1:8b}, 0,813. Abertura à Experiência e
+Extroversão elevam o escore do IPA nos quatro modelos, sempre com
+$p<0{,}001$, mas o tamanho do efeito varia bastante: no
+\texttt{qwen2.5:7b}, o coeficiente de Abertura à Experiência é cerca de 2,7 vezes o do
+\texttt{llama3.1:8b}, e no \texttt{mistral:7b} é bem menor. Os outros três
+traços não se repetem: Consciência é positiva no \texttt{llama3.1:8b} e no
+\texttt{gemma3:12b}, negativa no \texttt{qwen2.5:7b} e nula no
+\texttt{mistral:7b}; Neuroticismo é positivo em três modelos e nulo no
+\texttt{gemma3:12b}; e Amabilidade, nula no \texttt{llama3.1:8b}, é
+negativa e significativa no \texttt{qwen2.5:7b} e no \texttt{mistral:7b}.
 
-A distribuição dos perfis de investidor, por sua vez, depende fortemente do modelo.
+O perfil de investidor, por sua vez, muda muito de um modelo para outro.
 O \texttt{mistral:7b} classificou 91,5\% dos agentes como Arrojado, com
-escore pouco variável (desvio padrão de 1,11), enquanto o
-\texttt{llama3.1:8b} classificou 82,3\% como Moderado e o
-\texttt{gemma3:12b} teve a maior proporção de Conservadores (24,0\%). A
-comparação agente a agente com o \texttt{llama3.1:8b} (Tabela
-\ref{tab:robustez-modelos-pareada}) mostra que, com o mesmo perfil de
-personalidade, o perfil de investidor coincide em 20,3\% a 62,0\% dos
-agentes, conforme o modelo.
+escore pouco variável, enquanto o \texttt{llama3.1:8b} classificou 82,3\%
+como Moderado e o \texttt{gemma3:12b} teve a maior proporção de
+Conservadores, 24,0\%. Com o mesmo perfil de personalidade, o perfil de
+investidor coincide com o do \texttt{llama3.1:8b} em 20,3\% a 62,0\% dos
+agentes, conforme o modelo. A repetição do exemplo do \textit{prompt}
+também varia: todos os agentes analisados do \texttt{qwen2.5:7b}
+escolheram as duas alternativas do exemplo; no \texttt{mistral:7b}, 99,7\%
+escolheram a da pergunta 3, mas nenhum a da pergunta 2; e no
+\texttt{gemma3:12b}, 43,7\% escolheram as duas.
 
-\begin{table}[htb]
-    \caption{Comparação agente a agente com o \texttt{llama3.1:8b} (Experimento A)}
-    \label{tab:robustez-modelos-pareada}
-    \centering
-    \begin{tabular}{lccc}
-        \toprule
-        Modelo & Pares & $\rho$ do escore IPA & Mesmo perfil IPA (\%) \\
-        \midrule
-        \texttt{qwen2.5:7b}  & 257 & 0,559*** & 54,5 \\
-        \texttt{mistral:7b}  & 300 & 0,348*** & 20,3 \\
-        \texttt{gemma3:12b}  & 300 & 0,560*** & 62,0 \\
-        \bottomrule
-    \end{tabular}
-    \legend{Fonte: dados da pesquisa. Pares: agentes com IPA válido nas duas rodadas. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
-\end{table}
+Os dois modelos Nemotron, rodados como teste exploratório com 30 agentes
+(Tabela \ref{tab:robustez-nemotron}), tiveram BFI-44 e IPA válidos nos 30.
+Eles seguiram a indução com fidelidade ainda maior, com manipulação de
+0,918 a 0,990, e responderam ao IPA de forma muito mais extrema que o
+\texttt{llama3.1:8b}: o desvio padrão do escore é quase o triplo, e os
+agentes se dividem entre Conservador e Arrojado, em vez de se
+concentrarem em Moderado. Abertura à Experiência e Extroversão também
+elevam o escore do IPA nos dois, com Abertura à Experiência como o maior efeito
+positivo. No Nemotron 3 Ultra, Amabilidade tem efeito negativo
+($-$3,356), o que não ocorre no \texttt{llama3.1:8b}. Com 30 agentes,
+esses resultados indicam apenas a direção dos efeitos, não o seu tamanho.
 
-Os dois modelos Nemotron, rodados como teste exploratório com N=30
-(Tabela \ref{tab:robustez-nemotron}), tiveram BFI-44 e IPA válidos nos 30
-agentes. Eles seguiram a indução com fidelidade ainda maior (faixa de
-manipulação de 0,918 a 0,990) e responderam ao IPA de forma muito mais
-extrema que o \texttt{llama3.1:8b}: o desvio padrão do escore IPA é quase
-o triplo, e os agentes se distribuem entre Conservador e Arrojado em vez
-de se concentrarem em Moderado. Abertura à Experiência e Extroversão
-também elevam o escore IPA nos dois modelos, com Abertura como o maior
-efeito positivo. No Nemotron 3 Ultra, Amabilidade aparece com efeito
-negativo ($-$3,356), o que não ocorre no \texttt{llama3.1:8b}. Com N=30,
-esses resultados indicam apenas a direção dos efeitos, não seu tamanho.
-
-\begin{table}[htb]
-    \caption{Teste exploratório com os modelos Nemotron (N=30, mesmos perfis dos 30 primeiros agentes do Experimento A)}
+\begin{table}[!htb]
+    \caption{Teste exploratório com dois modelos Nemotron, com os mesmos perfis dos 30 primeiros agentes do Experimento A: distribuição e escore do IPA, manipulação e regressão OLS, comparados ao \texttt{llama3.1:8b} nos mesmos 30 agentes (temperatura 0,7)}
     \label{tab:robustez-nemotron}
     \centering
     \footnotesize
@@ -739,17 +545,28 @@ esses resultados indicam apenas a direção dos efeitos, não seu tamanho.
         Mesmo perfil IPA do \texttt{llama3.1:8b} (\%) & -- & 30,0 & 36,7 \\
         \bottomrule
     \end{tabular}
-    \legend{Fonte: dados da pesquisa. C = Conservador; M = Moderado; A = Arrojado. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
+    \legend{Fonte: elaborado pela autora. C: Conservador; M: Moderado; A: Arrojado. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
 \end{table}
 
-\subsection{Síntese}
+Entre modelos, portanto, a direção dos efeitos de Abertura à Experiência
+e de Extroversão se mantém, mas o tamanho desses efeitos e, sobretudo, o
+perfil de investidor atribuído a uma mesma personalidade dependem do
+modelo usado.
 
-A Tabela \ref{tab:robustez-sintese} resume, traço a traço, o sinal e a
-significância do coeficiente OLS nas oito rodadas com 300 agentes gerados: as quatro
-temperaturas, o novo sorteio e os três modelos abertos adicionais.
+\subsection{Síntese da análise de robustez}
 
-\begin{table}[htb]
-    \caption{Sinal e significância do coeficiente OLS de cada traço nas oito rodadas com 300 agentes gerados}
+A Tabela \ref{tab:robustez-sintese} e a Figura
+\ref{fig:robustez-coeficientes} reúnem o sinal e a significância do
+coeficiente de cada traço nas oito rodadas com 300 agentes: as quatro
+temperaturas, o novo sorteio e os três modelos abertos adicionais. Na
+figura, cada linha é uma rodada e cada painel é um traço; um ponto à
+direita da linha vertical indica efeito positivo, e um ponto cheio indica
+efeito significativo. Nos painéis de Abertura à Experiência e de
+Extroversão, os oito pontos estão cheios e à direita do zero. Nos outros
+três painéis, há pontos vazios, pontos à esquerda do zero ou ambos.
+
+\begin{table}[!htb]
+    \caption{Sinal e significância do coeficiente OLS de cada traço sobre o escore do IPA nas oito rodadas com 300 agentes da análise de robustez e generalização}
     \label{tab:robustez-sintese}
     \centering
     \resizebox{\textwidth}{!}{%
@@ -767,21 +584,23 @@ temperaturas, o novo sorteio e os três modelos abertos adicionais.
         \bottomrule
     \end{tabular}%
     }
-    \legend{Fonte: dados da pesquisa (Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}). A coluna 0,7 corresponde ao Experimento A. Os sinais $+$ e $-$ indicam se o coeficiente OLS é positivo ou negativo; * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
+    \legend{Fonte: elaborado pela autora, a partir das Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}. A coluna 0,7 corresponde ao Experimento A. $+$ e $-$: sinal do coeficiente; * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
 \end{table}
 
-\begin{figure}[htb]
-    \caption{Coeficientes OLS de cada traço nas oito rodadas com 300 agentes gerados}
+\begin{figure}[!htb]
+    \caption{Coeficiente OLS de cada traço sobre o escore do IPA (eixo horizontal) em cada uma das oito rodadas com 300 agentes (eixo vertical); pontos cheios indicam $p<0{,}05$}
     \label{fig:robustez-coeficientes}
     \centering
     \includegraphics[width=\textwidth]{../resultados/figuras/fig11_robustez_coeficientes.png}
-    \legend{Fonte: dados da pesquisa (Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}). As cinco primeiras linhas usam o \texttt{llama3.1:8b}; a linha tracejada separa as rodadas com outros modelos. Círculos preenchidos: $p<0{,}05$.}
+    \legend{Fonte: elaborado pela autora, a partir das Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}. As cinco primeiras linhas usam o \texttt{llama3.1:8b}; abaixo da linha tracejada estão os outros modelos. O coeficiente é a variação média do escore do IPA, em pontos, a cada passo de nível do traço.}
 \end{figure}
 
-Abertura à Experiência e Extroversão são positivas e significativas com
-$p<0{,}001$ nas oito rodadas (Figura \ref{fig:robustez-coeficientes}). Consciência e Neuroticismo são significativos
-na maior parte das rodadas, mas perdem a significância com o novo sorteio
-e em parte dos modelos, e Consciência chega a inverter o sinal no
-\texttt{qwen2.5:7b}. Amabilidade, sem efeito no Experimento A, aparece
-com sinais opostos em diferentes rodadas. A interpretação desse padrão é
-feita no Capítulo \ref{cap:discussao}.
+Abertura à Experiência e Extroversão foram positivas e significativas,
+com $p<0{,}001$, nas oito rodadas. Consciência e Neuroticismo foram
+significativos na maior parte das rodadas, mas perderam a significância
+com o novo sorteio e em parte dos modelos, e Consciência chegou a
+inverter o sinal no \texttt{qwen2.5:7b}. Amabilidade, sem efeito no
+Experimento A, apareceu com sinais opostos em rodadas diferentes. A
+análise de robustez separa, assim, dois efeitos estáveis, Abertura à
+Experiência e Extroversão, de três instáveis ou ausentes. O Capítulo
+\ref{cap:discussao} interpreta esse padrão.

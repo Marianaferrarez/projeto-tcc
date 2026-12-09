@@ -1,0 +1,171 @@
+{
+  "copia_exemplo_ipa": {
+    "resultados/modelos/nemotron35_super.csv": {
+      "n": 30,
+      "q2_b_pct": 30.0,
+      "q3_b_pct": 16.7,
+      "ambas_pct": 13.3
+    },
+    "resultados/modelos/nemotron3_ultra.csv": {
+      "n": 30,
+      "q2_b_pct": 40.0,
+      "q3_b_pct": 36.7,
+      "ambas_pct": 20.0
+    },
+    "resultados/modelos_locais/exp_a_gemma3_12b.csv": {
+      "n": 300,
+      "q2_b_pct": 69.7,
+      "q3_b_pct": 61.0,
+      "ambas_pct": 43.7
+    },
+    "resultados/modelos_locais/exp_a_mistral_7b.csv": {
+      "n": 300,
+      "q2_b_pct": 0.0,
+      "q3_b_pct": 99.7,
+      "ambas_pct": 0.0
+    },
+    "resultados/modelos_locais/exp_a_qwen25_7b.csv": {
+      "n": 257,
+      "q2_b_pct": 100.0,
+      "q3_b_pct": 100.0,
+      "ambas_pct": 100.0
+    },
+    "resultados/piloto/dataset_llama31_8b.csv": {
+      "n": 300,
+      "q2_b_pct": 28.0,
+      "q3_b_pct": 43.7,
+      "ambas_pct": 3.3
+    },
+    "resultados/piloto/piloto.csv": {
+      "n": 316,
+      "q2_b_pct": 0.3,
+      "q3_b_pct": 7.3,
+      "ambas_pct": 0.0
+    },
+    "resultados/piloto/piloto_3b.csv": {
+      "n": 299,
+      "q2_b_pct": 75.3,
+      "q3_b_pct": 22.4,
+      "ambas_pct": 0.0
+    },
+    "resultados/piloto/piloto_gemma3_4b.csv": {
+      "n": 30,
+      "q2_b_pct": 50.0,
+      "q3_b_pct": 6.7,
+      "ambas_pct": 0.0
+    },
+    "resultados/principal/exp_a_bfi44_multitraco_8b.csv": {
+      "n": 300,
+      "q2_b_pct": 71.7,
+      "q3_b_pct": 86.0,
+      "ambas_pct": 67.0
+    },
+    "resultados/principal/exp_b_bfi44_dominante_8b.csv": {
+      "n": 300,
+      "q2_b_pct": 83.0,
+      "q3_b_pct": 90.0,
+      "ambas_pct": 77.7
+    },
+    "resultados/robustez/exp_a_seed456_bfi44_8b.csv": {
+      "n": 298,
+      "q2_b_pct": 65.8,
+      "q3_b_pct": 85.2,
+      "ambas_pct": 60.7
+    },
+    "resultados/temperatura/exp_a_t00_bfi44_8b.csv": {
+      "n": 299,
+      "q2_b_pct": 86.0,
+      "q3_b_pct": 100.0,
+      "ambas_pct": 86.0
+    },
+    "resultados/temperatura/exp_a_t03_bfi44_8b.csv": {
+      "n": 299,
+      "q2_b_pct": 78.6,
+      "q3_b_pct": 98.0,
+      "ambas_pct": 78.6
+    },
+    "resultados/temperatura/exp_a_t10_bfi44_8b.csv": {
+      "n": 300,
+      "q2_b_pct": 61.7,
+      "q3_b_pct": 73.0,
+      "ambas_pct": 51.0
+    }
+  },
+  "r2_q2q8_vs_q4q8": {
+    "piloto": {
+      "n": 300,
+      "r2_q2q8": 0.169,
+      "r2_q4q8": 0.221,
+      "r2_q2q3": 0.022,
+      "dp_q2q3": 1.54
+    },
+    "experimento_a": {
+      "n": 300,
+      "r2_q2q8": 0.459,
+      "r2_q4q8": 0.464,
+      "r2_q2q3": 0.084,
+      "dp_q2q3": 0.6
+    }
+  },
+  "manipulacao_sem_itens_sobrepostos": {
+    "Extroversão": {
+      "n": 300,
+      "itens_total": 8,
+      "itens_excluidos": [
+        6,
+        36
+      ],
+      "rho_todos_os_itens": 0.929,
+      "rho_sem_itens_sobrepostos": 0.92,
+      "p_sem_itens_sobrepostos": 2.4461680329039485e-123
+    },
+    "Afabilidade": {
+      "n": 300,
+      "itens_total": 9,
+      "itens_excluidos": [
+        2,
+        22
+      ],
+      "rho_todos_os_itens": 0.813,
+      "rho_sem_itens_sobrepostos": 0.783,
+      "p_sem_itens_sobrepostos": 2.051834822498815e-63
+    },
+    "Consciência": {
+      "n": 300,
+      "itens_total": 9,
+      "itens_excluidos": [
+        18,
+        23,
+        28
+      ],
+      "rho_todos_os_itens": 0.879,
+      "rho_sem_itens_sobrepostos": 0.857,
+      "p_sem_itens_sobrepostos": 6.622451363798981e-88
+    },
+    "Neuroticismo": {
+      "n": 300,
+      "itens_total": 8,
+      "itens_excluidos": [
+        9,
+        24,
+        39
+      ],
+      "rho_todos_os_itens": 0.835,
+      "rho_sem_itens_sobrepostos": 0.679,
+      "p_sem_itens_sobrepostos": 6.825719977314445e-42
+    },
+    "Abertura à Experiência": {
+      "n": 300,
+      "itens_total": 10,
+      "itens_excluidos": [
+        5,
+        20,
+        30,
+        41
+      ],
+      "rho_todos_os_itens": 0.913,
+      "rho_sem_itens_sobrepostos": 0.89,
+      "p_sem_itens_sobrepostos": 1.9640498500359371e-103
+    }
+  }
+}

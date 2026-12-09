@@ -9,242 +9,246 @@ tomam decisões de forma racional, buscando maximizar sua utilidade
 esperada a partir das informações disponíveis. As finanças comportamentais
 questionam esse pressuposto ao mostrar que fatores psicológicos, como
 vieses na tomada de decisão sob risco e diferenças individuais de
-personalidade, influenciam as decisões financeiras, afastando-as do
+personalidade, influenciam as decisões financeiras e as afastam do
 ideal puramente racional \cite{debortoli2019,jiangpengyan2024}. Dentro dessa perspectiva,
 um instrumento amplamente utilizado pelo mercado financeiro para orientar
-recomendações de investimento é o \textbf{perfil de investidor}: uma
+recomendações de investimento é o perfil de investidor: uma
 avaliação do quanto um indivíduo está disposto a tolerar risco e é capaz
 de fazê-lo, tipicamente classificada em categorias como conservador,
-moderado e arrojado. No Brasil, a verificação desse perfil
-(\textit{suitability}) é inclusive uma exigência regulatória para
+moderado e arrojado. No Brasil, a verificação desse perfil, chamada de
+\textit{suitability}, é uma exigência regulatória para
 instituições que prestam serviços de investimento \cite{cvm30_2021}.
 
-Ainda que o perfil de investidor seja operacionalizado, em geral, por meio
-de questionários padronizados sobre horizonte de tempo, patrimônio e
-tolerância declarada ao risco, uma linha de pesquisa em finanças
-comportamentais busca relacionar esse perfil a características de
-personalidade mais estáveis do indivíduo, em particular ao modelo
-\textbf{Big Five} de personalidade. \citeonline{jiangpengyan2024}, em uma
-pesquisa com 3.325 investidores reais, encontraram evidências de que
-traços de personalidade se relacionam com crenças sobre o mercado,
-aversão ao risco e alocação de carteira, com destaque para Neuroticismo
-(via crenças mais pessimistas) e Abertura à Experiência (via menor
-aversão ao risco), e que o poder explicativo desses traços sobre as
-crenças do investidor é comparável ao de variáveis demográficas
-tradicionais. \citeonline{debortoli2019}, em um estudo com
-124 estudantes universitários, verificaram que, entre os cinco traços,
-apenas Abertura à Experiência se associou ao perfil de risco observado em
-uma simulação de investimento. Esses dois estudos servem de base teórica
-e metodológica para o presente trabalho e são discutidos em detalhe no
+O perfil de investidor costuma ser medido por questionários padronizados
+sobre horizonte de tempo, patrimônio e tolerância declarada ao risco.
+Uma linha de pesquisa em finanças comportamentais busca relacionar esse
+perfil a características mais estáveis do indivíduo, em particular aos
+traços do modelo Big Five de personalidade. Esse modelo descreve as
+diferenças de personalidade entre as pessoas em cinco dimensões amplas,
+Extroversão, Amabilidade, Consciência, Neuroticismo e Abertura à
+Experiência, e é a taxonomia de traços em torno da qual a psicologia da
+personalidade tem se aproximado de um consenso \cite{johnsrivastava1999}. Em uma pesquisa com 3.325
+investidores reais, \citeonline{jiangpengyan2024} encontraram evidências
+de que esses traços se relacionam com crenças sobre o mercado, aversão
+ao risco e alocação de carteira, com destaque para Neuroticismo, associado
+a crenças mais pessimistas, e Abertura à Experiência, associada a menor
+aversão ao risco. Em um estudo com 124 estudantes universitários,
+\citeonline{debortoli2019} verificaram que, entre os cinco traços, apenas
+Abertura à Experiência se associou ao perfil de risco observado em uma
+simulação de investimento. Esses dois estudos servem de base teórica e
+metodológica para o presente trabalho e são discutidos em detalhe no
 Capítulo \ref{cap:referencial}.
 
-Paralelamente, o avanço recente de modelos de linguagem de grande escala
-(\textit{Large Language Models}, doravante LLMs) tem aberto uma nova possibilidade
-metodológica para as ciências comportamentais: usar agentes de
-inteligência artificial (IA) como respondentes simulados em pesquisas que, com
-sujeitos humanos, demandariam tempo e recursos consideráveis. Um LLM pode
-ser instruído, por meio de um \textit{prompt} de sistema, a responder como
-se tivesse determinadas características, como um perfil de
-personalidade específico, o que permite gerar, em escala e a baixo
-custo, um número arbitrariamente grande de ``agentes'' com personalidade
-controlada experimentalmente. Essa abordagem carrega limitações de
-validade externa evidentes (um agente de IA não é um investidor real, e
-seu comportamento reflete os dados e vieses do modelo que o gera), mas
-oferece, em contrapartida, um ambiente de simulação controlado: o nível
-de personalidade solicitado a cada agente é conhecido por construção,
-ainda que sua efetiva incorporação pelo agente precise ser verificada.
+Paralelamente, o avanço recente dos modelos de linguagem de grande escala
+(LLMs, do inglês \textit{Large Language Models}) abriu uma nova
+possibilidade metodológica para as ciências comportamentais: usar agentes
+de inteligência artificial (IA) como respondentes simulados em pesquisas
+que, com sujeitos humanos, demandariam tempo e recursos consideráveis. Um
+LLM pode ser instruído, por meio de um \textit{prompt} de sistema, a
+responder como se tivesse determinadas características, como um perfil
+de personalidade específico. Isso permite gerar, em escala e a baixo
+custo, muitos agentes com personalidade controlada experimentalmente.
+A abordagem tem limitações evidentes de validade externa, pois um agente
+de IA não é um investidor real e seu comportamento reflete os dados e os
+vieses do modelo que o gera. Em contrapartida, ela oferece um ambiente
+controlado, em que o nível de personalidade pedido a cada agente é
+conhecido por construção, ainda que seja preciso verificar se o agente
+de fato o incorporou.
 
-É nesse cruzamento entre a literatura de personalidade e perfil de
-investidor, de um lado, e o uso de LLMs como sujeitos simulados, de outro,
-que se insere este trabalho. Nele, agentes de IA recebem uma personalidade
-Big Five induzida por instrução e respondem a dois questionários: um de
-autorrelato de personalidade, para verificar se a personalidade induzida
-foi de fato ``incorporada'' pelo agente, e um de perfil de investidor. A
-relação entre o nível de personalidade induzido e o perfil de investidor
-obtido é então analisada estatisticamente, em busca de padrões
-comparáveis aos encontrados por \citeonline{jiangpengyan2024} e
-\citeonline{debortoli2019}.
+Este trabalho se insere no cruzamento entre essas duas linhas. Agentes
+de IA recebem uma personalidade Big Five induzida por instrução e
+respondem a dois questionários: um de autorrelato de personalidade e um
+de perfil de investidor. O questionário de personalidade funciona como
+checagem de manipulação, isto é, verifica se o agente de fato expressa
+a personalidade pedida no \textit{prompt} antes que qualquer efeito sobre
+o perfil de investidor seja interpretado. A relação entre o nível de
+personalidade induzido e o perfil de investidor obtido é então analisada
+estatisticamente e comparada com os padrões encontrados por
+\citeonline{jiangpengyan2024} e \citeonline{debortoli2019}. Todos os
+modelos usados nas análises com amostra completa são modelos abertos de
+pequena escala, de 1 a 12 bilhões de parâmetros, executados localmente ou
+no Google Colab; dois modelos maiores aparecem apenas em um teste
+exploratório. As conclusões deste trabalho valem para esses modelos e
+para as condições testadas.
 
 \section{Problema de pesquisa}
 
-A pergunta de pesquisa que orienta este trabalho é: \textbf{níveis
-induzidos de personalidade Big Five em agentes de inteligência artificial
-predizem o escore do questionário de perfil de investidor?}
-
-Essa pergunta geral é desdobrada em três questões de pesquisa (RQ, do
-inglês \textit{research questions}), respondidas ao longo do trabalho e
-retomadas de forma explícita no Capítulo \ref{cap:conclusao}:
+A pergunta de pesquisa que orienta este trabalho é se níveis induzidos
+de personalidade Big Five em agentes de IA baseados em modelos de
+linguagem de pequena escala predizem o escore desses agentes no
+questionário de perfil de investidor. Essa pergunta é desdobrada em três
+questões de pesquisa (RQ, do inglês \textit{research questions}),
+respondidas no Capítulo \ref{cap:conclusao}:
 
 \begin{description}
-    \item[RQ1:] Os LLMs conseguem simular consistentemente os traços de
-    personalidade solicitados?
-    \item[RQ2:] Quais associações entre personalidade induzida e perfil de
-    investidor são robustas?
-    \item[RQ3:] Em que medida essas associações e os perfis financeiros
-    dependem do modelo e dos parâmetros de geração?
+    \item[RQ1:] Nos modelos testados, os níveis de personalidade induzidos
+    por instrução se refletem no autorrelato dos agentes em um
+    questionário de personalidade?
+    \item[RQ2:] Nesses modelos, quais associações entre os níveis
+    induzidos e o escore de perfil de investidor se repetem quando a
+    análise é refeita em outras condições de geração?
+    \item[RQ3:] Em que medida essas associações e a distribuição dos
+    perfis de investidor mudam com o modelo de linguagem e com a
+    temperatura de geração?
 \end{description}
 
-A RQ1 trata da validade da própria simulação: sem uma indução de
-personalidade verificada, nenhuma associação com o perfil de investidor
-pode ser interpretada. A RQ2 separa, entre as associações observadas na
-análise principal, as que se repetem sob diferentes condições das que
-dependem de uma condição específica. A RQ3 avalia em que medida os
-resultados são uma propriedade do modelo de linguagem e da configuração
-de geração usados, e não da relação entre personalidade e risco em si.
+As três questões não são independentes. A RQ1 verifica uma condição
+para as outras duas: se um modelo não expressa a personalidade pedida,
+uma associação entre o nível induzido e o perfil de investidor não pode
+ser atribuída à personalidade, e por isso a RQ2 e a RQ3 só são
+respondidas para os modelos em que a RQ1 teve resposta positiva. A RQ1
+também tem um alcance restrito: ela pergunta se o agente reproduz, no
+autorrelato, a personalidade descrita no \textit{prompt}, e não se o
+agente passa a ter uma personalidade no sentido psicológico do termo.
+A RQ2 separa, entre as associações observadas na análise principal, as
+que se repetem sob diferentes condições das que dependem de uma condição
+específica. A RQ3 avalia o quanto os resultados são uma propriedade do
+modelo e da configuração de geração usados, e não da relação entre
+personalidade e risco em si.
 
-Investigar essas questões contribui, por um lado, para avaliar se relações
-já documentadas entre personalidade e comportamento de risco financeiro em
-seres humanos se reproduzem em um ambiente de simulação com agentes de IA,
-o que teria implicações tanto para a validade desse tipo de simulação
-em pesquisas comportamentais quanto para a compreensão de possíveis vieses
-desses modelos ao lidar com temas financeiros. Por outro lado, o desenho
-adotado, ao classificar cada traço em três níveis (Baixo, Médio e Alto),
-segue a categorização de \citeonline{debortoli2019}, o que permite
-comparar os achados deste trabalho com os da literatura de referência.
+Responder a essas questões ajuda a avaliar se relações já documentadas
+entre personalidade e comportamento de risco financeiro em seres humanos
+aparecem em agentes de IA, o que interessa tanto à validade desse tipo
+de simulação em pesquisas comportamentais quanto à compreensão dos vieses
+desses modelos ao lidar com temas financeiros. O desenho adotado
+classifica cada traço em três níveis, Baixo, Médio e Alto, seguindo a
+categorização de \citeonline{debortoli2019}, o que permite comparar os
+achados deste trabalho com os da literatura de referência.
 
 \section{Justificativa}
 \label{sec:justificativa}
 
-Este trabalho se justifica em três frentes complementares. Em primeiro
-lugar, do ponto de vista teórico, ele testa, em um ambiente controlado e de
-baixo custo, se relações já estabelecidas na literatura de finanças
-comportamentais entre personalidade e comportamento de investimento se
-replicam em um contexto de simulação com agentes de IA. Com respondentes
-humanos, não seria possível atribuir experimentalmente a cada participante
-um nível de cada traço de personalidade; com agentes simulados, isso é
-possível em escala e a baixo custo.
+Este trabalho se justifica em três frentes complementares. Do ponto de
+vista teórico, ele testa, em um ambiente controlado e de baixo custo, se
+relações entre personalidade e comportamento de investimento já
+estabelecidas na literatura de finanças comportamentais aparecem em
+agentes de IA. Com respondentes humanos, não seria possível atribuir
+experimentalmente a cada participante um nível de cada traço de
+personalidade; com agentes simulados, isso é possível em escala.
 
-Em segundo lugar, do ponto de vista metodológico, o trabalho contribui
-para a discussão, ainda incipiente, sobre o uso de LLMs como sujeitos
-simulados em pesquisa comportamental: ao comparar explicitamente diferentes
-modelos de linguagem quanto à qualidade da indução de personalidade (seção
-\ref{sec:selecao-modelo}), o trabalho evidencia que essa qualidade não é
-uniforme entre modelos e que a checagem de manipulação (verificar se o
-agente de fato incorporou a personalidade pedida antes de interpretar
-qualquer efeito sobre a variável dependente) é uma etapa metodológica
-necessária, não apenas desejável, nesse tipo de simulação.
+Do ponto de vista metodológico, o trabalho contribui para a discussão,
+ainda incipiente, sobre o uso de LLMs como sujeitos simulados em pesquisa
+comportamental. Ao comparar diferentes modelos de linguagem quanto à
+qualidade da indução de personalidade (seção \ref{sec:selecao-modelo}) e
+quanto ao perfil de investidor que atribuem a uma mesma personalidade
+(seção \ref{sec:resultados-robustez}), o trabalho indica que, nos
+modelos testados, esses resultados variaram entre modelos, o que sugere
+que a checagem de manipulação é uma etapa necessária nesse tipo de
+simulação, e não apenas desejável.
 
-Em terceiro lugar, do ponto de vista prático, entender melhor os
-determinantes psicológicos do perfil de investidor é relevante para a
-adequação de produtos financeiros ao perfil do cliente (\textit{suitability})
-e para iniciativas de educação financeira, ainda que as conclusões deste
-trabalho, por partirem de agentes simulados, devam ser interpretadas como
-exploratórias em relação a esse uso prático (ver as limitações do
-estudo, seção \ref{sec:limitacoes}).
+Do ponto de vista prático, entender os determinantes psicológicos do
+perfil de investidor interessa à adequação de produtos financeiros ao
+perfil do cliente e a iniciativas de educação financeira. Como os
+sujeitos deste trabalho são agentes simulados, suas conclusões devem ser
+lidas como exploratórias em relação a esse uso prático, conforme as
+limitações discutidas na seção \ref{sec:limitacoes}.
 
 \section{Objetivos}
 
-\subsection{Objetivo geral}
-
-Investigar se traços de personalidade do modelo Big Five, induzidos por
-instrução em agentes de inteligência artificial baseados em modelos de
-linguagem de grande escala, predizem o perfil de investidor desses
-agentes, medido pelo Índice de Perfil do Investidor (IPA), obtido por
-meio de um questionário.
-
-\subsection{Objetivos específicos}
+O objetivo geral deste trabalho é investigar se traços de personalidade
+do modelo Big Five, induzidos por instrução em agentes de IA baseados em
+modelos de linguagem abertos de pequena escala, predizem o perfil de
+investidor desses agentes, medido pelo escore do Índice de Perfil do
+Investidor (IPA). Para atingi-lo, foram definidos sete objetivos
+específicos, retomados um a um no Capítulo \ref{cap:conclusao}:
 
 \begin{enumerate}
-    \item Induzir, por meio de instrução de sistema (\textit{prompt}),
-    níveis (Baixo/Médio/Alto) dos cinco traços do Big Five em agentes
-    baseados em LLM, e verificar a fidelidade dessa indução por meio de um
-    questionário de autorrelato de personalidade (checagem de
-    manipulação);
-    \item Aplicar um questionário de perfil de investidor (IPA) aos
-    mesmos agentes e obter, para cada um, um escore contínuo e uma
-    classificação categórica (conservador, moderado ou arrojado);
-    \item Testar a associação estatística (correlação de Spearman e
-    regressão linear por mínimos quadrados ordinários, OLS, do inglês
-    \textit{Ordinary Least Squares}) entre o nível de personalidade
-    induzido e o escore do IPA, para cada um dos cinco traços do Big Five;
-    \item Comparar os achados obtidos com os resultados relatados por
+    \item Induzir, por instrução de sistema, níveis Baixo, Médio e Alto
+    dos cinco traços do Big Five em agentes baseados em LLM e verificar,
+    por meio de um questionário de autorrelato de personalidade, se o
+    agente expressa o nível pedido;
+    \item Aplicar o IPA aos mesmos agentes e obter, para cada um, um
+    escore contínuo e uma classificação em conservador, moderado ou
+    arrojado;
+    \item Testar a associação estatística entre o nível de personalidade
+    induzido e o escore do IPA em cada um dos cinco traços, por correlação
+    de Spearman e por regressão linear por mínimos quadrados ordinários
+    (OLS, do inglês \textit{Ordinary Least Squares});
+    \item Comparar os achados com os resultados relatados por
     \citeonline{debortoli2019} e por \citeonline{jiangpengyan2024},
     identificando convergências e divergências;
-    \item Comparar o comportamento de diferentes modelos de linguagem
-    (\texttt{llama3.2:1b}, \texttt{llama3.2:3b}, \texttt{gemma3:4b} e
-    \texttt{llama3.1:8b}) quanto à qualidade da indução de personalidade,
-    de modo a identificar em que medida o tamanho e a família do modelo
-    afetam a validade da simulação;
-    \item Testar se induzir os cinco traços do Big Five simultaneamente no
-    mesmo agente, em comparação com a indução de apenas um traço por vez,
-    afeta a qualidade da indução de personalidade ou a força da associação
-    com o escore do IPA;
-    \item Avaliar a robustez e a generalização das associações encontradas,
-    repetindo a análise principal com outras temperaturas de geração, com
-    um novo sorteio de perfis de personalidade e com outros modelos de
-    linguagem.
+    \item Comparar quatro modelos de linguagem, \texttt{llama3.2:1b},
+    \texttt{llama3.2:3b}, \texttt{gemma3:4b} e \texttt{llama3.1:8b},
+    quanto à qualidade da indução de personalidade, para escolher o modelo
+    da análise principal;
+    \item Testar se induzir os cinco traços ao mesmo tempo no mesmo agente,
+    em comparação com a indução de um traço por vez, afeta a qualidade da
+    indução ou a força da associação com o escore do IPA;
+    \item Avaliar a robustez e a generalização das associações
+    encontradas, repetindo a análise principal com outras temperaturas de
+    geração, com um novo sorteio de perfis de personalidade e com outros
+    modelos de linguagem.
 \end{enumerate}
 
-\section{Etapas do trabalho: seleção de modelo, piloto e análise principal}
+\section{Etapas do trabalho}
 \label{sec:trabalho-realizado-intro}
 
-Como etapa preliminar à análise apresentada neste trabalho, foram testados
-quatro modelos de linguagem distintos (\texttt{llama3.2:1b},
-\texttt{llama3.2:3b}, \texttt{gemma3:4b} e \texttt{llama3.1:8b}) quanto à
-sua capacidade de incorporar de forma consistente a personalidade induzida
-por instrução (seção \ref{sec:selecao-modelo}). Esse levantamento mostrou
-que a qualidade da indução de personalidade varia substancialmente entre
-modelos: o modelo mais leve testado (\texttt{llama3.2:1b}) não incorporou
-nenhum dos cinco traços de forma estatisticamente detectável, ao passo que
-o modelo finalmente adotado como base para a análise principal
-(\texttt{llama3.1:8b}) apresentou correlações de checagem de manipulação
-significativas nos cinco traços (fortes em quatro deles e moderada em
-Extroversão). Esse resultado é, em si, um
-achado metodológico relevante: ele sugere que a validade desse tipo de
-simulação depende do modelo de linguagem utilizado e que a checagem de
-manipulação não pode ser tratada como uma formalidade dispensável.
+O trabalho foi conduzido em quatro etapas. A primeira comparou quatro
+modelos de linguagem, \texttt{llama3.2:1b}, \texttt{llama3.2:3b},
+\texttt{gemma3:4b} e \texttt{llama3.1:8b}, quanto à capacidade de
+expressar a personalidade induzida (seção \ref{sec:selecao-modelo}). A
+qualidade da indução variou entre eles: o \texttt{llama3.2:1b} não
+expressou nenhum dos cinco traços de forma estatisticamente detectável,
+ao passo que o \texttt{llama3.1:8b} apresentou correlações significativas
+entre o nível induzido e o autorrelato nos cinco traços. Esse resultado
+indica que, nos modelos testados, a validade da simulação dependeu do
+modelo usado, o que sugere que a checagem de manipulação não deve ser
+dispensada.
 
-Os dados gerados com o \texttt{llama3.1:8b} nessa etapa, com o
-instrumento de autorrelato BFI-10 (versão de 10 itens do \textit{Big Five
-Inventory}), constituem o \textbf{estudo piloto} (seção
-\ref{sec:bfi10-piloto}). Esse piloto fundamentou a escolha do
-\texttt{llama3.1:8b} e forneceu os primeiros indícios dos achados
-centrais deste trabalho: as associações de Abertura à Experiência e de
-Extroversão com o escore do IPA.
+A segunda etapa é o estudo piloto, formado pelos dados gerados com o
+\texttt{llama3.1:8b} na etapa anterior, com o BFI-10, versão de 10 itens
+do \textit{Big Five Inventory}, como questionário de autorrelato (seção
+\ref{sec:resultados-piloto}). O piloto fundamentou a escolha desse modelo
+e forneceu os primeiros indícios de associação de Abertura à Experiência
+e de Extroversão com o escore do IPA.
 
-A partir desse piloto, a \textbf{análise principal} passou a utilizar um
-instrumento de autorrelato mais granular, o BFI-44 (44 itens, seção
-\ref{sec:bfi44}), com dois desenhos de indução testados: o
-\textbf{Experimento A}, que repete o desenho do piloto (os cinco traços
-induzidos simultaneamente em cada agente) e constitui os resultados
-principais (Capítulo \ref{cap:resultados}); e o \textbf{Experimento B},
-uma verificação do desenho de indução em que cada agente tem apenas um
-traço induzido por vez, motivada pela dúvida sobre se a indução
-simultânea de personalidade dilui o sinal de cada traço individual. Os
-resultados do Experimento A reforçam as associações de Abertura à
-Experiência e de Extroversão observadas no piloto e indicam associações
-adicionais de Consciência e Neuroticismo.
+A terceira etapa é a análise principal, que passou a usar um questionário
+de autorrelato mais longo, o BFI-44, com 44 itens (seção
+\ref{sec:bfi44}), em dois desenhos de indução. O Experimento A repete o
+desenho do piloto, com os cinco traços induzidos ao mesmo tempo em cada
+agente, e constitui a análise principal do trabalho. O Experimento B
+induz um único traço por agente e foi feito para verificar se a indução
+simultânea enfraquece o sinal de cada traço.
 
-Por fim, uma \textbf{análise de robustez e generalização} repete o
-Experimento A variando, uma de cada vez, a temperatura de geração do
-modelo, o sorteio dos perfis de personalidade e o próprio modelo de
-linguagem (três modelos abertos adicionais com 300 agentes cada e dois
-modelos maiores, acessados por uma interface de programação de
-aplicações, API, em caráter exploratório). Essa análise mostra que os
-efeitos de Abertura à Experiência e de Extroversão se mantêm
-significativos em todas as rodadas com 300 agentes e na mesma direção
-nos dois modelos exploratórios, ao passo que os de Consciência e
-Neuroticismo mudam de significância e até de sinal conforme a condição,
-e por isso são tratados neste trabalho como resultados
-instáveis (Capítulos \ref{cap:resultados} e \ref{cap:discussao}).
+A quarta etapa, a análise de robustez e generalização, repete o
+Experimento A mudando, uma de cada vez, a temperatura de geração, o
+sorteio dos perfis de personalidade e o modelo de linguagem. Foram
+usados três modelos abertos adicionais com 300 agentes cada e, em
+caráter exploratório, dois modelos maiores acessados por uma interface
+de programação de aplicações (API) com 30 agentes cada. Nessa análise, os
+efeitos de Abertura à Experiência e de Extroversão se mantiveram
+significativos em todas as rodadas com 300 agentes, enquanto os de
+Consciência e Neuroticismo mudaram de significância e até de sinal
+conforme a condição (Capítulos \ref{cap:resultados} e \ref{cap:discussao}).
 
 \section{Estrutura do trabalho}
 
-Além desta introdução, este trabalho está organizado em mais cinco
-capítulos. O Capítulo \ref{cap:referencial} apresenta o referencial
-teórico, cobrindo o conceito de personalidade e o modelo Big Five, o
-conceito de perfil de investidor em finanças comportamentais, uma
-revisão detalhada dos dois artigos-base que fundamentam as hipóteses de
-referência deste trabalho e os estudos recentes sobre personalidade
-induzida e risco em LLMs. O Capítulo \ref{cap:metodologia} descreve o
-desenho experimental, os instrumentos utilizados, o \textit{pipeline} de
-geração dos agentes, o processo de seleção do modelo de linguagem e os
-métodos de análise estatística. O Capítulo \ref{cap:resultados}
-apresenta os resultados obtidos: checagem de manipulação, distribuição
-do perfil de investidor, associações entre personalidade induzida e
-escore do IPA e a análise de robustez e generalização. O Capítulo
-\ref{cap:discussao} interpreta esses resultados à luz da literatura de
-referência e discute as limitações do estudo. Por fim, o Capítulo
-\ref{cap:conclusao} responde às três questões de pesquisa, retoma os
-objetivos específicos, sintetiza as contribuições do trabalho e aponta
-direções para pesquisas futuras.
+Além desta introdução, o trabalho tem mais cinco capítulos. O Capítulo
+\ref{cap:referencial} apresenta o referencial teórico: o modelo Big Five,
+o perfil de investidor, os dois artigos-base que fornecem as hipóteses de
+referência e os estudos recentes sobre personalidade induzida e risco em
+LLMs. O Capítulo \ref{cap:metodologia} descreve os instrumentos, a
+geração dos agentes, a escolha do modelo de linguagem, a análise de
+robustez e os métodos estatísticos. O Capítulo \ref{cap:resultados}
+apresenta os resultados de cada experimento na ordem em que foram
+conduzidos, cada um seguido da conclusão que dele se tira. O Capítulo
+\ref{cap:discussao} interpreta esses resultados à luz da literatura e
+discute as limitações do estudo. O Capítulo \ref{cap:conclusao} responde
+às três questões de pesquisa, retoma os objetivos específicos, resume as
+contribuições e indica trabalhos futuros.
+
+O código, os instrumentos, os \textit{prompts} e os dados gerados neste
+trabalho estão disponíveis no repositório
+\url{https://github.com/Marianaferrarez/projeto-tcc}, o que permite
+reproduzir as análises e conferir cada número apresentado nos capítulos
+seguintes. Ferramentas de IA generativa foram usadas como apoio em três
+etapas: na automatização das consultas às APIs dos modelos de linguagem,
+para aproveitar as janelas de tempo e os limites de uso das cotas
+gratuitas; no refinamento dos \textit{prompts} usados para induzir a
+personalidade e aplicar os questionários; e na revisão da monografia. O
+texto foi integralmente redigido pela autora, e a IA foi usada apenas
+para melhorar a redação, corrigir erros gramaticais e de digitação,
+adequar o texto à linguagem acadêmica e resolver problemas de formatação
+do documento em \LaTeX. Todo o material produzido com esse apoio foi
+revisado pela autora, que se responsabiliza integralmente pelo conteúdo
+do trabalho.

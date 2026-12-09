@@ -1,35 +1,34 @@
     \begin{otherlanguage*}{english}
-        This work investigates whether Big Five personality traits, induced
-        through prompting in artificial intelligence agents based on large
-        language models (LLMs), predict the investor profile of these
-        agents, as measured by the IPA (Investor Profile Index) instrument.
-        The question is broken down into three research questions: whether
-        LLMs consistently simulate the requested traits, which associations
-        between personality and investor profile are robust, and to what
-        extent they depend on the model and on generation parameters. In
-        the main analysis, 300 agents were generated with the
-        \texttt{llama3.1:8b} model, each with randomly assigned levels
-        (Low/Medium/High) for the five traits; the agents then answered the
-        BFI-44 (personality self-report, used as a manipulation check) and
-        the IPA. The analysis was repeated with other generation
-        temperatures, with a new draw of personality profiles, and with
-        other language models. Personality induction was faithful for all
-        five traits ($\rho$ between 0.813 and 0.929). In the main analysis,
-        Openness to Experience, Extraversion, Conscientiousness, and
-        Neuroticism significantly predicted the IPA score (OLS regression,
-        $R^2=0.459$; $p<0.001$), but only Openness to Experience and
-        Extraversion remained significant across all robustness runs
-        (temperatures, draws, and models); the Conscientiousness and
-        Neuroticism effects proved unstable, and Agreeableness showed no
-        consistent effect. The absolute investor profile assigned to the
-        same personality varied strongly across models. The Openness to
-        Experience finding converges with De Bortoli et al. (2019), Jiang,
-        Peng and Yan (2024), and recent studies with LLMs. The results
-        indicate that LLM-based AI agents, when properly prompted and
-        subjected to a manipulation check, reproduce the direction of some
-        of the known relationships between personality and risk tolerance,
-        but that the level of risk they declare is largely a property of
-        the model used.
+        The Big Five model describes personality in five broad traits, and
+        studies with investors and students associate some of these traits with
+        risk tolerance. This work investigates whether levels of these
+        traits, induced through prompting in artificial intelligence
+        agents based on small-scale open-source language models, predict
+        the investor profile of these agents, as measured by the IPA
+        (Investor Profile Index) questionnaire. In the main analysis, 300
+        agents of the \texttt{llama3.1:8b} model received randomly drawn
+        levels (Low, Medium or High) of the five traits and answered the
+        BFI-44, a personality self-report questionnaire, and the IPA. The
+        BFI-44 served as a manipulation check, that is, to verify whether
+        the agent actually expressed the requested personality before
+        interpreting any effect on the IPA. The analysis was repeated with
+        other generation temperatures, with a new draw of profiles, and
+        with three other open models of 7 to 12 billion parameters. In
+        these models, the induced levels were reflected in the self-report
+        of all five traits ($\rho$ between 0.813 and 0.929 in the main
+        model). Openness to Experience, Extraversion, Conscientiousness,
+        and Neuroticism significantly predicted the IPA score in the main
+        analysis (OLS regression, $R^2=0.459$), but only Openness to
+        Experience and Extraversion remained significant in all repeated
+        runs, and Agreeableness showed no consistent effect. The investor
+        profile assigned to the same personality varied strongly across
+        models. The Openness to Experience effect converges with the
+        behavioral finance literature and with recent studies with
+        language models. The results suggest that, in the models and
+        conditions tested, agents with a verified induction reproduce the
+        direction of some of the known relationships between personality
+        and risk tolerance, but that the level of risk they declare largely
+        depends on the model used.
 
         \vspace{\baselineskip}
 

@@ -225,7 +225,7 @@ def tabela(label, caption, colunas, cabecalho, linhas, legenda, tamanho="\\small
     corpo = "\n".join("        " + " & ".join(l) + r" \\" for l in linhas)
     return (
         "% Gerado por analise_aleatorizacao.py -- não editar à mão; rode o script de novo.\n"
-        "\\begin{table}[htb]\n"
+        "\\begin{table}[!htb]\n"
         f"    \\caption{{{caption}}}\n"
         f"    \\label{{{label}}}\n"
         "    \\centering\n"
@@ -246,7 +246,7 @@ def gerar_latex(R):
     os.makedirs(TAB_DIR, exist_ok=True)
     a, b = R["exp_a"], R["exp_b"]
     n = a["n"]
-    fonte = "Fonte: dados da pesquisa."
+    fonte = "Fonte: elaborado pela autora."
     arquivos = {}
 
     linhas = []
@@ -256,7 +256,7 @@ def gerar_latex(R):
         linhas.append([nome(d)] + cel + [num(f["chi2"], 2), num(f["p"])])
     arquivos["frequencias"] = tabela(
         "tab:aleat-frequencias",
-        f"Distribuição dos níveis induzidos por traço (Experimento A e piloto, N={n})",
+        f"Número (e porcentagem) de agentes sorteados em cada nível de cada traço no estudo piloto e no Experimento A (mesmo sorteio, semente 123, N={n}), com o teste de aderência à distribuição uniforme",
         "lccccc", ["Traço", "Baixo", "Médio", "Alto", "$\\chi^2$", "p-valor"], linhas,
         f"{fonte} Teste qui-quadrado de aderência à distribuição uniforme ({n // 3} agentes por nível), 2 graus de liberdade. "
         "O piloto usou o mesmo sorteio (semente 123).")
