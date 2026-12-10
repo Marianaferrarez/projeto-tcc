@@ -69,7 +69,7 @@ forma significativa, com correlação forte em quatro deles e moderada em
 Extroversão, padrão compatível com a dificuldade com itens de pontuação
 reversa descrita na seção \ref{sec:limitacoes-pipeline}.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Estudo piloto: correlação de Spearman entre o nível induzido de cada traço e o escore do agente nesse traço no BFI-10 (\texttt{llama3.1:8b}, N=300)}
     \label{tab:manipulacao-piloto}
     \centering
@@ -95,7 +95,7 @@ induzido e esse escore. Apenas Abertura à Experiência e Extroversão
 tiveram associação significativa, pelos dois métodos, e os cinco níveis
 induzidos explicaram 16,9\% da variação do escore.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Estudo piloto: associação entre o nível induzido de cada traço e o escore do IPA nas perguntas 2 a 8, por correlação de Spearman e por regressão OLS com os cinco traços (\texttt{llama3.1:8b}, BFI-10, N=300)}
     \label{tab:ipa-piloto}
     \centering
@@ -145,7 +145,7 @@ repetição literal das palavras do \textit{prompt}, embora continue sendo
 uma medida de autorrelato do mesmo traço que foi descrito ao modelo, o
 que é discutido na seção \ref{sec:discussao-checagem}.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Experimento A: correlação de Spearman entre o nível induzido de cada traço e o escore do agente nesse traço no BFI-44, com todos os itens e sem os itens que repetem palavras das descrições de indução (\texttt{llama3.1:8b}, N=300)}
     \label{tab:manipulacao}
     \centering
@@ -212,7 +212,7 @@ pontos, um agente com Abertura à Experiência alta tem, em média, cerca de
 3,4 pontos a mais que um agente com Abertura à Experiência baixa e os
 demais traços iguais.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Experimento A: associação entre o nível induzido de cada traço e o escore do IPA nas perguntas 2 a 8, por correlação de Spearman e por regressão OLS com os cinco traços (\texttt{llama3.1:8b}, N=300)}
     \label{tab:ols}
     \label{tab:spearman-ipa}
@@ -243,7 +243,7 @@ traços com efeito, as distribuições dos três níveis se sobrepõem bastante,
 ou seja, o nível induzido desloca a média do escore, mas não determina
 sozinho o perfil de cada agente.
 
-\begin{figure}[!htb]
+\begin{figure}[!htp]
     \caption{Experimento A: distribuição do escore do IPA nas perguntas 2 a 8 (eixo vertical) conforme o nível induzido de cada traço (eixo horizontal), com a correlação de Spearman de cada traço (\texttt{llama3.1:8b}, N=300)}
     \label{fig:boxplots}
     \centering
@@ -283,7 +283,7 @@ variar em 49 a 69 dos 300 agentes, e as correlações do Experimento B
 foram calculadas apenas nesses agentes. A Tabela \ref{tab:exp-b} compara
 os dois experimentos.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Correlação de Spearman do nível induzido de cada traço com o autorrelato no BFI-44 (checagem de manipulação) e com o escore do IPA, no Experimento A (cinco traços variando) e no Experimento B (um traço variando por agente)}
     \label{tab:exp-b}
     \label{tab:manipulacao-exp-b}
@@ -342,7 +342,7 @@ com BFI-44 válido em todos e IPA válido em 299 agentes nas temperaturas
 0,0 e 0,3 e em 300 na temperatura 1,0. A Tabela
 \ref{tab:robustez-temperatura} compara as quatro temperaturas.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Experimento A repetido em quatro temperaturas de geração, com os mesmos 300 perfis de personalidade: distribuição e escore do IPA, manipulação, ajuste e coeficientes da regressão OLS e concordância agente a agente com a temperatura 0,7 (\texttt{llama3.1:8b})}
     \label{tab:robustez-temperatura}
     \label{tab:robustez-temperatura-pareada}
@@ -405,7 +405,7 @@ níveis sorteados ficaram independentes entre os traços ($|\rho| \leq$
 0,087). O BFI-44 foi válido nos 300 agentes e o IPA em 298. A Tabela
 \ref{tab:robustez-seed} compara os dois sorteios.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Experimento A com dois sorteios de perfis de personalidade (sementes 123 e 456): distribuição e escore do IPA, manipulação e regressão OLS (\texttt{llama3.1:8b}, temperatura 0,7, N=300)}
     \label{tab:robustez-seed}
     \centering
@@ -445,7 +445,7 @@ agentes; o \texttt{mistral:7b}, BFI-44 válido em 294 e IPA em 300; e o
 análise desse modelo usa os 245 agentes com os dois questionários
 válidos. A Tabela \ref{tab:robustez-modelos} reporta os resultados.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Experimento A repetido em quatro modelos abertos, com os mesmos perfis de personalidade: distribuição e escore do IPA, manipulação, regressão OLS e concordância agente a agente com o \texttt{llama3.1:8b} (temperatura 0,7)}
     \label{tab:robustez-modelos}
     \label{tab:robustez-modelos-pareada}
@@ -512,7 +512,7 @@ positivo. No Nemotron 3 Ultra, Amabilidade tem efeito negativo e
 significativo, o que não ocorre no \texttt{llama3.1:8b}. Com 30 agentes,
 esses resultados indicam apenas a direção dos efeitos, não o seu tamanho.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Teste exploratório com dois modelos Nemotron, com os mesmos perfis dos 30 primeiros agentes do Experimento A: distribuição e escore do IPA, manipulação e regressão OLS, comparados ao \texttt{llama3.1:8b} nos mesmos 30 agentes (temperatura 0,7)}
     \label{tab:robustez-nemotron}
     \centering
@@ -554,7 +554,7 @@ efeito significativo. Nos painéis de Abertura à Experiência e de
 Extroversão, os oito pontos estão cheios e à direita do zero. Nos outros
 três painéis, há pontos vazios, pontos à esquerda do zero ou ambos.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Sinal e significância do coeficiente OLS de cada traço sobre o escore do IPA nas oito rodadas com 300 agentes da análise de robustez e generalização}
     \label{tab:robustez-sintese}
     \centering
@@ -576,7 +576,7 @@ três painéis, há pontos vazios, pontos à esquerda do zero ou ambos.
     \legend{Fonte: elaborado pela autora, a partir das Tabelas \ref{tab:robustez-temperatura}, \ref{tab:robustez-seed} e \ref{tab:robustez-modelos}. A coluna 0,7 corresponde ao Experimento A. $+$ e $-$: sinal do coeficiente; * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
 \end{table}
 
-\begin{figure}[!htb]
+\begin{figure}[!htp]
     \caption{Coeficiente OLS de cada traço sobre o escore do IPA (eixo horizontal) em cada uma das oito rodadas com 300 agentes (eixo vertical); pontos cheios indicam $p<0{,}05$}
     \label{fig:robustez-coeficientes}
     \centering

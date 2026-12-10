@@ -78,7 +78,7 @@ parte, a repetição do texto do \textit{prompt}, e não apenas a
 incorporação do traço. A seção \ref{sec:resultados-manipulacao}
 recalcula a checagem sem esses itens.
 
-\begin{quadro}[!htb]
+\begin{quadro}[!htp]
     \caption{Descrições inseridas no \textit{system prompt} para induzir os níveis Baixo, Médio e Alto de cada traço do Big Five}
     \label{quadro:perfis-nivel}
     \centering
@@ -140,7 +140,7 @@ escore de cada traço é a média dos seus itens. O Quadro
 \ref{quadro:bfi44-itens} reproduz as 44 afirmações na forma em que foram
 apresentadas aos agentes.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Número de itens do BFI-44 por traço, separados em itens de pontuação direta e reversa}
     \label{tab:bfi44-resumo}
     \centering
@@ -158,7 +158,7 @@ apresentadas aos agentes.
     \legend{Fonte: elaborado pela autora.}
 \end{table}
 
-\begin{quadro}[!htb]
+\begin{quadro}[!htp]
     \caption{Os 44 itens do BFI-44 na forma apresentada aos agentes, com o traço medido por cada item e o sentido da pontuação}
     \label{quadro:bfi44-itens}
     \centering
@@ -235,7 +235,7 @@ mesma regra de inversão do BFI-44. As instruções e a escala de resposta
 também são as mesmas. O Quadro \ref{quadro:bfi10-itens} reproduz os 10
 itens.
 
-\begin{quadro}[!htb]
+\begin{quadro}[!htp]
     \caption{Os 10 itens do BFI-10 usados no estudo piloto, com o traço medido por cada item e o sentido da pontuação}
     \label{quadro:bfi10-itens}
     \centering
@@ -279,7 +279,7 @@ sorteada para cada agente, e não respondida pelo modelo, por ser um dado
 demográfico que não se aplica a agentes de IA (seção
 \ref{sec:limitacoes-pipeline}).
 
-\begin{quadro}[!htb]
+\begin{quadro}[!htp]
     \caption{As oito perguntas do IPA e suas quatro alternativas, na ordem em que aparecem no questionário}
     \label{quadro:ipa-perguntas}
     \centering
@@ -323,7 +323,7 @@ moderado e arrojado. Também não foi localizada uma regra de pontuação
 pública e comum às instituições financeiras, que permitisse substituir
 a regra desses autores, e os próprios autores relatam não ter tido acesso
 à metodologia de análise do questionário do Banco do Brasil, por ser
-uma informação interna da instituição \cite[p.~16]{debortoli2019}. A regra descrita
+uma informação interna da instituição, conforme a página 16 do artigo. A regra descrita
 a seguir é, portanto, uma definição deste trabalho, escolhida pelo
 critério mais simples que permite calcular o perfil de cada agente
 automaticamente.
@@ -339,7 +339,7 @@ perfil conforme a Tabela \ref{tab:ipa-classificacao}. Como a pergunta 1 é
 sorteada, a análise estatística usa um escore restrito às perguntas 2 a
 8, de 7 a 28 pontos, que reflete apenas o que o agente respondeu.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Pontos atribuídos a cada alternativa do IPA, por pergunta, na regra de pontuação definida neste trabalho}
     \label{tab:ipa-pontuacao-alternativas}
     \centering
@@ -354,7 +354,7 @@ sorteada, a análise estatística usa um escore restrito às perguntas 2 a
     \legend{Fonte: elaborado pela autora.}
 \end{table}
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Faixas do escore total do IPA usadas para classificar cada agente como Conservador, Moderado ou Arrojado}
     \label{tab:ipa-classificacao}
     \centering
@@ -476,7 +476,7 @@ grava uma linha por agente em um arquivo CSV (etapa 4). Os dados dos 300
 agentes alimentam a análise estatística (etapa 5) e, depois, as
 repetições da análise de robustez e generalização (etapa 6).
 
-\begin{figure}[!htb]
+\begin{figure}[!htp]
     \caption{Etapas de geração de cada agente (1 a 4) e de análise dos dados (5 e 6), com as duas chamadas independentes ao modelo de linguagem}
     \label{fig:pipeline}
     \centering
@@ -549,7 +549,7 @@ sorteado de cada traço e a descrição correspondente do Quadro
 sinônimo usado nos arquivos do projeto; no texto desta monografia, usa-se
 sempre Amabilidade.
 
-\begin{quadro}[!htb]
+\begin{quadro}[!htp]
     \caption{Modelo do \textit{system prompt} que induz a personalidade de cada agente}
     \label{quadro:prompt-sistema}
     \begin{promptbox}
@@ -565,7 +565,7 @@ sempre Amabilidade.
     \legend{Fonte: elaborado pela autora. \campo{nível}: Baixo, Médio ou Alto, conforme o sorteio; \campo{descrição do nível}: texto correspondente do Quadro \ref{quadro:perfis-nivel}.}
 \end{quadro}
 
-\begin{quadro}[!htb]
+\begin{quadro}[!htp]
     \caption{\textit{System prompt} completo enviado ao primeiro agente do Experimento A}
     \label{quadro:prompt-exemplo}
     \begin{promptbox}
@@ -600,7 +600,7 @@ principal mudaram tanto o questionário de autorrelato quanto o formato de
 resposta do IPA, o que importa para comparar os dois conjuntos de dados
 (seção \ref{sec:resultados-exp-a}).
 
-\begin{quadro}[!htb]
+\begin{quadro}[!htp]
     \caption{Instrução enviada ao modelo, após o \textit{system prompt}, para aplicar o BFI-44 (itens 3 a 43 omitidos)}
     \label{quadro:prompt-bfi44}
     \begin{promptbox}
@@ -615,7 +615,7 @@ resposta do IPA, o que importa para comparar os dois conjuntos de dados
     \legend{Fonte: elaborado pela autora. Os itens completos estão no Quadro \ref{quadro:bfi44-itens}.}
 \end{quadro}
 
-\begin{quadro}[!htb]
+\begin{quadro}[!htp]
     \caption{Instrução enviada ao modelo, após o \textit{system prompt}, para aplicar o IPA na análise principal e na análise de robustez (perguntas 3 a 8 omitidas)}
     \label{quadro:prompt-ipa}
     \begin{promptbox}
@@ -667,7 +667,7 @@ maior $R^2$ e a maior variância no escore do IPA. Essas duas últimas
 condições importam porque, sem variação na variável dependente, um efeito
 da personalidade sobre o IPA, se existir, dificilmente é detectado.
 
-\begin{table}[!htb]
+\begin{table}[!htp]
     \caption{Comparação dos quatro modelos testados na seleção do modelo, com o BFI-10: qualidade da indução, distribuição e variação do escore do IPA, ajuste da regressão e tempo de geração}
     \label{tab:comparacao-modelos}
     \centering

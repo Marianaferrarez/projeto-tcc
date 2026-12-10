@@ -33,14 +33,16 @@
     fontupper=\ttfamily\footnotesize,
     before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{0.5em}\raggedright}
 }
-% Figuras, quadros e tabelas aparecem na ordem do texto: o texto que vem
-% depois de um float só continua depois dele, para que nenhum float fique
-% no meio de um parágrafo.
-\usepackage{placeins}
-\usepackage{etoolbox}
-\AfterEndEnvironment{figure}{\FloatBarrier}
-\AfterEndEnvironment{table}{\FloatBarrier}
-\AfterEndEnvironment{quadro}{\FloatBarrier}
+% Figuras, quadros e tabelas ficam sempre dentro da própria seção; quando
+% não cabem no ponto do texto, vão para o topo da página seguinte e o texto
+% preenche a página atual, sem deixar espaço em branco.
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
 
 % Diagramas (TikZ já é carregado pelo tcolorbox)
 \usetikzlibrary{arrows.meta,positioning,calc}
