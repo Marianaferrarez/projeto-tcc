@@ -92,11 +92,8 @@ classificados como Conservador, 235 (78\%) como Moderado e 50 (17\%) como
 Arrojado, com escore médio de 17,83 nas perguntas 2 a 8 e desvio padrão
 de 2,74. A Tabela \ref{tab:ipa-piloto} mostra a associação entre o nível
 induzido e esse escore. Apenas Abertura à Experiência e Extroversão
-tiveram associação significativa, pelos dois métodos. Na regressão, cada
-passo de nível em Abertura à Experiência acrescentou em média 1,117 ponto
-ao escore do IPA, e em Extroversão, 0,717 ponto. Os cinco níveis
-induzidos explicaram 16,9\% da variação do escore ($R^2=0{,}169$;
-$F(5, 294)=11{,}96$; $p<0{,}001$).
+tiveram associação significativa, pelos dois métodos, e os cinco níveis
+induzidos explicaram 16,9\% da variação do escore.
 
 \begin{table}[!htb]
     \caption{Estudo piloto: associação entre o nível induzido de cada traço e o escore do IPA nas perguntas 2 a 8, por correlação de Spearman e por regressão OLS com os cinco traços (\texttt{llama3.1:8b}, BFI-10, N=300)}
@@ -142,8 +139,8 @@ Os cinco traços se refletiram fortemente no autorrelato, com $\rho$ entre
 uniforme que a do piloto, de 0,410 a 0,838. Como algumas descrições de
 indução repetem palavras de itens do BFI-44 (seção \ref{sec:inducao}), a
 correlação foi recalculada sem esses itens, de dois a quatro por traço.
-Ela diminui, sobretudo em Neuroticismo, de 0,835 para 0,679, mas continua
-forte nos cinco traços. A checagem, portanto, não se explica apenas pela
+Ela diminui, sobretudo em Neuroticismo, mas continua forte nos cinco
+traços. A checagem, portanto, não se explica apenas pela
 repetição literal das palavras do \textit{prompt}, embora continue sendo
 uma medida de autorrelato do mesmo traço que foi descrito ao modelo, o
 que é discutido na seção \ref{sec:discussao-checagem}.
@@ -209,14 +206,11 @@ traço e o escore do IPA. Abertura à Experiência, Extroversão, Consciência
 e Neuroticismo tiveram associação positiva e significativa pelos dois
 métodos, e Amabilidade não teve associação distinguível de zero. Os dois
 métodos ordenam os traços da mesma forma, como esperado para traços
-sorteados de forma independente (seção \ref{sec:analise-estatistica}). Na
-regressão, cada passo de nível em Abertura à Experiência acrescenta em
-média 1,716 ponto ao escore do IPA, com os outros quatro traços
-constantes, o maior efeito entre os cinco; em Extroversão, Consciência e
-Neuroticismo, o acréscimo é de 1,189, 0,750 e 0,407 ponto. Como o escore
-das perguntas 2 a 8 vai de 7 a 28 pontos, um agente com Abertura à
-Experiência alta tem, em média, cerca de 3,4 pontos a mais que um agente
-com Abertura à Experiência baixa e os demais traços iguais.
+sorteados de forma independente (seção \ref{sec:analise-estatistica}).
+Abertura à Experiência tem o maior efeito: em uma escala de 7 a 28
+pontos, um agente com Abertura à Experiência alta tem, em média, cerca de
+3,4 pontos a mais que um agente com Abertura à Experiência baixa e os
+demais traços iguais.
 
 \begin{table}[!htb]
     \caption{Experimento A: associação entre o nível induzido de cada traço e o escore do IPA nas perguntas 2 a 8, por correlação de Spearman e por regressão OLS com os cinco traços (\texttt{llama3.1:8b}, N=300)}
@@ -316,8 +310,7 @@ Na checagem de manipulação, os dois desenhos dão praticamente os mesmos
 valores, com diferença de no máximo 0,024 em cada traço. Induzir os cinco
 traços juntos, portanto, não enfraqueceu a expressão de cada um. Na
 associação com o escore do IPA, Abertura à Experiência continua
-significativa e com correlação maior no Experimento B, 0,792 contra
-0,530. Os outros quatro traços não atingem significância no Experimento
+significativa e com correlação maior no Experimento B. Os outros quatro traços não atingem significância no Experimento
 B, e Neuroticismo e Amabilidade passam a ter correlação negativa,
 próxima de zero.
 
@@ -379,16 +372,14 @@ com BFI-44 válido em todos e IPA válido em 299 agentes nas temperaturas
     \legend{Fonte: elaborado pela autora. C: Conservador; M: Moderado; A: Arrojado. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$; n.s.: não significativo ($p\geq0{,}05$).}
 \end{table}
 
-Abertura à Experiência teve o maior coeficiente nas quatro temperaturas,
-de 1,686 a 1,932, e Extroversão o segundo maior, de 1,189 a 1,595, ambos
-sempre com $p<0{,}001$. Abaixo de 0,7, a manipulação fica mais fiel e o
-$R^2$ sobe, para 0,643 em 0,3 e 0,707 em 0,0. Com menos aleatoriedade na
-geração, as respostas variam menos por acaso, e uma parte maior da
-variação que resta entre os agentes vem da personalidade induzida. Em 1,0,
-o resultado fica próximo do obtido em 0,7. Os três traços de efeito menor
-oscilam entre temperaturas: o coeficiente de Consciência vai de 0,301 a
-0,750, o de Neuroticismo vai de 0,278 a 0,744, e Amabilidade só é
-significativa em 0,0 e 0,3.
+Abertura à Experiência e Extroversão tiveram os dois maiores
+coeficientes nas quatro temperaturas, sempre com $p<0{,}001$. Abaixo de
+0,7, a manipulação fica mais fiel e o $R^2$ sobe. Com menos aleatoriedade
+na geração, as respostas variam menos por acaso, e uma parte maior da
+variação que resta entre os agentes vem da personalidade induzida. Em
+1,0, o resultado fica próximo do obtido em 0,7. Os três traços de efeito
+menor oscilam entre temperaturas, e Amabilidade só é significativa em 0,0
+e 0,3.
 
 A temperatura 0,0 não tornou a geração totalmente determinística. Como a
 pergunta 1 do IPA não entra no \textit{prompt}, agentes com a mesma
@@ -397,8 +388,7 @@ combinações que aparecem em mais de um agente, o escore do IPA foi
 idêntico em todos os agentes da combinação em 87,4\% delas com
 temperatura 0,0, contra 6,9\% com temperatura 0,7. Comparando cada agente
 consigo mesmo, o perfil de investidor coincidiu com o do Experimento A
-em 77,3\% a 82,9\% dos casos, com a menor concordância na temperatura
-1,0. A repetição do exemplo do \textit{prompt} nas perguntas 2 e 3
+na maior parte dos casos, com a menor concordância na temperatura 1,0. A repetição do exemplo do \textit{prompt} nas perguntas 2 e 3
 aumentou com a redução da temperatura: em 0,0, 86,0\% dos agentes
 escolheram as duas alternativas do exemplo.
 
@@ -439,7 +429,7 @@ níveis sorteados ficaram independentes entre os traços ($|\rho| \leq$
 \end{table}
 
 Abertura à Experiência e Extroversão se repetem no novo sorteio, com
-coeficientes semelhantes ou maiores, 2,106 e 1,293. Consciência e
+coeficientes semelhantes ou maiores. Consciência e
 Neuroticismo, significativos no Experimento A, ficam próximos de zero e
 sem significância, e Amabilidade continua sem efeito. Os efeitos de
 Consciência e Neuroticismo, portanto, dependem dos perfis sorteados, ao
@@ -487,8 +477,8 @@ válidos. A Tabela \ref{tab:robustez-modelos} reporta os resultados.
 \end{table}
 
 A indução de personalidade funcionou nos quatro modelos: nos três
-adicionais, o menor $\rho$ de manipulação, de 0,846 a 0,943, ficou acima
-do menor $\rho$ do \texttt{llama3.1:8b}, 0,813. Abertura à Experiência e
+adicionais, a menor correlação de manipulação ficou acima da menor
+correlação do \texttt{llama3.1:8b}. Abertura à Experiência e
 Extroversão elevam o escore do IPA nos quatro modelos, sempre com
 $p<0{,}001$, mas o tamanho do efeito varia bastante: no
 \texttt{qwen2.5:7b}, o coeficiente de Abertura à Experiência é cerca de 2,7 vezes o do
@@ -500,10 +490,10 @@ traços não se repetem: Consciência é positiva no \texttt{llama3.1:8b} e no
 negativa e significativa no \texttt{qwen2.5:7b} e no \texttt{mistral:7b}.
 
 O perfil de investidor, por sua vez, muda muito de um modelo para outro.
-O \texttt{mistral:7b} classificou 91,5\% dos agentes como Arrojado, com
-escore pouco variável, enquanto o \texttt{llama3.1:8b} classificou 82,3\%
-como Moderado e o \texttt{gemma3:12b} teve a maior proporção de
-Conservadores, 24,0\%. Com o mesmo perfil de personalidade, o perfil de
+O \texttt{mistral:7b} classificou quase todos os agentes como Arrojado,
+com escore pouco variável, enquanto o \texttt{llama3.1:8b} concentrou os
+agentes em Moderado e o \texttt{gemma3:12b} teve a maior proporção de
+Conservadores. Com o mesmo perfil de personalidade, o perfil de
 investidor coincide com o do \texttt{llama3.1:8b} em 20,3\% a 62,0\% dos
 agentes, conforme o modelo. A repetição do exemplo do \textit{prompt}
 também varia: todos os agentes analisados do \texttt{qwen2.5:7b}
@@ -513,14 +503,13 @@ escolheram a da pergunta 3, mas nenhum a da pergunta 2; e no
 
 Os dois modelos Nemotron, rodados como teste exploratório com 30 agentes
 (Tabela \ref{tab:robustez-nemotron}), tiveram BFI-44 e IPA válidos nos 30.
-Eles seguiram a indução com fidelidade ainda maior, com manipulação de
-0,918 a 0,990, e responderam ao IPA de forma muito mais extrema que o
+Eles seguiram a indução com fidelidade ainda maior e responderam ao IPA de forma muito mais extrema que o
 \texttt{llama3.1:8b}: o desvio padrão do escore é quase o triplo, e os
 agentes se dividem entre Conservador e Arrojado, em vez de se
 concentrarem em Moderado. Abertura à Experiência e Extroversão também
 elevam o escore do IPA nos dois, com Abertura à Experiência como o maior efeito
-positivo. No Nemotron 3 Ultra, Amabilidade tem efeito negativo
-($-$3,356), o que não ocorre no \texttt{llama3.1:8b}. Com 30 agentes,
+positivo. No Nemotron 3 Ultra, Amabilidade tem efeito negativo e
+significativo, o que não ocorre no \texttt{llama3.1:8b}. Com 30 agentes,
 esses resultados indicam apenas a direção dos efeitos, não o seu tamanho.
 
 \begin{table}[!htb]
