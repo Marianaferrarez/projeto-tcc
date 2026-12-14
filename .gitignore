@@ -19,6 +19,7 @@ monografia/*.run.xml
 monografia/*.synctex.gz
 monografia/*.toc
 monografia/*.pdf
+!monografia/folha-aprovacao-sipac.pdf
 monografia/capitulos/*.aux
 monografia/pretextual/*.aux
 

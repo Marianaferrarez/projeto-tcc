@@ -36,6 +36,7 @@
 % Figuras, quadros e tabelas ficam sempre dentro da própria seção; quando
 % não cabem no ponto do texto, vão para o topo da página seguinte e o texto
 % preenche a página atual, sem deixar espaço em branco.
+\usepackage{pdfpages}
 \usepackage[section]{placeins}
 \renewcommand{\topfraction}{0.85}
 \renewcommand{\bottomfraction}{0.6}
@@ -96,6 +97,9 @@
 
 % mês e ano de defesa
 \date{Dezembro}{2026}
+\makeatletter
+\renewcommand{\@makeapprovalpage}{\includepdf[pages=-]{folha-aprovacao-sipac.pdf}}
+\makeatother
 \maketitle
 
 \startdocument
